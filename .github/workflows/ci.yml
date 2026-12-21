@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Format, lint, types, tests, build, audit
+    runs-on: ubuntu-24.04
+    services:
+      db:
+        image: postgres:18.7-trixie
+        env:
+          POSTGRES_USER: code_route
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: code_route
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U code_route"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      APP_ENV: development
+      APP_URL: http://localhost:8080
+      DATABASE_URL: postgres://code_route:ci-only@localhost:5432/code_route
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test:coverage
+      - name: Audit des dépendances
+        run: npm audit --audit-level=high
+      - run: npm run build
+
+  e2e:
+    name: Bout en bout et accessibilité
+    runs-on: ubuntu-24.04
+    needs: check
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: cp .env.example .env
+      - run: make up
+      - run: make e2e
+      - if: failure()
+        run: docker compose logs
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14

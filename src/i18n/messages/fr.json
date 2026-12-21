@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "siteName": "Code de la route en Europe",
+    "description": "Apprendre le code de la route de chaque pays européen, dans la langue de son choix."
+  },
+  "a11y": {
+    "skipToContent": "Aller au contenu"
+  },
+  "banner": {
+    "demo": "Contenu de démonstration non validé"
+  },
+  "header": {
+    "language": "Langue"
+  },
+  "theme": {
+    "label": "Thème",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Automatique"
+  },
+  "home": {
+    "title": "Le code de la route de chaque pays d'Europe, dans votre langue",
+    "lead": "Choisissez le pays dont vous voulez apprendre les règles. Vous pouvez changer de langue à tout moment, sans changer de pays.",
+    "chooseCountry": "Quel pays étudiez-vous ?"
+  },
+  "country": {
+    "inPreparation": "Le module de ce pays est en préparation. Leçons, entraînement et examen blanc arriveront dans les prochaines versions.",
+    "changeCountry": "Changer de pays"
+  },
+  "footer": {
+    "disclaimer": "Ce site n'est pas un service officiel d'examen. Il ne remplace pas la formation obligatoire de chaque pays."
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "body": "Cette adresse ne correspond à aucune page.",
+    "home": "Retour à l'accueil"
+  }
+}

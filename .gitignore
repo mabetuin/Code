@@ -1,0 +1,22 @@
+# Dépendances et sorties de construction
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Tests
+test-results/
+playwright-report/
+blob-report/
+
+# Environnement local : jamais de secret dans le dépôt
+.env
+.env.*
+!.env.example
+
+# Divers
+.DS_Store
+npm-debug.log*

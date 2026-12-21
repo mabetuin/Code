@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "siteName": "Verkehrsregeln in Europa",
+    "description": "Die Verkehrsregeln jedes europäischen Landes lernen, in der Sprache Ihrer Wahl."
+  },
+  "a11y": {
+    "skipToContent": "Zum Inhalt springen"
+  },
+  "banner": {
+    "demo": "Demonstrationsinhalt, nicht geprüft"
+  },
+  "header": {
+    "language": "Sprache"
+  },
+  "theme": {
+    "label": "Farbschema",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "system": "Automatisch"
+  },
+  "home": {
+    "title": "Die Verkehrsregeln jedes europäischen Landes – in Ihrer Sprache",
+    "lead": "Wählen Sie das Land, dessen Regeln Sie lernen möchten. Die Sprache können Sie jederzeit wechseln, ohne das Land zu wechseln.",
+    "chooseCountry": "Für welches Land lernen Sie?"
+  },
+  "country": {
+    "inPreparation": "Das Modul für dieses Land wird vorbereitet. Lektionen, Übungen und Probeprüfungen folgen in den nächsten Versionen.",
+    "changeCountry": "Land wechseln"
+  },
+  "footer": {
+    "disclaimer": "Diese Website ist kein offizieller Prüfungsdienst. Sie ersetzt nicht die vorgeschriebene Ausbildung des jeweiligen Landes."
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "body": "Unter dieser Adresse gibt es keine Seite.",
+    "home": "Zur Startseite"
+  }
+}

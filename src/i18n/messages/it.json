@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "siteName": "Codice della strada in Europa",
+    "description": "Impara le regole della strada di ogni paese europeo, nella lingua che preferisci."
+  },
+  "a11y": {
+    "skipToContent": "Vai al contenuto"
+  },
+  "banner": {
+    "demo": "Contenuto dimostrativo non convalidato"
+  },
+  "header": {
+    "language": "Lingua"
+  },
+  "theme": {
+    "label": "Tema",
+    "light": "Chiaro",
+    "dark": "Scuro",
+    "system": "Automatico"
+  },
+  "home": {
+    "title": "Le regole della strada di ogni paese europeo, nella tua lingua",
+    "lead": "Scegli il paese di cui vuoi imparare le regole. Puoi cambiare lingua in qualsiasi momento senza cambiare paese.",
+    "chooseCountry": "Quale paese stai studiando?"
+  },
+  "country": {
+    "inPreparation": "Il modulo di questo paese è in preparazione. Lezioni, esercitazioni e simulazioni d'esame arriveranno nelle prossime versioni.",
+    "changeCountry": "Cambia paese"
+  },
+  "footer": {
+    "disclaimer": "Questo sito non è un servizio ufficiale d'esame. Non sostituisce la formazione obbligatoria di ciascun paese."
+  },
+  "notFound": {
+    "title": "Pagina non trovata",
+    "body": "Questo indirizzo non corrisponde a nessuna pagina.",
+    "home": "Torna alla pagina iniziale"
+  }
+}

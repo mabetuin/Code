@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "siteName": "Road rules in Europe",
+    "description": "Learn the road rules of every European country, in the language of your choice."
+  },
+  "a11y": {
+    "skipToContent": "Skip to content"
+  },
+  "banner": {
+    "demo": "Demonstration content, not validated"
+  },
+  "header": {
+    "language": "Language"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Automatic"
+  },
+  "home": {
+    "title": "The road rules of every European country, in your language",
+    "lead": "Choose the country whose rules you want to learn. You can change the language at any time without changing the country.",
+    "chooseCountry": "Which country are you studying?"
+  },
+  "country": {
+    "inPreparation": "The module for this country is being prepared. Lessons, practice and mock exams will arrive in upcoming versions.",
+    "changeCountry": "Change country"
+  },
+  "footer": {
+    "disclaimer": "This site is not an official examination service. It does not replace the mandatory training of each country."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This address does not match any page.",
+    "home": "Back to home"
+  }
+}

@@ -1,0 +1,46 @@
+# CLAUDE.md
+
+Plateforme européenne d'apprentissage du code de la route. Besoin : `docs/cahier-des-charges.md`. Méthode et choix techniques : `PROMPT_CLAUDE_CODE.md`. Plan : `docs/CADRAGE.md`. État : `docs/AVANCEMENT.md`.
+
+## Commandes (dans Ubuntu/WSL, jamais dans PowerShell)
+
+- `make up` / `make down` : pile complète (PostgreSQL, migrations, app, Caddy) sur http://localhost:8080
+- `make seed` : données de démonstration, idempotent
+- `make dev` : Next.js en développement sur l'hôte, base dans Docker
+- `make check` : format, lint, types, tests unitaires et d'intégration. Doit passer **sans avertissement**
+- `make e2e` : Playwright + axe-core dans le conteneur officiel, après `make up`. Captures dans `test-results/screens/`
+- `npm run db:generate` : nouvelle migration après une modification de `src/db/schema.ts`
+- Node 26.15.1 est installé dans `~/.local/node/bin`
+
+## Architecture
+
+- Une seule application Next.js 16 (App Router, Turbopack, `proxy.ts` et non `middleware.ts`). Lire `node_modules/next/dist/docs/` avant d'utiliser une API Next : elle diffère souvent de l'habitude.
+- Routes : `src/app/[locale]/[country]/…`. Langue d'interface et pays étudié sont indépendants (F01).
+- `src/domains/<domaine>/domain/` : logique métier en **fonctions pures**, sans Next.js ni base. Domaines : `regles`, `contenus`, `entrainement`, `examens`, `simulation`, `comptes`, `editorial`, `publicite`.
+- `src/domains/<domaine>/infra/` : accès base. `src/db/` : schéma Drizzle, client, scripts.
+- `src/i18n/` : next-intl, messages des six langues (`messages/*.json`, mêmes clés partout, vérifié par un test).
+- `src/design/` : jetons (variables CSS dans `src/app/globals.css`), thèmes, composants communs.
+- `src/env.ts` : seul point de lecture de l'environnement (Zod). Ne jamais lire `process.env` ailleurs.
+
+## Conventions
+
+- TypeScript strict, aucun `any`. Zod à chaque frontière (API, formulaires, fichiers de contenu, environnement).
+- Code et identifiants en anglais, sauf les noms de domaines métier ci-dessus. Documentation, messages d'exploitation et back-office en français.
+- Tests de la logique métier **avant** le code. Couverture ≥ 80 % sur `regles`, `examens`, `publicite` (seuils dans `vitest.config.mts`).
+- Chaque écran terminé : capture Playwright à 360 et 1440 px, thèmes clair et sombre, textes allemands. Regarder les captures et corriger avant de montrer.
+- Interface : une action principale par écran, une couleur d'accent, une famille de caractères, cibles ≥ 44 × 44 px, pas de dégradé violet, pas de grille de cartes identiques, pas d'icône décorative.
+- Versions figées à l'identique dans `package.json` ; scripts d'installation des dépendances refusés (`allowScripts`).
+- Fin de phase : `make check`, commit Conventional Commits, mise à jour de `docs/AVANCEMENT.md`, bilan, arrêt.
+- Aucun `TODO` dans le code sans entrée dans `docs/AVANCEMENT.md`. Décisions mineures dans `docs/DECISIONS.md`.
+
+## Règles non négociables
+
+1. N'inventer aucune règle de circulation. Chaque règle nationale porte une source officielle réellement ouverte (URL, référence, date de consultation). Sans source : valeur vide et entrée dans `docs/A_VALIDER.md`.
+2. Rien n'est validé par Claude : tout ce qu'il rédige ou traduit est `brouillon`. Seul un expert humain du pays passe un contenu à `validé`. Bandeau de démonstration hors production ; en production, aucun contenu non validé n'est servi.
+3. Aucune question officielle ou commerciale copiée : questions originales.
+4. Visuels originaux seulement ; registre dans `docs/LICENCES.md`.
+5. Une question ou une leçon référence une règle par son identifiant, jamais par sa valeur.
+6. L'examen blanc ne contient aucun élément de jeu ni aucune publicité.
+7. Aucun secret dans le dépôt : `.env.example` seulement ; arrêt clair au démarrage si un secret manque.
+8. Demander avant de déployer, d'acheter, de créer un compte tiers, de pousser vers un dépôt distant, d'envoyer un vrai courriel ou de supprimer des données.
+9. Dire la vérité sur l'état du travail. Ne jamais modifier un test pour le faire passer sans corriger la cause.

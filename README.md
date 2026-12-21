@@ -1,0 +1,104 @@
+# Code de la route en Europe
+
+Plateforme web pour apprendre le code de la route de chaque État membre de l'Union européenne, dans une langue choisie indépendamment du pays. La V1 couvre la France, l'Allemagne, l'Espagne, l'Italie et les Pays-Bas, en six langues d'interface (français, anglais, allemand, espagnol, italien, néerlandais).
+
+> **État : phase 1 (socle) terminée.** Le site affiche l'accueil et une page par pays dans les six langues. Les leçons, l'entraînement, l'examen blanc et la simulation arrivent dans les phases suivantes (voir [docs/AVANCEMENT.md](docs/AVANCEMENT.md)). Tout contenu affiché est une **démonstration non validée** par un expert.
+
+Le besoin est décrit dans [docs/cahier-des-charges.md](docs/cahier-des-charges.md), le plan dans [docs/CADRAGE.md](docs/CADRAGE.md).
+
+## Prérequis
+
+Linux, macOS ou Windows avec WSL2 (Ubuntu). Sous Windows, toutes les commandes se lancent **dans Ubuntu (WSL)**.
+
+| Outil                              | Version                                | Vérification             |
+| ---------------------------------- | -------------------------------------- | ------------------------ |
+| Docker Engine et Docker Compose v2 | Docker 29, Compose 2.40 ou plus récent | `docker compose version` |
+| GNU Make                           | 4 ou plus récent                       | `make --version`         |
+| Node.js                            | 26.15.1 (LTS), voir `.node-version`    | `node -v`                |
+| git                                | toute version récente                  | `git --version`          |
+
+Installation sur Ubuntu (le mot de passe `sudo` est demandé) :
+
+```bash
+sudo apt-get update
+sudo apt-get install -y make docker.io docker-compose-v2 docker-buildx
+sudo usermod -aG docker "$USER"   # puis fermer et rouvrir la session (sous Windows : wsl --shutdown)
+```
+
+Node.js s'installe depuis [nodejs.org](https://nodejs.org/) ou avec un gestionnaire de versions qui lit `.node-version` (fnm, nvm, volta).
+
+## Installation
+
+```bash
+git clone <adresse-du-dépôt> code-route && cd code-route
+make up      # crée .env depuis .env.example, construit l'image, migre la base, démarre
+make seed    # charge les données de démonstration
+```
+
+Ouvrir ensuite <http://localhost:8080>. La première construction prend quelques minutes (téléchargement des images).
+
+Le fichier `.env` créé automatiquement contient des valeurs de **développement uniquement**. Il n'est jamais versionné. L'application refuse de démarrer si une variable obligatoire manque, et refuse le mot de passe de développement en production.
+
+## Commandes
+
+| Commande     | Effet                                                                                                                                       |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `make help`  | Liste les commandes                                                                                                                         |
+| `make up`    | Construit et démarre l'environnement complet : PostgreSQL, migrations, application, Caddy                                                   |
+| `make down`  | Arrête l'environnement. Les données de la base sont conservées                                                                              |
+| `make seed`  | Charge les données de démonstration (rejouable sans effet de bord)                                                                          |
+| `make dev`   | Lance Next.js en mode développement sur la machine, la base restant dans Docker (<http://localhost:3000>)                                   |
+| `make check` | Format, lint, types, tests unitaires et d'intégration avec couverture. Doit passer sans avertissement                                       |
+| `make e2e`   | Tests de bout en bout et d'accessibilité (Playwright et axe-core), à lancer après `make up`. Les captures sont dans `test-results/screens/` |
+
+Les commandes `make scenes`, `make backup` et `make restore` arriveront avec les phases 4 et 8.
+
+## Architecture
+
+Une seule application Next.js modulaire (App Router), sans microservices.
+
+```
+src/
+  app/[locale]/[country]/   pages, adresse stable par langue et par pays : /de/fr = interface allemande, module France
+  app/api/                  API REST (santé pour l'instant ; OpenAPI à partir de la phase 2)
+  domains/                  logique métier par domaine, en fonctions pures (regles, contenus, examens…)
+  db/                       schéma Drizzle, connexion, migration, données de démonstration
+  i18n/                     langues (next-intl), messages des six langues, hreflang
+  design/                   jetons de design, thèmes, composants communs
+  env.ts                    lecture validée de l'environnement (Zod)
+drizzle/                    migrations SQL versionnées
+tests/integration/          tests avec la base
+tests/e2e/                  Playwright et axe-core
+infra/caddy/                frontal Caddy
+```
+
+| Domaine              | Choix                                                           |
+| -------------------- | --------------------------------------------------------------- |
+| Langage              | TypeScript strict                                               |
+| Application          | Next.js 16 (App Router, Turbopack)                              |
+| Base                 | PostgreSQL 18, Drizzle ORM, migrations versionnées              |
+| Validation           | Zod                                                             |
+| Langues              | next-intl, balises hreflang, `lang` sur chaque page             |
+| Style                | Tailwind CSS 4, jetons en variables CSS, thèmes clair et sombre |
+| Tests                | Vitest, Playwright, axe-core                                    |
+| Exécution            | Docker Compose, Caddy en frontal                                |
+| Intégration continue | GitHub Actions (`.github/workflows/ci.yml`)                     |
+
+Les choix et leurs raisons sont dans [docs/DECISIONS.md](docs/DECISIONS.md). Ce qui reste à valider par des humains est dans [docs/A_VALIDER.md](docs/A_VALIDER.md).
+
+## Dépannage
+
+| Symptôme                                                        | Cause probable et solution                                                                                                                        |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `permission denied … docker.sock`                               | Votre compte n'est pas dans le groupe `docker`. Lancer `sudo usermod -aG docker "$USER"`, puis rouvrir la session (`wsl --shutdown` sous Windows) |
+| `Bind for 127.0.0.1:8080 failed: port is already allocated`     | Le port est pris. Changer `HTTP_PORT` (ou `DB_PORT`) dans `.env`, puis `make up`                                                                  |
+| `Configuration incomplète : l'application ne peut pas démarrer` | Une variable de `.env` manque ou est invalide. Le message liste lesquelles ; comparer avec `.env.example`                                         |
+| `POSTGRES_PASSWORD manquante dans .env`                         | Même cause, détectée par Docker Compose                                                                                                           |
+| La base refuse la connexion après un changement de mot de passe | Le mot de passe est fixé à la création du volume. En développement : `docker compose down -v` (**efface les données locales**), puis `make up`    |
+| Avertissement `buildx isn't installed`                          | Installer le paquet `docker-buildx`                                                                                                               |
+| Sous Windows, `make` ou `docker` introuvable                    | Les commandes se lancent dans Ubuntu (WSL), pas dans PowerShell                                                                                   |
+| Un mot de passe contient `@`, `:` ou `/`                        | Il doit être encodé dans `DATABASE_URL` (par exemple `@` devient `%40`)                                                                           |
+
+## Licence
+
+Code sous licence [EUPL 1.2](https://eupl.eu/). Les contenus pédagogiques ne sont pas encore sous licence : ils le seront une fois validés par des experts (voir [docs/CADRAGE.md](docs/CADRAGE.md), décision Q6).

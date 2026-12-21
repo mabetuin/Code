@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "siteName": "Normas de tráfico en Europa",
+    "description": "Aprende las normas de tráfico de cada país europeo, en el idioma que elijas."
+  },
+  "a11y": {
+    "skipToContent": "Ir al contenido"
+  },
+  "banner": {
+    "demo": "Contenido de demostración no validado"
+  },
+  "header": {
+    "language": "Idioma"
+  },
+  "theme": {
+    "label": "Tema",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "system": "Automático"
+  },
+  "home": {
+    "title": "Las normas de tráfico de cada país europeo, en tu idioma",
+    "lead": "Elige el país cuyas normas quieres aprender. Puedes cambiar de idioma en cualquier momento sin cambiar de país.",
+    "chooseCountry": "¿Qué país estudias?"
+  },
+  "country": {
+    "inPreparation": "El módulo de este país está en preparación. Las lecciones, la práctica y los exámenes de prueba llegarán en próximas versiones.",
+    "changeCountry": "Cambiar de país"
+  },
+  "footer": {
+    "disclaimer": "Este sitio no es un servicio oficial de examen. No sustituye la formación obligatoria de cada país."
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "body": "Esta dirección no corresponde a ninguna página.",
+    "home": "Volver al inicio"
+  }
+}

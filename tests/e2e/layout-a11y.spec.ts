@@ -1,0 +1,65 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+/**
+ * Every finished screen, at 360 px and 1440 px, in both themes:
+ * no axe-core violation, no horizontal scroll, targets of at least 44 × 44 px.
+ * German texts are included because they are usually the longest.
+ * Screenshots are kept in test-results/screens for visual review.
+ */
+const PAGES = [
+  { slug: "home-de", path: "/de" },
+  { slug: "home-fr", path: "/fr" },
+  { slug: "country-de-nl", path: "/de/nl" },
+  { slug: "notfound-de", path: "/de/xx" },
+];
+const VIEWPORTS = [
+  { width: 360, height: 800 },
+  { width: 1440, height: 900 },
+];
+const SCHEMES = ["light", "dark"] as const;
+
+for (const { slug, path } of PAGES) {
+  for (const viewport of VIEWPORTS) {
+    for (const colorScheme of SCHEMES) {
+      test(`${slug} ${viewport.width}px ${colorScheme}`, async ({ page }) => {
+        await page.setViewportSize(viewport);
+        await page.emulateMedia({ colorScheme });
+        await page.goto(path);
+
+        const axe = await new AxeBuilder({ page })
+          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+          .analyze();
+        expect(axe.violations, JSON.stringify(axe.violations, null, 2)).toEqual(
+          [],
+        );
+
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth,
+        );
+        expect(overflow, "horizontal overflow (px)").toBeLessThanOrEqual(0);
+
+        const tooSmall = await page.evaluate(() =>
+          [...document.querySelectorAll("a, button, summary")]
+            .map((el) => {
+              const box = el.getBoundingClientRect();
+              return {
+                text: el.textContent?.trim(),
+                w: box.width,
+                h: box.height,
+              };
+            })
+            // Hidden elements and the visually hidden skip link are not targets.
+            .filter((b) => b.w > 1 && b.h > 1)
+            .filter((b) => b.w < 44 || b.h < 44),
+        );
+        expect(tooSmall, "targets smaller than 44 × 44 px").toEqual([]);
+
+        await page.screenshot({
+          path: `test-results/screens/${slug}-${viewport.width}-${colorScheme}.png`,
+          fullPage: true,
+        });
+      });
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "siteName": "Verkeersregels in Europa",
+    "description": "Leer de verkeersregels van elk Europees land, in de taal van je keuze."
+  },
+  "a11y": {
+    "skipToContent": "Naar de inhoud"
+  },
+  "banner": {
+    "demo": "Demonstratie-inhoud, niet gevalideerd"
+  },
+  "header": {
+    "language": "Taal"
+  },
+  "theme": {
+    "label": "Thema",
+    "light": "Licht",
+    "dark": "Donker",
+    "system": "Automatisch"
+  },
+  "home": {
+    "title": "De verkeersregels van elk Europees land, in jouw taal",
+    "lead": "Kies het land waarvan je de regels wilt leren. Je kunt op elk moment van taal wisselen zonder van land te wisselen.",
+    "chooseCountry": "Voor welk land leer je?"
+  },
+  "country": {
+    "inPreparation": "De module voor dit land is in voorbereiding. Lessen, oefeningen en proefexamens volgen in de volgende versies.",
+    "changeCountry": "Ander land kiezen"
+  },
+  "footer": {
+    "disclaimer": "Deze site is geen officiële examendienst. Hij vervangt niet de verplichte opleiding van elk land."
+  },
+  "notFound": {
+    "title": "Pagina niet gevonden",
+    "body": "Dit adres komt met geen enkele pagina overeen.",
+    "home": "Terug naar de startpagina"
+  }
+}
