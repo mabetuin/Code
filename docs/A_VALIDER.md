@@ -30,14 +30,14 @@ Ce que Claude ne peut ni faire ni déclarer fait. Rien ici n'est simulé.
 
 ## Comptes et prestataires
 
-| Sujet                                                     | Responsable supposé | Statut                                                |
-| --------------------------------------------------------- | ------------------- | ----------------------------------------------------- |
-| Compte Google AdSense                                     | Porteur             | À faire                                               |
-| Plateforme de consentement certifiée par Google           | Porteur             | À choisir                                             |
-| Stockage externe compatible S3 pour les sauvegardes       | Porteur             | À choisir (décision Q5)                               |
-| Service d'envoi de courriels en production                | Porteur             | À choisir (décision Q5)                               |
-| Dépôt distant (GitHub) pour lancer l'intégration continue | Porteur             | `mabetuin/Code` configuré ; premier envoi à autoriser |
-| VPS Hostinger (France, secours en Allemagne)              | Porteur             | À souscrire                                           |
+| Sujet                                                     | Responsable supposé | Statut                                             |
+| --------------------------------------------------------- | ------------------- | -------------------------------------------------- |
+| Compte Google AdSense                                     | Porteur             | À faire                                            |
+| Plateforme de consentement certifiée par Google           | Porteur             | À choisir                                          |
+| Stockage externe compatible S3 pour les sauvegardes       | Porteur             | À choisir (décision Q5)                            |
+| Service d'envoi de courriels en production                | Porteur             | À choisir (décision Q5)                            |
+| Dépôt distant (GitHub) pour lancer l'intégration continue | Porteur             | Fait : `mabetuin/Code`, intégration continue verte |
+| VPS Hostinger (France, secours en Allemagne)              | Porteur             | À souscrire                                        |
 
 ## Licence
 

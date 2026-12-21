@@ -29,7 +29,7 @@
 
 ### Ce qui manque ou reste partiel
 
-- **Intégration continue** : `.github/workflows/ci.yml` est écrit, mais il n'a **jamais tourné**. Le dépôt distant `https://github.com/mabetuin/Code.git` est configuré sous le nom `origin`, mais rien n'y a été poussé (il faut l'accord du porteur). Toutes ses étapes ont été lancées en local, avec succès.
+- **Intégration continue** : premier passage réussi sur GitHub le 2026-12-21 ([run 50921344637](https://github.com/mabetuin/Code/actions/runs/50921344637)). Étape 1 (format, lint, types, tests, construction, audit) en 52 s, étape 2 (bout en bout et accessibilité) en 1 min 52 s. Toutes ses étapes ont été lancées en local, avec succès.
 - **Audit des dépendances** : aucune vulnérabilité dans les dépendances de production. `npm audit --audit-level=high` passe, mais signale 4 vulnérabilités **modérées** dans les outils de développement : l'avis [GHSA-67mh-4wv8-2f99](https://github.com/advisories/GHSA-67mh-4wv8-2f99) sur le serveur de développement d'une ancienne version d'esbuild, embarquée par drizzle-kit, qui ne lance pas ce serveur. La seule correction proposée par npm rétrograderait drizzle-kit en 0.18 : elle n'est pas appliquée. À revoir à chaque nouvelle version de drizzle-kit.
 - **Page pays** : elle n'affiche encore que le nom du pays, un texte « en préparation » et la mention légale. Son contenu arrive en phase 2 (F01 complet, F03, F07, F09).
 - **OpenAPI** : la génération de la documentation de l'API commencera avec les premières routes métier (phase 2). Seule `/api/health` existe.
