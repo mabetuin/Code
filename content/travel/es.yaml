@@ -1,0 +1,38 @@
+# Fiche voyageur Espagne. Statut : brouillon, à relire par un expert espagnol.
+kind: travel_sheet
+slug: travel
+country: es
+sourceLocale: es
+texts:
+  es:
+    title: Conducir en España
+    intro: Lo esencial antes de conducir un turismo en España.
+    ruleKeys:
+      - speed.urban.shared_surface
+      - speed.urban.single_lane
+      - speed.urban.multi_lane
+      - speed.rural.default
+      - speed.motorway.default
+      - alcohol.blood.general
+      - alcohol.blood.novice
+    tips:
+      - En ciudad, el límite depende del número de carriles por sentido. En una calle de un único carril por sentido, el límite general es {{rule:speed.urban.single_lane}}.
+    authority:
+      name: Boletín Oficial del Estado (Reglamento General de Circulación)
+      url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  en:
+    title: Driving in Spain
+    intro: What to know before driving a car in Spain.
+    ruleKeys:
+      - speed.urban.shared_surface
+      - speed.urban.single_lane
+      - speed.urban.multi_lane
+      - speed.rural.default
+      - speed.motorway.default
+      - alcohol.blood.general
+      - alcohol.blood.novice
+    tips:
+      - In towns, the limit depends on the number of lanes per direction. On a street with a single lane per direction, the general limit is {{rule:speed.urban.single_lane}}.
+    authority:
+      name: Spanish Official State Gazette (General Traffic Regulation)
+      url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514

@@ -1,0 +1,36 @@
+# Allemagne. Valeurs citées par clé (content/rules/de.yaml).
+# Statut : brouillon rédigé par Claude, à relire par un expert allemand. Traduction à relire.
+kind: lesson
+slug: alcohol
+country: de
+sourceLocale: de
+position: 2
+texts:
+  de:
+    title: Alkohol am Steuer in Deutschland
+    summary: Die Promillegrenze und das Alkoholverbot für Fahranfänger.
+    minutes: 3
+    sections:
+      - heading: Die allgemeine Grenze
+        paragraphs:
+          - Wer mit {{rule:alcohol.blood.general}} oder mehr Alkohol im Blut ein Kraftfahrzeug führt, handelt ordnungswidrig.
+      - heading: Fahranfänger
+        paragraphs:
+          - "In der Probezeit und vor dem 21. Geburtstag gilt: Alkohol am Steuer ist {{rule:alcohol.blood.novice}}."
+      - heading: Warum es gefährlich ist
+        paragraphs:
+          - Alkohol verlängert die Reaktionszeit und verringert die Aufmerksamkeit, lange bevor man sich betrunken fühlt.
+  en:
+    title: Drinking and driving in Germany
+    summary: The alcohol limit and the alcohol ban for novice drivers.
+    minutes: 3
+    sections:
+      - heading: The general limit
+        paragraphs:
+          - Driving a motor vehicle with {{rule:alcohol.blood.general}} or more alcohol in the blood is an offence.
+      - heading: Novice drivers
+        paragraphs:
+          - "During the probationary period and before your 21st birthday: alcohol at the wheel is {{rule:alcohol.blood.novice}}."
+      - heading: Why it is dangerous
+        paragraphs:
+          - Alcohol lengthens reaction time and lowers alertness, long before you feel drunk.

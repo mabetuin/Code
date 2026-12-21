@@ -21,11 +21,99 @@
   "home": {
     "title": "Las normas de tráfico de cada país europeo, en tu idioma",
     "lead": "Elige el país cuyas normas quieres aprender. Puedes cambiar de idioma en cualquier momento sin cambiar de país.",
-    "chooseCountry": "¿Qué país estudias?"
+    "chooseCountry": "¿Qué país estudias?",
+    "tools": "Para todos los países",
+    "compare": "Comparar dos países",
+    "signs": "Buscar una señal"
   },
   "country": {
-    "inPreparation": "El módulo de este país está en preparación. Las lecciones, la práctica y los exámenes de prueba llegarán en próximas versiones.",
+    "start": "Empezar las lecciones",
+    "more": "También para este país",
+    "travel": "Ficha de viaje",
+    "travelHint": "Lo esencial antes de salir, sin cuenta.",
+    "compare": "Comparar con otro país",
+    "compareHint": "Solo las normas que cambian.",
+    "signs": "Señales de este país",
+    "signsHint": "Buscar por forma, color o palabra.",
     "changeCountry": "Cambiar de país"
+  },
+  "lessons": {
+    "title": "Lecciones",
+    "common": "Tronco común europeo",
+    "commonHint": "Válido en toda la Unión.",
+    "national": "Normas propias de este país",
+    "minutes": "{count} min",
+    "empty": "Todavía no hay lecciones disponibles.",
+    "all": "Todas las lecciones"
+  },
+  "lesson": {
+    "fallback": "Esta página aún no está traducida a tu idioma. Se muestra en {shown}.",
+    "listen": "Escuchar la lección",
+    "pause": "Pausa",
+    "resume": "Reanudar",
+    "stop": "Detener",
+    "captions": "Subtítulos",
+    "audioHelp": "Lectura con la voz sintética de tu dispositivo.",
+    "rulesUsed": "Normas citadas y fuentes"
+  },
+  "rules": {
+    "none": "sin límite general",
+    "prohibited": "prohibido",
+    "unknown": "valor por confirmar",
+    "source": "Fuente:",
+    "consulted": "consultada el {date}",
+    "inForceSince": "en vigor desde el {date}",
+    "upcoming": "A partir del {date}: {value}"
+  },
+  "travel": {
+    "rules": "Normas que conviene conocer",
+    "tips": "Conviene saber",
+    "official": "Texto oficial",
+    "missing": "La ficha de este país aún no está disponible."
+  },
+  "compare": {
+    "title": "Comparar dos países",
+    "lead": "Elige dos países: solo se muestran las normas que difieren.",
+    "from": "País que conoces",
+    "to": "País al que vas",
+    "submit": "Comparar",
+    "heading": "{a} y {b}",
+    "rule": "Norma",
+    "noEquivalent": "no hay una norma equivalente registrada",
+    "notComparable": "unidades diferentes: no se pueden comparar directamente",
+    "unknown": "uno de los valores está por confirmar",
+    "noDifference": "Ninguna diferencia entre las normas registradas.",
+    "hiddenSame": "{count, plural, one {# norma idéntica no se muestra.} other {# normas idénticas no se muestran.}}",
+    "sameCountry": "Elige dos países distintos."
+  },
+  "signs": {
+    "title": "Señales",
+    "lead": "Busca una señal por forma, color, palabra o país.",
+    "query": "Palabra o código oficial",
+    "shape": "Forma",
+    "colour": "Color",
+    "country": "País",
+    "any": "Todos",
+    "submit": "Buscar",
+    "reset": "Borrar filtros",
+    "results": "{count, plural, =0 {Ninguna señal coincide.} one {# señal} other {# señales}}",
+    "officialCodes": "Códigos oficiales:",
+    "noCountry": "País aún no registrado",
+    "shapes": {
+      "octagon": "Octógono",
+      "triangle_down": "Triángulo con la punta hacia abajo",
+      "triangle_up": "Triángulo con la punta hacia arriba",
+      "circle": "Círculo",
+      "square": "Cuadrado o rectángulo",
+      "diamond": "Rombo"
+    },
+    "colours": {
+      "red": "Rojo",
+      "white": "Blanco",
+      "blue": "Azul",
+      "yellow": "Amarillo",
+      "black": "Negro"
+    }
   },
   "footer": {
     "disclaimer": "Este sitio no es un servicio oficial de examen. No sustituye la formación obligatoria de cada país."

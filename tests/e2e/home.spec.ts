@@ -41,7 +41,9 @@ test("a country page shows its name and the disclaimer", async ({ page }) => {
   await page.goto("/fr/de");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Allemagne");
   await expect(page.getByText("Deutschland")).toBeVisible();
-  await expect(page.getByText(MESSAGES.fr.country.inPreparation)).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: MESSAGES.fr.country.start }),
+  ).toHaveAttribute("href", "/fr/de/lessons");
   await expect(page.getByText(MESSAGES.fr.footer.disclaimer)).toBeVisible();
 });
 

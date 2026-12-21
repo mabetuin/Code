@@ -1,0 +1,36 @@
+# Fiche voyageur Pays-Bas. Statut : brouillon, à relire par un expert néerlandais.
+kind: travel_sheet
+slug: travel
+country: nl
+sourceLocale: nl
+texts:
+  nl:
+    title: Autorijden in Nederland
+    intro: Het belangrijkste voordat u in Nederland met een personenauto gaat rijden.
+    ruleKeys:
+      - speed.urban.default
+      - speed.rural.default
+      - speed.expressway
+      - speed.motorway.default
+      - alcohol.blood.general
+      - alcohol.blood.novice
+    tips:
+      - Op de meeste snelwegen geven borden overdag een lagere maximumsnelheid aan dan {{rule:speed.motorway.default}}. Let op de borden en de matrixborden.
+    authority:
+      name: Rijksoverheid.nl
+      url: https://www.rijksoverheid.nl/onderwerpen/verkeersveiligheid/vraag-en-antwoord/wat-is-de-maximumsnelheid-voor-auto-s-op-de-snelweg
+  en:
+    title: Driving in the Netherlands
+    intro: What to know before driving a car in the Netherlands.
+    ruleKeys:
+      - speed.urban.default
+      - speed.rural.default
+      - speed.expressway
+      - speed.motorway.default
+      - alcohol.blood.general
+      - alcohol.blood.novice
+    tips:
+      - On most motorways, signs show a lower daytime limit than {{rule:speed.motorway.default}}. Watch the signs and the electronic matrix signs.
+    authority:
+      name: Rijksoverheid.nl (Dutch government)
+      url: https://www.rijksoverheid.nl/onderwerpen/verkeersveiligheid/vraag-en-antwoord/wat-is-de-maximumsnelheid-voor-auto-s-op-de-snelweg

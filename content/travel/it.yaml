@@ -1,0 +1,38 @@
+# Fiche voyageur Italie. Statut : brouillon, à relire par un expert italien.
+kind: travel_sheet
+slug: travel
+country: it
+sourceLocale: it
+texts:
+  it:
+    title: Guidare in Italia
+    intro: L'essenziale prima di guidare un'autovettura in Italia.
+    ruleKeys:
+      - speed.urban.default
+      - speed.rural.default
+      - speed.rural.main_road
+      - speed.motorway.default
+      - speed.motorway.wet
+      - alcohol.blood.general
+      - alcohol.blood.novice
+    tips:
+      - In caso di pioggia o di altre precipitazioni, in autostrada il limite scende a {{rule:speed.motorway.wet}}.
+    authority:
+      name: Normattiva (Codice della strada)
+      url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art142
+  en:
+    title: Driving in Italy
+    intro: What to know before driving a car in Italy.
+    ruleKeys:
+      - speed.urban.default
+      - speed.rural.default
+      - speed.rural.main_road
+      - speed.motorway.default
+      - speed.motorway.wet
+      - alcohol.blood.general
+      - alcohol.blood.novice
+    tips:
+      - In rain or other precipitation, the motorway limit drops to {{rule:speed.motorway.wet}}.
+    authority:
+      name: Normattiva (Italian Highway Code)
+      url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art142

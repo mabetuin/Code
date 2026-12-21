@@ -1,0 +1,65 @@
+# Pays-Bas. Textes consolidés officiels (dépôt de données ouvertes de l'État néerlandais, KOOP),
+# car wetten.overheid.nl bloque les clients automatiques. Compléments sur rijkswaterstaat.nl.
+# Statut : brouillon, jusqu'à validation par un expert néerlandais.
+country: nl
+rules:
+  - key: speed.urban.default
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 50 }
+        sourceUrl: https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml
+        sourceRef: "Reglement verkeersregels en verkeerstekens 1990 (RVV 1990), artikel 20, onderdeel a (versie 1 juli 2026)"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: speed.rural.default
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 80 }
+        sourceUrl: https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml
+        sourceRef: "RVV 1990, artikel 21, onderdeel a: andere wegen (versie 1 juli 2026)"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: speed.expressway
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 100 }
+        sourceUrl: https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml
+        sourceRef: "RVV 1990, artikel 21, onderdeel a: autowegen (versie 1 juli 2026)"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: speed.motorway.default
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 130 }
+        sourceUrl: https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml
+        sourceRef: "RVV 1990, artikel 21, onderdeel a: autosnelwegen (versie 1 juli 2026)"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+        note:
+          nl: "Volgens Rijkswaterstaat geldt op het grootste deel van de snelwegen tussen 06.00 en 19.00 uur 100 km/h, aangegeven met borden (rijkswaterstaat.nl, pagina Maximumsnelheid)."
+          fr: "D'après Rijkswaterstaat, la plupart des autoroutes sont limitées à 100 km/h de 6 h à 19 h, par des panneaux (rijkswaterstaat.nl, page « Maximumsnelheid »)."
+          en: "According to Rijkswaterstaat, most motorways are limited to 100 km/h from 6:00 to 19:00, shown by signs (rijkswaterstaat.nl, page Maximumsnelheid)."
+  - key: alcohol.blood.general
+    unit: mg/ml
+    versions:
+      - value: { kind: number, value: 0.5 }
+        sourceUrl: https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0006622/2026-09-01_0/xml/BWBR0006622_2026-09-01_0.xml
+        sourceRef: "Wegenverkeerswet 1994, artikel 8, tweede lid, onderdeel b (versie 1 september 2026)"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+        note:
+          nl: Hoger dan 0,5 milligram alcohol per milliliter bloed is verboden, of 220 microgram per liter uitgeademde lucht.
+          fr: Interdit au-delà de 0,5 mg d'alcool par ml de sang, ou de 220 µg par litre d'air expiré.
+          en: Prohibited above 0.5 mg of alcohol per ml of blood, or 220 µg per litre of exhaled air.
+  - key: alcohol.blood.novice
+    unit: mg/ml
+    versions:
+      - value: { kind: number, value: 0.2 }
+        sourceUrl: https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0006622/2026-09-01_0/xml/BWBR0006622_2026-09-01_0.xml
+        sourceRef: "Wegenverkeerswet 1994, artikel 8, derde lid (versie 1 september 2026)"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+        note:
+          nl: "Voor beginnende bestuurders; de voorwaarden staan in artikel 8, derde lid. Rijksoverheid.nl: 5 jaar na het eerste rijbewijs."
+          fr: "Pour les conducteurs débutants ; les conditions figurent à l'article 8, troisième alinéa. Selon rijksoverheid.nl : pendant 5 ans après le premier permis."
+          en: "For novice drivers; the conditions are in article 8, third paragraph. Rijksoverheid.nl: for 5 years after the first licence."

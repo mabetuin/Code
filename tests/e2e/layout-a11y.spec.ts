@@ -11,6 +11,12 @@ const PAGES = [
   { slug: "home-de", path: "/de" },
   { slug: "home-fr", path: "/fr" },
   { slug: "country-de-nl", path: "/de/nl" },
+  { slug: "lessons-de-de", path: "/de/de/lessons" },
+  { slug: "lesson-de-speed", path: "/de/de/lessons/speed-limits" },
+  { slug: "lesson-de-common", path: "/de/lessons/blind-spots" },
+  { slug: "travel-de-fr", path: "/de/fr/travel" },
+  { slug: "compare-de-fr-it", path: "/de/compare/fr/it" },
+  { slug: "signs-de", path: "/de/signs" },
   { slug: "notfound-de", path: "/de/xx" },
 ];
 const VIEWPORTS = [

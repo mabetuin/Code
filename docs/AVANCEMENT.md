@@ -1,43 +1,51 @@
 # Avancement
 
-| Phase                      | Statut                                 | Date       | Note                                                                                                                     |
-| -------------------------- | -------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------ |
-| 0. Cadrage                 | Validée                                | 2026-12-21 | Voir `CADRAGE.md` (§7 : décisions Q1 à Q6) et `DECISIONS.md`                                                             |
-| 1. Socle                   | **Terminée, en attente de validation** | 2026-12-21 | Condition de fin atteinte : `make up` affiche l'accueil dans les six langues (vérifié par `make e2e`). Détail ci-dessous |
-| 2. Règles et contenus      | Non commencée                          |            |                                                                                                                          |
-| 3. Entraînement et examens | Non commencée                          |            |                                                                                                                          |
-| 4. Simulation et jeu       | Non commencée                          |            |                                                                                                                          |
-| 5. Comptes et hors ligne   | Non commencée                          |            |                                                                                                                          |
-| 6. Back-office             | Non commencée                          |            |                                                                                                                          |
-| 7. Publicité               | Non commencée                          |            |                                                                                                                          |
-| 8. Exploitation            | Non commencée                          |            |                                                                                                                          |
-| 9. Recette                 | Non commencée                          |            |                                                                                                                          |
+| Phase                      | Statut                                 | Date       | Note                                                                                                                                           |
+| -------------------------- | -------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0. Cadrage                 | Validée                                | 2026-12-21 | Voir `CADRAGE.md` (§7 : décisions Q1 à Q6) et `DECISIONS.md`                                                                                   |
+| 1. Socle                   | Validée                                | 2026-12-21 | `make up` affiche l'accueil dans les six langues ; CI verte sur GitHub                                                                         |
+| 2. Règles et contenus      | **Terminée, en attente de validation** | 2026-12-22 | Condition de fin atteinte : un changement de règle daté modifie les contenus liés (`tests/integration/rule-change.test.ts`). Détail ci-dessous |
+| 3. Entraînement et examens | Non commencée                          |            |                                                                                                                                                |
+| 4. Simulation et jeu       | Non commencée                          |            |                                                                                                                                                |
+| 5. Comptes et hors ligne   | Non commencée                          |            |                                                                                                                                                |
+| 6. Back-office             | Non commencée                          |            |                                                                                                                                                |
+| 7. Publicité               | Non commencée                          |            |                                                                                                                                                |
+| 8. Exploitation            | Non commencée                          |            |                                                                                                                                                |
+| 9. Recette                 | Non commencée                          |            |                                                                                                                                                |
 
-## Phase 1 – Socle
+## Phase 2 – Règles et contenus
 
 ### Ce qui marche (vérifié)
 
-- `make up` : PostgreSQL 18.7, migrations, application Next.js 16.5.3 (image autonome, utilisateur non root, contrôle de santé), Caddy 2.11.9 sur <http://localhost:8080>.
-- Six langues d'interface, une adresse stable par langue et par pays (`/de/nl`), redirection de `/` selon la langue du navigateur, attribut `lang`, balises hreflang et canonique (N11).
-- Changement de langue en gardant le pays et la page.
-- Jetons de design, thèmes clair, sombre et automatique, mémorisés sans JavaScript.
-- Bandeau « Contenu de démonstration non validé » hors production, `noindex` et `robots.txt` bloquant hors production.
-- Mention « pas un service officiel d'examen » sur chaque page.
-- Arrêt du serveur avec un message clair si une variable d'environnement manque.
-- `make check` : format, lint, types, 19 tests unitaires et 2 tests d'intégration, couverture de `regles` ≥ 80 %, sans avertissement.
-- `make e2e` : 29 tests Playwright (six langues, redirection, changement de langue, thème, 404, santé, robots) et, sur 4 écrans × 2 largeurs (360 et 1440 px) × 2 thèmes : aucune violation axe-core (WCAG 2.0, 2.1, 2.2 A et AA), aucun défilement horizontal, cibles ≥ 44 × 44 px. Captures relues à la main.
+- **F20** Règles datées en base : pays, clé, valeur typée, unité, source (URL et référence), date de consultation, début et fin de validité, statut. 35 règles des cinq pays (vitesses et alcool, voitures), toutes au statut brouillon, sourcées sur des pages officielles réellement ouvertes (`docs/SOURCES.md`).
+- **F21** `scheduleRuleChange` programme une nouvelle valeur, ferme la version en cours à la date d'effet, liste les contenus qui citent la règle et repasse leurs traductions à « à revoir ». La valeur affichée change seule à la date. Un chevauchement est refusé. Test d'intégration de bout en bout (condition de fin de phase).
+- **F23** Une traduction garde l'empreinte du texte source dont elle vient ; `staleTranslations` signale celles dont la source a changé. Testé.
+- **F24** Chaque texte, dans chaque langue, est versionné et jamais modifié ; restaurer crée une nouvelle version brouillon. Testé.
+- **Règle 5** Les textes citent les règles par `{{rule:clé}}`. Le chargeur refuse une clé inconnue, une règle nationale dans le tronc commun et une traduction qui ne cite pas les mêmes règles que la source.
+- **Règle 2** En production, seules les règles validées et les contenus publiés sont lus (testé : rien ne s'affiche aujourd'hui en production, tout étant brouillon).
+- **F03** 7 leçons (3 du tronc commun, 2 France, 2 Allemagne) avec illustrations originales, durée, valeurs des règles en vigueur, liste des règles citées avec leurs sources, repli sur l'anglais signalé quand la langue manque.
+- **F07** Comparaison de deux pays à une adresse stable (`/fr/compare/fr/de`) : seules les différences, avec « pas de règle équivalente », « unités différentes » ou « valeur à confirmer » quand il le faut ; nombre de règles identiques masquées.
+- **F09** Recherche de 6 panneaux par forme, couleur, mot (sans accents ni casse, codes officiels compris) et pays ; formulaire utilisable sans JavaScript (testé).
+- **F01** Langue et pays indépendants ; page d'accueil d'un pays avec l'action principale « Commencer les leçons ».
+- Fiches voyageur des cinq pays, consultables sans compte, avec le texte officiel en lien.
+- `make check` : 87 tests (unitaires et intégration), couverture de `regles` ≥ 80 %, sans avertissement. Les tests d'intégration tournent sur une base `<nom>_test` recréée à chaque passage.
+- `make e2e` : 61 tests, dont 10 écrans × 2 largeurs × 2 thèmes sans violation axe-core, sans défilement horizontal, cibles ≥ 44 × 44 px. Captures relues à la main ; textes allemands inclus.
 
 ### Ce qui manque ou reste partiel
 
-- **Intégration continue** : premier passage réussi sur GitHub le 2026-12-21 ([run 50921344637](https://github.com/mabetuin/Code/actions/runs/50921344637)). Étape 1 (format, lint, types, tests, construction, audit) en 52 s, étape 2 (bout en bout et accessibilité) en 1 min 52 s. Toutes ses étapes ont été lancées en local, avec succès.
-- **Audit des dépendances** : aucune vulnérabilité dans les dépendances de production. `npm audit --audit-level=high` passe, mais signale 4 vulnérabilités **modérées** dans les outils de développement : l'avis [GHSA-67mh-4wv8-2f99](https://github.com/advisories/GHSA-67mh-4wv8-2f99) sur le serveur de développement d'une ancienne version d'esbuild, embarquée par drizzle-kit, qui ne lance pas ce serveur. La seule correction proposée par npm rétrograderait drizzle-kit en 0.18 : elle n'est pas appliquée. À revoir à chaque nouvelle version de drizzle-kit.
-- **Page pays** : elle n'affiche encore que le nom du pays, un texte « en préparation » et la mention légale. Son contenu arrive en phase 2 (F01 complet, F03, F07, F09).
-- **OpenAPI** : la génération de la documentation de l'API commencera avec les premières routes métier (phase 2). Seule `/api/health` existe.
-- **Navigateurs** : seul Chromium est testé. Firefox et WebKit (N10) seront ajoutés en phase 9.
-- **Budgets** de performance (LCP, CLS, poids) : pas encore mesurés en CI. Prévu en phase 9.
-- **Licence** : `package.json` déclare EUPL-1.2, mais le fichier `LICENSE` avec le texte officiel manque (voir `A_VALIDER.md`).
-- **Avertissements connus à l'installation** (`npm ci`), qui viennent de dépendances tierces : contrainte de version d'eslint-plugin-import (D19) et module `@esbuild-kit` déprécié (dépendance de drizzle-kit). Ils n'affectent ni `make check` ni l'application.
-- **Avertissement de `make up`** « buildx isn't installed » : le paquet Ubuntu `docker-buildx` n'est pas installé sur ce poste.
+- **F03 audio et sous-titres : partiel.** La lecture passe par la synthèse vocale de l'appareil (bouton masqué si elle manque), avec la phrase lue affichée en sous-titre et le texte complet comme transcription. Aucun enregistrement réel ni fichier de sous-titres WebVTT n'existe ; les leçons n'ont pas de vidéo.
+- **Leçons de démonstration plus courtes** que les 5 à 8 minutes visées (3 à 4 minutes).
+- **France sans code de panneau**, Légifrance et le site du Cerema refusant les clients automatiques. **Espagne** : 3 panneaux rattachés sur 6.
+- **Règles françaises** relevées sur service-public.gouv.fr et non sur le texte du Code (voir `A_VALIDER.md`).
+- **Langue des références de source** : la référence d'une source (par exemple « Service-public.gouv.fr, fiche F19460… ») s'affiche dans sa langue d'origine, sans attribut `lang`.
+- **Interfaces d'édition** des règles et des contenus (F20, F21, F23, F24) : prévues en phase 6. Les services existent et sont testés, sans écran.
+- **OpenAPI** : aucune route métier V1 n'existe encore (l'API publique des règles est F27, en V2, décision D34). Prévue avec la phase 5.
+- **Héritées de la phase 1** : Chromium seul testé (Firefox et WebKit en phase 9) ; budgets de performance non mesurés en CI (phase 9) ; fichier `LICENSE` absent ; avertissements tiers à l'installation (`npm ci`) ; paquet `docker-buildx` absent de ce poste ; 4 vulnérabilités modérées dans drizzle-kit (outil de développement, [GHSA-67mh-4wv8-2f99](https://github.com/advisories/GHSA-67mh-4wv8-2f99)).
+
+## Phase 1 – Socle
+
+- Pile complète par `make up`, six langues, URL stables avec hreflang, thèmes, bandeau de démonstration, arrêt clair si une variable d'environnement manque.
+- Intégration continue verte sur GitHub le 2026-12-21 ([run 50921344637](https://github.com/mabetuin/Code/actions/runs/50921344637)).
 
 ## TODO ouverts
 

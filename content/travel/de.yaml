@@ -1,0 +1,36 @@
+# Fiche voyageur Allemagne. Statut : brouillon, à relire par un expert allemand.
+kind: travel_sheet
+slug: travel
+country: de
+sourceLocale: de
+texts:
+  de:
+    title: Autofahren in Deutschland
+    intro: Das Wichtigste, bevor Sie in Deutschland mit dem Pkw fahren.
+    ruleKeys:
+      - speed.urban.default
+      - speed.rural.default
+      - speed.motorway.default
+      - speed.motorway.recommended
+      - alcohol.blood.general
+      - alcohol.blood.novice
+    tips:
+      - Auf vielen Autobahnabschnitten schreiben Verkehrszeichen eine Höchstgeschwindigkeit vor. Ohne Zeichen gilt die Richtgeschwindigkeit von {{rule:speed.motorway.recommended}} als Empfehlung.
+    authority:
+      name: Gesetze im Internet (Bundesministerium der Justiz)
+      url: https://www.gesetze-im-internet.de/stvo_2013/
+  en:
+    title: Driving in Germany
+    intro: What to know before driving a car in Germany.
+    ruleKeys:
+      - speed.urban.default
+      - speed.rural.default
+      - speed.motorway.default
+      - speed.motorway.recommended
+      - alcohol.blood.general
+      - alcohol.blood.novice
+    tips:
+      - On many motorway sections, signs set a maximum speed. Without signs, the recommended speed of {{rule:speed.motorway.recommended}} applies as advice.
+    authority:
+      name: Gesetze im Internet (German Federal Ministry of Justice)
+      url: https://www.gesetze-im-internet.de/stvo_2013/

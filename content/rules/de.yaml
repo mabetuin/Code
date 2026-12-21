@@ -1,0 +1,84 @@
+# Allemagne. Textes ouverts sur gesetze-im-internet.de (Bundesministerium der Justiz).
+# Statut : brouillon, jusqu'à validation par un expert allemand.
+country: de
+rules:
+  - key: speed.urban.default
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 50 }
+        sourceUrl: https://www.gesetze-im-internet.de/stvo_2013/__3.html
+        sourceRef: "Straßenverkehrs-Ordnung (StVO), § 3 Abs. 3 Nr. 1"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: speed.rural.default
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 100 }
+        sourceUrl: https://www.gesetze-im-internet.de/stvo_2013/__3.html
+        sourceRef: "Straßenverkehrs-Ordnung (StVO), § 3 Abs. 3 Nr. 2 Buchst. c"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+        note:
+          de: Für Personenkraftwagen und andere Kraftfahrzeuge bis 3,5 t. Gilt nicht auf Straßen mit baulich getrennten Fahrbahnen oder mit mindestens zwei markierten Fahrstreifen je Richtung.
+          fr: Pour les voitures et les autres véhicules à moteur jusqu'à 3,5 t. Ne s'applique pas aux routes à chaussées séparées ni à celles qui comptent au moins deux voies marquées par sens.
+          en: For cars and other motor vehicles up to 3.5 t. Does not apply to roads with physically separated carriageways or with at least two marked lanes per direction.
+  - key: speed.motorway.default
+    unit: km/h
+    versions:
+      - value: { kind: none }
+        sourceUrl: https://www.gesetze-im-internet.de/stvo_2013/__3.html
+        sourceRef: "Straßenverkehrs-Ordnung (StVO), § 3 Abs. 3 Nr. 2, letzter Absatz: die Beschränkung gilt nicht auf Autobahnen (Zeichen 330.1)"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+        note:
+          de: Keine allgemeine Höchstgeschwindigkeit; Verkehrszeichen (Zeichen 274) können eine festlegen.
+          fr: Pas de vitesse maximale générale ; des panneaux (Zeichen 274) peuvent en fixer une.
+          en: No general speed limit; signs (Zeichen 274) may set one.
+  - key: speed.motorway.recommended
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 130 }
+        sourceUrl: https://www.gesetze-im-internet.de/babrigeschwv_1978/__1.html
+        sourceRef: "Autobahn-Richtgeschwindigkeits-Verordnung (BABRiGeschwV 1978), § 1"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+        note:
+          de: Empfehlung, keine Pflicht.
+          fr: Recommandation, pas une obligation.
+          en: A recommendation, not an obligation.
+  - key: speed.low_visibility
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 50 }
+        sourceUrl: https://www.gesetze-im-internet.de/stvo_2013/__3.html
+        sourceRef: "Straßenverkehrs-Ordnung (StVO), § 3 Abs. 1 Satz 3 (Nebel, Schneefall oder Regen)"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+        note:
+          de: Bei Sichtweite unter 50 m durch Nebel, Schneefall oder Regen, wenn nicht eine geringere Geschwindigkeit geboten ist.
+          fr: Quand le brouillard, la neige ou la pluie réduisent la visibilité à moins de 50 m, sauf si une vitesse plus faible s'impose.
+          en: When fog, snow or rain reduce visibility below 50 m, unless a lower speed is required.
+  - key: alcohol.blood.general
+    unit: "‰"
+    versions:
+      - value: { kind: number, value: 0.5 }
+        sourceUrl: https://www.gesetze-im-internet.de/stvg/__24a.html
+        sourceRef: "Straßenverkehrsgesetz (StVG), § 24a Abs. 1"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+        note:
+          de: Ordnungswidrig ab 0,5 Promille im Blut oder 0,25 mg/l in der Atemluft.
+          fr: Infraction à partir de 0,5 pour mille dans le sang ou de 0,25 mg/l dans l'air expiré.
+          en: An offence from 0.5 per mille in the blood or 0.25 mg/l in exhaled air.
+  - key: alcohol.blood.novice
+    unit: null
+    versions:
+      - value: { kind: prohibited }
+        sourceUrl: https://www.gesetze-im-internet.de/stvg/__24c.html
+        sourceRef: "Straßenverkehrsgesetz (StVG), § 24c Abs. 1"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+        note:
+          de: In der Probezeit oder vor Vollendung des 21. Lebensjahres ist Alkohol am Steuer verboten.
+          fr: Pendant la période probatoire ou avant 21 ans, l'alcool au volant est interdit.
+          en: During the probationary period or before the age of 21, any alcohol at the wheel is prohibited.

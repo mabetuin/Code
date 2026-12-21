@@ -21,11 +21,99 @@
   "home": {
     "title": "Le code de la route de chaque pays d'Europe, dans votre langue",
     "lead": "Choisissez le pays dont vous voulez apprendre les règles. Vous pouvez changer de langue à tout moment, sans changer de pays.",
-    "chooseCountry": "Quel pays étudiez-vous ?"
+    "chooseCountry": "Quel pays étudiez-vous ?",
+    "tools": "Pour tous les pays",
+    "compare": "Comparer deux pays",
+    "signs": "Chercher un panneau"
   },
   "country": {
-    "inPreparation": "Le module de ce pays est en préparation. Leçons, entraînement et examen blanc arriveront dans les prochaines versions.",
+    "start": "Commencer les leçons",
+    "more": "Aussi pour ce pays",
+    "travel": "Fiche voyageur",
+    "travelHint": "L'essentiel avant de partir, sans compte.",
+    "compare": "Comparer avec un autre pays",
+    "compareHint": "Seules les règles qui changent.",
+    "signs": "Panneaux de ce pays",
+    "signsHint": "Chercher par forme, couleur ou mot.",
     "changeCountry": "Changer de pays"
+  },
+  "lessons": {
+    "title": "Leçons",
+    "common": "Tronc commun européen",
+    "commonHint": "Valable dans toute l'Union.",
+    "national": "Règles propres à ce pays",
+    "minutes": "{count} min",
+    "empty": "Aucune leçon disponible pour l'instant.",
+    "all": "Toutes les leçons"
+  },
+  "lesson": {
+    "fallback": "Cette page n'est pas encore traduite dans votre langue. Elle s'affiche en {shown}.",
+    "listen": "Écouter la leçon",
+    "pause": "Pause",
+    "resume": "Reprendre",
+    "stop": "Arrêter",
+    "captions": "Sous-titres",
+    "audioHelp": "Lecture par la voix de synthèse de votre appareil.",
+    "rulesUsed": "Règles citées et sources"
+  },
+  "rules": {
+    "none": "pas de limite générale",
+    "prohibited": "interdit",
+    "unknown": "valeur à confirmer",
+    "source": "Source :",
+    "consulted": "consultée le {date}",
+    "inForceSince": "en vigueur depuis le {date}",
+    "upcoming": "À partir du {date} : {value}"
+  },
+  "travel": {
+    "rules": "Les règles à connaître",
+    "tips": "Bon à savoir",
+    "official": "Texte officiel",
+    "missing": "La fiche de ce pays n'est pas encore disponible."
+  },
+  "compare": {
+    "title": "Comparer deux pays",
+    "lead": "Choisissez deux pays : seules les règles qui diffèrent s'affichent.",
+    "from": "Pays que vous connaissez",
+    "to": "Pays où vous allez",
+    "submit": "Comparer",
+    "heading": "{a} et {b}",
+    "rule": "Règle",
+    "noEquivalent": "pas de règle équivalente enregistrée",
+    "notComparable": "unités différentes : comparaison directe impossible",
+    "unknown": "une des valeurs est à confirmer",
+    "noDifference": "Aucune différence parmi les règles enregistrées.",
+    "hiddenSame": "{count, plural, one {# règle identique n'est pas affichée.} other {# règles identiques ne sont pas affichées.}}",
+    "sameCountry": "Choisissez deux pays différents."
+  },
+  "signs": {
+    "title": "Panneaux",
+    "lead": "Cherchez un panneau par forme, couleur, mot ou pays.",
+    "query": "Mot ou code officiel",
+    "shape": "Forme",
+    "colour": "Couleur",
+    "country": "Pays",
+    "any": "Tous",
+    "submit": "Chercher",
+    "reset": "Effacer les filtres",
+    "results": "{count, plural, =0 {Aucun panneau ne correspond.} one {# panneau} other {# panneaux}}",
+    "officialCodes": "Codes officiels :",
+    "noCountry": "Pays non encore référencé",
+    "shapes": {
+      "octagon": "Octogone",
+      "triangle_down": "Triangle pointe en bas",
+      "triangle_up": "Triangle pointe en haut",
+      "circle": "Rond",
+      "square": "Carré ou rectangle",
+      "diamond": "Losange"
+    },
+    "colours": {
+      "red": "Rouge",
+      "white": "Blanc",
+      "blue": "Bleu",
+      "yellow": "Jaune",
+      "black": "Noir"
+    }
   },
   "footer": {
     "disclaimer": "Ce site n'est pas un service officiel d'examen. Il ne remplace pas la formation obligatoire de chaque pays."

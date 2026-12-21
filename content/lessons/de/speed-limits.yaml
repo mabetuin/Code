@@ -1,0 +1,48 @@
+# Allemagne. Valeurs citées par clé (content/rules/de.yaml).
+# Statut : brouillon rédigé par Claude, à relire par un expert allemand. Traduction à relire.
+kind: lesson
+slug: speed-limits
+country: de
+sourceLocale: de
+position: 1
+texts:
+  de:
+    title: Geschwindigkeit in Deutschland
+    summary: Die Höchstgeschwindigkeiten für einen Pkw und die Richtgeschwindigkeit auf der Autobahn.
+    minutes: 4
+    sections:
+      - heading: Innerorts
+        paragraphs:
+          - Innerhalb geschlossener Ortschaften beträgt die Höchstgeschwindigkeit {{rule:speed.urban.default}}.
+      - heading: Außerorts
+        paragraphs:
+          - Außerhalb geschlossener Ortschaften dürfen Pkw höchstens {{rule:speed.rural.default}} fahren.
+          - Diese Grenze gilt nicht auf Straßen mit baulich getrennten Fahrbahnen und nicht auf Straßen mit mindestens zwei markierten Fahrstreifen je Richtung.
+      - heading: Autobahn
+        paragraphs:
+          - "Auf der Autobahn gilt: {{rule:speed.motorway.default}}. Verkehrszeichen können jedoch eine Höchstgeschwindigkeit vorschreiben."
+          - Empfohlen wird eine Richtgeschwindigkeit von {{rule:speed.motorway.recommended}}.
+      - heading: Schlechte Sicht
+        paragraphs:
+          - Beträgt die Sichtweite durch Nebel, Schneefall oder Regen weniger als 50 m, gilt höchstens {{rule:speed.low_visibility}}.
+          - Fahren Sie immer nur so schnell, dass Sie Ihr Fahrzeug ständig beherrschen.
+  en:
+    title: Speed in Germany
+    summary: Maximum speeds for a car, and the recommended speed on motorways.
+    minutes: 4
+    sections:
+      - heading: In built-up areas
+        paragraphs:
+          - In built-up areas, the maximum speed is {{rule:speed.urban.default}}.
+      - heading: Outside built-up areas
+        paragraphs:
+          - Outside built-up areas, cars may drive at most {{rule:speed.rural.default}}.
+          - This limit does not apply on roads with physically separated carriageways, nor on roads with at least two marked lanes per direction.
+      - heading: Motorways
+        paragraphs:
+          - "On motorways: {{rule:speed.motorway.default}}. Signs may, however, set a maximum speed."
+          - A recommended speed of {{rule:speed.motorway.recommended}} applies.
+      - heading: Poor visibility
+        paragraphs:
+          - If fog, snow or rain reduce visibility below 50 m, the maximum is {{rule:speed.low_visibility}}.
+          - Always drive only as fast as you can keep your vehicle under control.

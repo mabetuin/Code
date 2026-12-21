@@ -1,0 +1,40 @@
+# Fiche voyageur France. Statut : brouillon, à relire par un expert français.
+kind: travel_sheet
+slug: travel
+country: fr
+sourceLocale: fr
+texts:
+  fr:
+    title: Conduire en France
+    intro: L'essentiel à connaître avant de prendre le volant en France avec une voiture.
+    ruleKeys:
+      - speed.urban.default
+      - speed.rural.default
+      - speed.rural.divided
+      - speed.motorway.default
+      - speed.motorway.wet
+      - alcohol.blood.general
+      - alcohol.blood.novice
+    tips:
+      - Les vitesses changent avec la météo. Sous la pluie, la limite sur autoroute passe à {{rule:speed.motorway.wet}}.
+      - Les panneaux peuvent toujours fixer une limite plus basse que la règle générale.
+    authority:
+      name: Service-public.gouv.fr (Direction de l'information légale et administrative)
+      url: https://www.service-public.gouv.fr/particuliers/vosdroits/F19460
+  en:
+    title: Driving in France
+    intro: What to know before driving a car in France.
+    ruleKeys:
+      - speed.urban.default
+      - speed.rural.default
+      - speed.rural.divided
+      - speed.motorway.default
+      - speed.motorway.wet
+      - alcohol.blood.general
+      - alcohol.blood.novice
+    tips:
+      - Speed limits change with the weather. In rain, the motorway limit becomes {{rule:speed.motorway.wet}}.
+      - Signs can always set a lower limit than the general rule.
+    authority:
+      name: Service-public.gouv.fr (French government information service)
+      url: https://www.service-public.gouv.fr/particuliers/vosdroits/F19460

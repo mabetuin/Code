@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" font-family="system-ui, sans-serif">
+  <rect width="320" height="220" fill="#eef2f3"/>
+  <!-- Zones d'angle mort, à l'arrière gauche et à l'arrière droite -->
+  <polygon points="118,118 30,150 30,215 118,200" fill="#8a96a0" opacity="0.55"/>
+  <polygon points="202,118 290,150 290,215 202,200" fill="#8a96a0" opacity="0.55"/>
+  <!-- Voiture vue de dessus -->
+  <rect x="122" y="40" width="76" height="150" rx="22" fill="#0b6b5d"/>
+  <rect x="134" y="66" width="52" height="30" rx="6" fill="#d9efe9"/>
+  <rect x="134" y="140" width="52" height="24" rx="6" fill="#d9efe9"/>
+  <rect x="112" y="84" width="12" height="8" rx="2" fill="#0b6b5d"/>
+  <rect x="196" y="84" width="12" height="8" rx="2" fill="#0b6b5d"/>
+  <path d="M160 8 v20 M152 16 l8 -8 l8 8" fill="none" stroke="#15191c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

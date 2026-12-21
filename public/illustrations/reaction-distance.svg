@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" font-family="system-ui, sans-serif">
+  <rect width="320" height="170" fill="#eef2f3"/>
+  <!-- Distance parcourue en une seconde : vitesse (km/h) / 3,6. Échelle : 7 px par mètre. -->
+  <g font-size="13" fill="#15191c">
+    <text x="12" y="44">50 km/h</text>
+    <text x="12" y="94">90 km/h</text>
+    <text x="12" y="144">130 km/h</text>
+  </g>
+  <rect x="78" y="30" width="97" height="20" rx="4" fill="#0b6b5d"/>
+  <rect x="78" y="80" width="175" height="20" rx="4" fill="#0b6b5d"/>
+  <rect x="78" y="130" width="227" height="20" rx="4" fill="#0b6b5d"/>
+  <g font-size="12" fill="#fff" font-weight="600">
+    <text x="86" y="44">≈ 14 m</text>
+    <text x="86" y="94">25 m</text>
+    <text x="86" y="144">≈ 36 m</text>
+  </g>
+</svg>

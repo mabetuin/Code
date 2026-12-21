@@ -2,7 +2,7 @@
 
 Plateforme web pour apprendre le code de la route de chaque État membre de l'Union européenne, dans une langue choisie indépendamment du pays. La V1 couvre la France, l'Allemagne, l'Espagne, l'Italie et les Pays-Bas, en six langues d'interface (français, anglais, allemand, espagnol, italien, néerlandais).
 
-> **État : phase 1 (socle) terminée.** Le site affiche l'accueil et une page par pays dans les six langues. Les leçons, l'entraînement, l'examen blanc et la simulation arrivent dans les phases suivantes (voir [docs/AVANCEMENT.md](docs/AVANCEMENT.md)). Tout contenu affiché est une **démonstration non validée** par un expert.
+> **État : phase 2 (règles et contenus) terminée.** Leçons, fiches voyageur, comparaison de deux pays et recherche de panneaux fonctionnent sur un contenu de démonstration : 35 règles sourcées, 7 leçons, 5 fiches, 6 panneaux. L'entraînement, l'examen blanc et la simulation arrivent dans les phases suivantes (voir [docs/AVANCEMENT.md](docs/AVANCEMENT.md)). Tout contenu affiché est une **démonstration non validée** par un expert.
 
 Le besoin est décrit dans [docs/cahier-des-charges.md](docs/cahier-des-charges.md), le plan dans [docs/CADRAGE.md](docs/CADRAGE.md).
 
@@ -60,13 +60,15 @@ Une seule application Next.js modulaire (App Router), sans microservices.
 ```
 src/
   app/[locale]/[country]/   pages, adresse stable par langue et par pays : /de/fr = interface allemande, module France
-  app/api/                  API REST (santé pour l'instant ; OpenAPI à partir de la phase 2)
+  app/api/                  API REST (santé pour l'instant ; OpenAPI avec la première route V1, phase 5)
   domains/                  logique métier par domaine, en fonctions pures (regles, contenus, examens…)
   db/                       schéma Drizzle, connexion, migration, données de démonstration
   i18n/                     langues (next-intl), messages des six langues, hreflang
   design/                   jetons de design, thèmes, composants communs
   env.ts                    lecture validée de l'environnement (Zod)
 drizzle/                    migrations SQL versionnées
+content/                    contenu de démonstration (YAML) : règles sourcées, leçons, fiches, panneaux
+public/                     illustrations et dessins de panneaux originaux
 tests/integration/          tests avec la base
 tests/e2e/                  Playwright et axe-core
 infra/caddy/                frontal Caddy

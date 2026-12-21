@@ -1,0 +1,76 @@
+# Espagne. Reglamento General de Circulación (Real Decreto 1428/2003), texte consolidé du BOE.
+# Statut : brouillon, jusqu'à validation par un expert espagnol.
+country: es
+rules:
+  - key: speed.urban.multi_lane
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 50 }
+        sourceUrl: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a50
+        sourceRef: "Reglamento General de Circulación, art. 50.1 c) (redacción del Real Decreto 970/2020)"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: "2021-05-11"
+  - key: speed.urban.single_lane
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 30 }
+        sourceUrl: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a50
+        sourceRef: "Reglamento General de Circulación, art. 50.1 b) (redacción del Real Decreto 970/2020)"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: "2021-05-11"
+        note:
+          es: La autoridad municipal puede aumentarla hasta 50 km/h con señalización específica.
+          fr: L'autorité municipale peut la porter à 50 km/h avec une signalisation spécifique.
+          en: The municipal authority may raise it to 50 km/h with specific signs.
+  - key: speed.urban.shared_surface
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 20 }
+        sourceUrl: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a50
+        sourceRef: "Reglamento General de Circulación, art. 50.1 a) (redacción del Real Decreto 970/2020)"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: "2021-05-11"
+  - key: speed.rural.default
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 90 }
+        sourceUrl: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a48
+        sourceRef: "Reglamento General de Circulación, art. 48.1 a), carreteras convencionales, turismos"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+        note:
+          es: En carreteras convencionales con separación física de los dos sentidos, el titular de la vía puede fijar 100 km/h.
+          fr: Sur les routes conventionnelles dont les deux sens sont physiquement séparés, le gestionnaire peut fixer 100 km/h.
+          en: On conventional roads with physically separated directions, the road owner may set 100 km/h.
+  - key: speed.motorway.default
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 120 }
+        sourceUrl: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a48
+        sourceRef: "Reglamento General de Circulación, art. 48.1 a), autopista y autovía, turismos"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: alcohol.blood.general
+    unit: g/L
+    versions:
+      - value: { kind: number, value: 0.5 }
+        sourceUrl: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a20
+        sourceRef: "Reglamento General de Circulación, art. 20, párrafo primero"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+        note:
+          es: O 0,25 miligramos por litro de aire espirado. Prohibido por encima de esta tasa.
+          fr: Ou 0,25 mg par litre d'air expiré. Interdit au-dessus de ce taux.
+          en: Or 0.25 mg per litre of exhaled air. Prohibited above this level.
+  - key: alcohol.blood.novice
+    unit: g/L
+    versions:
+      - value: { kind: number, value: 0.3 }
+        sourceUrl: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a20
+        sourceRef: "Reglamento General de Circulación, art. 20, párrafo tercero"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+        note:
+          es: Durante los dos años siguientes a la obtención del permiso; 0,15 mg/l en aire espirado.
+          fr: Pendant les deux ans qui suivent l'obtention du permis ; 0,15 mg/l dans l'air expiré.
+          en: For two years after obtaining the licence; 0.15 mg/l in exhaled air.

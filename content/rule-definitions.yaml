@@ -1,0 +1,116 @@
+# Définitions des règles : ce que désigne chaque clé, dans les six langues d'interface.
+# Ces libellés ne contiennent aucune valeur. Les valeurs sont dans content/rules/<pays>.yaml.
+# Statut : brouillon, traduction à relire par des locuteurs natifs.
+
+- key: speed.urban.default
+  labels:
+    fr: Vitesse maximale en agglomération, règle générale (voitures)
+    en: Maximum speed in built-up areas, general rule (cars)
+    de: Höchstgeschwindigkeit innerorts, allgemeine Regel (Pkw)
+    es: Velocidad máxima en poblado, regla general (turismos)
+    it: Velocità massima nei centri abitati, regola generale (autovetture)
+    nl: Maximumsnelheid binnen de bebouwde kom, algemene regel (personenauto's)
+- key: speed.urban.multi_lane
+  labels:
+    fr: Vitesse maximale en ville, voies à deux voies ou plus par sens (voitures)
+    en: Maximum urban speed, roads with two or more lanes per direction (cars)
+    de: Höchstgeschwindigkeit innerorts, Straßen mit zwei oder mehr Fahrstreifen je Richtung (Pkw)
+    es: Velocidad máxima en vías urbanas de dos o más carriles por sentido (turismos)
+    it: Velocità massima urbana, strade con due o più corsie per senso di marcia (autovetture)
+    nl: Maximumsnelheid binnen de bebouwde kom, wegen met twee of meer rijstroken per richting (personenauto's)
+- key: speed.urban.single_lane
+  labels:
+    fr: Vitesse maximale en ville, une seule voie par sens (voitures)
+    en: Maximum urban speed, single lane per direction (cars)
+    de: Höchstgeschwindigkeit innerorts, ein Fahrstreifen je Richtung (Pkw)
+    es: Velocidad máxima en vías urbanas de un único carril por sentido (turismos)
+    it: Velocità massima urbana, una sola corsia per senso di marcia (autovetture)
+    nl: Maximumsnelheid binnen de bebouwde kom, één rijstrook per richting (personenauto's)
+- key: speed.urban.shared_surface
+  labels:
+    fr: Vitesse maximale en ville, chaussée et trottoir au même niveau (voitures)
+    en: Maximum urban speed, roadway and pavement on a single level (cars)
+    de: Höchstgeschwindigkeit innerorts, Fahrbahn und Gehweg auf einer Ebene (Pkw)
+    es: Velocidad máxima en vías urbanas de plataforma única de calzada y acera (turismos)
+    it: Velocità massima urbana, carreggiata e marciapiede allo stesso livello (autovetture)
+    nl: Maximumsnelheid binnen de bebouwde kom, rijbaan en trottoir op één niveau (personenauto's)
+- key: speed.rural.default
+  labels:
+    fr: Vitesse maximale hors agglomération, routes ordinaires (voitures)
+    en: Maximum speed outside built-up areas, ordinary roads (cars)
+    de: Höchstgeschwindigkeit außerorts, gewöhnliche Straßen (Pkw)
+    es: Velocidad máxima fuera de poblado, carreteras convencionales (turismos)
+    it: Velocità massima fuori dai centri abitati, strade ordinarie (autovetture)
+    nl: Maximumsnelheid buiten de bebouwde kom, gewone wegen (personenauto's)
+- key: speed.rural.divided
+  labels:
+    fr: Vitesse maximale sur route à deux chaussées séparées par un terre-plein central (voitures)
+    en: Maximum speed on roads with two carriageways separated by a central reservation (cars)
+    de: Höchstgeschwindigkeit auf Straßen mit zwei durch einen Mittelstreifen getrennten Fahrbahnen (Pkw)
+    es: Velocidad máxima en carreteras de dos calzadas separadas por una mediana (turismos)
+    it: Velocità massima su strade a due carreggiate separate da spartitraffico (autovetture)
+    nl: Maximumsnelheid op wegen met twee door een middenberm gescheiden rijbanen (personenauto's)
+- key: speed.rural.main_road
+  labels:
+    fr: Vitesse maximale sur route extra-urbaine principale (voitures)
+    en: Maximum speed on main extra-urban roads (cars)
+    de: Höchstgeschwindigkeit auf Hauptstraßen außerorts (Pkw)
+    es: Velocidad máxima en carreteras extraurbanas principales (turismos)
+    it: Velocità massima sulle strade extraurbane principali (autovetture)
+    nl: Maximumsnelheid op hoofdwegen buiten de bebouwde kom (personenauto's)
+- key: speed.expressway
+  labels:
+    fr: Vitesse maximale sur route pour automobiles (voie express)
+    en: Maximum speed on expressways (motor roads)
+    de: Höchstgeschwindigkeit auf Kraftfahrstraßen
+    es: Velocidad máxima en vías para automóviles
+    it: Velocità massima sulle strade riservate ai veicoli a motore
+    nl: Maximumsnelheid op autowegen
+- key: speed.motorway.default
+  labels:
+    fr: Vitesse maximale sur autoroute (voitures)
+    en: Maximum speed on motorways (cars)
+    de: Höchstgeschwindigkeit auf Autobahnen (Pkw)
+    es: Velocidad máxima en autopistas y autovías (turismos)
+    it: Velocità massima in autostrada (autovetture)
+    nl: Maximumsnelheid op autosnelwegen (personenauto's)
+- key: speed.motorway.wet
+  labels:
+    fr: Vitesse maximale sur autoroute par temps de pluie ou de précipitations
+    en: Maximum speed on motorways in rain or other precipitation
+    de: Höchstgeschwindigkeit auf Autobahnen bei Regen oder Niederschlag
+    es: Velocidad máxima en autopista con lluvia u otras precipitaciones
+    it: Velocità massima in autostrada in caso di precipitazioni
+    nl: Maximumsnelheid op autosnelwegen bij regen of andere neerslag
+- key: speed.motorway.recommended
+  labels:
+    fr: Vitesse conseillée sur autoroute (recommandation, pas une limite)
+    en: Recommended speed on motorways (advice, not a limit)
+    de: Richtgeschwindigkeit auf Autobahnen (Empfehlung, keine Begrenzung)
+    es: Velocidad recomendada en autopista (recomendación, no un límite)
+    it: Velocità consigliata in autostrada (raccomandazione, non un limite)
+    nl: Adviessnelheid op autosnelwegen (advies, geen limiet)
+- key: speed.low_visibility
+  labels:
+    fr: Vitesse maximale quand la visibilité est inférieure à 50 m
+    en: Maximum speed when visibility is below 50 m
+    de: Höchstgeschwindigkeit bei Sichtweite unter 50 m
+    es: Velocidad máxima con visibilidad inferior a 50 m
+    it: Velocità massima con visibilità inferiore a 50 m
+    nl: Maximumsnelheid bij zicht minder dan 50 m
+- key: alcohol.blood.general
+  labels:
+    fr: Taux maximal d'alcool dans le sang, règle générale
+    en: Maximum blood alcohol level, general rule
+    de: Höchstwert der Blutalkoholkonzentration, allgemeine Regel
+    es: Tasa máxima de alcohol en sangre, regla general
+    it: Tasso alcolemico massimo nel sangue, regola generale
+    nl: Maximaal alcoholgehalte in het bloed, algemene regel
+- key: alcohol.blood.novice
+  labels:
+    fr: Taux maximal d'alcool dans le sang, jeunes conducteurs
+    en: Maximum blood alcohol level, novice drivers
+    de: Höchstwert der Blutalkoholkonzentration, Fahranfänger
+    es: Tasa máxima de alcohol en sangre, conductores noveles
+    it: Tasso alcolemico massimo nel sangue, neopatentati
+    nl: Maximaal alcoholgehalte in het bloed, beginnende bestuurders

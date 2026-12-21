@@ -21,11 +21,99 @@
   "home": {
     "title": "The road rules of every European country, in your language",
     "lead": "Choose the country whose rules you want to learn. You can change the language at any time without changing the country.",
-    "chooseCountry": "Which country are you studying?"
+    "chooseCountry": "Which country are you studying?",
+    "tools": "For all countries",
+    "compare": "Compare two countries",
+    "signs": "Find a road sign"
   },
   "country": {
-    "inPreparation": "The module for this country is being prepared. Lessons, practice and mock exams will arrive in upcoming versions.",
+    "start": "Start the lessons",
+    "more": "Also for this country",
+    "travel": "Travel sheet",
+    "travelHint": "The essentials before you go, no account needed.",
+    "compare": "Compare with another country",
+    "compareHint": "Only the rules that change.",
+    "signs": "Road signs of this country",
+    "signsHint": "Search by shape, colour or word.",
     "changeCountry": "Change country"
+  },
+  "lessons": {
+    "title": "Lessons",
+    "common": "European common core",
+    "commonHint": "Valid throughout the Union.",
+    "national": "Rules specific to this country",
+    "minutes": "{count} min",
+    "empty": "No lesson available yet.",
+    "all": "All lessons"
+  },
+  "lesson": {
+    "fallback": "This page is not translated into your language yet. It is shown in {shown}.",
+    "listen": "Listen to the lesson",
+    "pause": "Pause",
+    "resume": "Resume",
+    "stop": "Stop",
+    "captions": "Captions",
+    "audioHelp": "Read aloud by your device's synthetic voice.",
+    "rulesUsed": "Rules cited and sources"
+  },
+  "rules": {
+    "none": "no general limit",
+    "prohibited": "prohibited",
+    "unknown": "value to be confirmed",
+    "source": "Source:",
+    "consulted": "consulted on {date}",
+    "inForceSince": "in force since {date}",
+    "upcoming": "From {date}: {value}"
+  },
+  "travel": {
+    "rules": "Rules to know",
+    "tips": "Good to know",
+    "official": "Official text",
+    "missing": "The travel sheet for this country is not available yet."
+  },
+  "compare": {
+    "title": "Compare two countries",
+    "lead": "Choose two countries: only the rules that differ are shown.",
+    "from": "Country you know",
+    "to": "Country you are going to",
+    "submit": "Compare",
+    "heading": "{a} and {b}",
+    "rule": "Rule",
+    "noEquivalent": "no equivalent rule recorded",
+    "notComparable": "different units: no direct comparison",
+    "unknown": "one of the values is to be confirmed",
+    "noDifference": "No difference among the recorded rules.",
+    "hiddenSame": "{count, plural, one {# identical rule is not shown.} other {# identical rules are not shown.}}",
+    "sameCountry": "Choose two different countries."
+  },
+  "signs": {
+    "title": "Road signs",
+    "lead": "Find a sign by shape, colour, word or country.",
+    "query": "Word or official code",
+    "shape": "Shape",
+    "colour": "Colour",
+    "country": "Country",
+    "any": "All",
+    "submit": "Search",
+    "reset": "Clear filters",
+    "results": "{count, plural, =0 {No sign matches.} one {# sign} other {# signs}}",
+    "officialCodes": "Official codes:",
+    "noCountry": "Country not referenced yet",
+    "shapes": {
+      "octagon": "Octagon",
+      "triangle_down": "Triangle pointing down",
+      "triangle_up": "Triangle pointing up",
+      "circle": "Circle",
+      "square": "Square or rectangle",
+      "diamond": "Diamond"
+    },
+    "colours": {
+      "red": "Red",
+      "white": "White",
+      "blue": "Blue",
+      "yellow": "Yellow",
+      "black": "Black"
+    }
   },
   "footer": {
     "disclaimer": "This site is not an official examination service. It does not replace the mandatory training of each country."

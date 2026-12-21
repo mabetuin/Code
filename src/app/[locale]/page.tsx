@@ -7,6 +7,7 @@ import {
   countryEndonym,
   countryName,
 } from "@/domains/regles/domain/countries";
+import { secondaryButton } from "@/design/components/page";
 import { alternatesFor } from "@/i18n/alternates";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -60,6 +61,24 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               </li>
             );
           })}
+        </ul>
+      </section>
+
+      <section aria-labelledby="tools" className="mt-12">
+        <h2 id="tools" className="text-xl font-semibold">
+          {t("tools")}
+        </h2>
+        <ul className="mt-4 flex flex-wrap gap-3">
+          <li>
+            <Link href="/compare" className={secondaryButton}>
+              {t("compare")}
+            </Link>
+          </li>
+          <li>
+            <Link href="/signs" className={secondaryButton}>
+              {t("signs")}
+            </Link>
+          </li>
         </ul>
       </section>
     </main>

@@ -1,0 +1,82 @@
+# France. Valeurs relevées sur service-public.gouv.fr (DILA, Premier ministre), qui cite le
+# Code de la route. Légifrance n'a pas pu être ouvert (protection anti-robot) : la vérification
+# sur le texte même du Code reste à faire par l'expert (voir docs/A_VALIDER.md).
+# Statut de chaque version : brouillon, jusqu'à validation par un expert français.
+country: fr
+rules:
+  - key: speed.urban.default
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 50 }
+        sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F19460
+        sourceRef: "Service-public.gouv.fr, fiche F19460 « Vitesse au volant » (vérifiée le 29 décembre 2025), d'après le Code de la route, art. R413-1 à R413-16"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+        note:
+          fr: L'autorité locale chargée de la circulation peut réduire cette vitesse.
+          en: The local traffic authority may set a lower limit.
+  - key: speed.rural.default
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 80 }
+        sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F19460
+        sourceRef: "Service-public.gouv.fr, fiche F19460 (vérifiée le 29 décembre 2025), ligne « Route à double-sens, sans séparateur central »"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+        note:
+          fr: Routes à double sens sans séparateur central. L'autorité locale peut porter la limite à 90 km/h sur les sections qui dépendent d'elle.
+          en: Two-way roads without a central separator. The local authority may raise the limit to 90 km/h on the sections it manages.
+  - key: speed.rural.divided
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 110 }
+        sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F19460
+        sourceRef: "Service-public.gouv.fr, fiche F19460 (vérifiée le 29 décembre 2025), ligne « Route à 2 chaussées séparées par 1 terre-plein central »"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: speed.motorway.default
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 130 }
+        sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F19460
+        sourceRef: "Service-public.gouv.fr, fiche F19460 (vérifiée le 29 décembre 2025), ligne « Autoroute », règle générale"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: speed.motorway.wet
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 110 }
+        sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F19460
+        sourceRef: "Service-public.gouv.fr, fiche F19460 (vérifiée le 29 décembre 2025), « Par temps de pluie ou autres précipitations », ligne « Autoroute »"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: speed.low_visibility
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 50 }
+        sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F19460
+        sourceRef: "Service-public.gouv.fr, fiche F19460 (vérifiée le 29 décembre 2025), « En cas de visibilité inférieure à 50 m », toutes les voies"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: alcohol.blood.general
+    unit: g/L
+    versions:
+      - value: { kind: number, value: 0.5 }
+        sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F2881
+        sourceRef: "Service-public.gouv.fr, fiche F2881 « Alcool au volant » (vérifiée le 27 août 2026), d'après le Code de la route, art. R234-1 à R234-7"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+        note:
+          fr: Interdit à partir de ce taux (égal ou supérieur), soit 0,25 mg par litre d'air expiré.
+          en: Prohibited from this level (equal or above), i.e. 0.25 mg per litre of exhaled air.
+  - key: alcohol.blood.novice
+    unit: g/L
+    versions:
+      - value: { kind: number, value: 0.2 }
+        sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F2881
+        sourceRef: "Service-public.gouv.fr, fiche F2881 (vérifiée le 27 août 2026), cas « Vous avez un permis probatoire »"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+        note:
+          fr: Permis probatoire, conduite accompagnée ou permis limité aux véhicules avec éthylotest anti-démarrage. Interdit à partir de ce taux, soit 0,10 mg par litre d'air expiré.
+          en: Probationary licence, accompanied driving, or licence limited to vehicles with an alcohol interlock. Prohibited from this level, i.e. 0.10 mg per litre of exhaled air.

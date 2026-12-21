@@ -1,0 +1,38 @@
+# France. Valeurs citées par clé (content/rules/fr.yaml).
+# Statut : brouillon rédigé par Claude, à relire par un expert français. Traduction à relire.
+kind: lesson
+slug: alcohol
+country: fr
+sourceLocale: fr
+position: 2
+texts:
+  fr:
+    title: L'alcool au volant en France
+    summary: Les taux à ne pas atteindre, et pourquoi le plus sûr est de ne pas boire.
+    minutes: 3
+    sections:
+      - heading: Le taux interdit
+        paragraphs:
+          - Il est interdit de conduire avec un taux d'alcool dans le sang de {{rule:alcohol.blood.general}} ou plus.
+      - heading: Les jeunes conducteurs
+        paragraphs:
+          - Avec un permis probatoire, ou en conduite accompagnée, la limite est de {{rule:alcohol.blood.novice}}.
+          - Le plus sûr est de ne pas boire du tout avant de conduire.
+      - heading: Pourquoi c'est dangereux
+        paragraphs:
+          - L'alcool allonge le temps de réaction et réduit la vigilance, bien avant que l'on se sente ivre.
+  en:
+    title: Drinking and driving in France
+    summary: The levels you must not reach, and why not drinking is the safest choice.
+    minutes: 3
+    sections:
+      - heading: The prohibited level
+        paragraphs:
+          - It is prohibited to drive with a blood alcohol level of {{rule:alcohol.blood.general}} or more.
+      - heading: Novice drivers
+        paragraphs:
+          - With a probationary licence, or during accompanied driving, the limit is {{rule:alcohol.blood.novice}}.
+          - The safest choice is not to drink at all before driving.
+      - heading: Why it is dangerous
+        paragraphs:
+          - Alcohol lengthens reaction time and lowers alertness, long before you feel drunk.

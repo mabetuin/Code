@@ -21,11 +21,99 @@
   "home": {
     "title": "Le regole della strada di ogni paese europeo, nella tua lingua",
     "lead": "Scegli il paese di cui vuoi imparare le regole. Puoi cambiare lingua in qualsiasi momento senza cambiare paese.",
-    "chooseCountry": "Quale paese stai studiando?"
+    "chooseCountry": "Quale paese stai studiando?",
+    "tools": "Per tutti i paesi",
+    "compare": "Confrontare due paesi",
+    "signs": "Cercare un segnale"
   },
   "country": {
-    "inPreparation": "Il modulo di questo paese è in preparazione. Lezioni, esercitazioni e simulazioni d'esame arriveranno nelle prossime versioni.",
+    "start": "Inizia le lezioni",
+    "more": "Anche per questo paese",
+    "travel": "Scheda di viaggio",
+    "travelHint": "L'essenziale prima di partire, senza account.",
+    "compare": "Confrontare con un altro paese",
+    "compareHint": "Solo le regole che cambiano.",
+    "signs": "Segnali di questo paese",
+    "signsHint": "Cerca per forma, colore o parola.",
     "changeCountry": "Cambia paese"
+  },
+  "lessons": {
+    "title": "Lezioni",
+    "common": "Base comune europea",
+    "commonHint": "Valida in tutta l'Unione.",
+    "national": "Regole proprie di questo paese",
+    "minutes": "{count} min",
+    "empty": "Ancora nessuna lezione disponibile.",
+    "all": "Tutte le lezioni"
+  },
+  "lesson": {
+    "fallback": "Questa pagina non è ancora tradotta nella tua lingua. È mostrata in {shown}.",
+    "listen": "Ascolta la lezione",
+    "pause": "Pausa",
+    "resume": "Riprendi",
+    "stop": "Interrompi",
+    "captions": "Sottotitoli",
+    "audioHelp": "Lettura con la voce sintetica del tuo dispositivo.",
+    "rulesUsed": "Regole citate e fonti"
+  },
+  "rules": {
+    "none": "nessun limite generale",
+    "prohibited": "vietato",
+    "unknown": "valore da confermare",
+    "source": "Fonte:",
+    "consulted": "consultata il {date}",
+    "inForceSince": "in vigore dal {date}",
+    "upcoming": "Dal {date}: {value}"
+  },
+  "travel": {
+    "rules": "Le regole da conoscere",
+    "tips": "Buono a sapersi",
+    "official": "Testo ufficiale",
+    "missing": "La scheda di questo paese non è ancora disponibile."
+  },
+  "compare": {
+    "title": "Confrontare due paesi",
+    "lead": "Scegli due paesi: sono mostrate solo le regole diverse.",
+    "from": "Paese che conosci",
+    "to": "Paese in cui vai",
+    "submit": "Confronta",
+    "heading": "{a} e {b}",
+    "rule": "Regola",
+    "noEquivalent": "nessuna regola equivalente registrata",
+    "notComparable": "unità diverse: confronto diretto impossibile",
+    "unknown": "uno dei valori è da confermare",
+    "noDifference": "Nessuna differenza tra le regole registrate.",
+    "hiddenSame": "{count, plural, one {# regola identica non è mostrata.} other {# regole identiche non sono mostrate.}}",
+    "sameCountry": "Scegli due paesi diversi."
+  },
+  "signs": {
+    "title": "Segnali",
+    "lead": "Cerca un segnale per forma, colore, parola o paese.",
+    "query": "Parola o codice ufficiale",
+    "shape": "Forma",
+    "colour": "Colore",
+    "country": "Paese",
+    "any": "Tutti",
+    "submit": "Cerca",
+    "reset": "Cancella i filtri",
+    "results": "{count, plural, =0 {Nessun segnale corrisponde.} one {# segnale} other {# segnali}}",
+    "officialCodes": "Codici ufficiali:",
+    "noCountry": "Paese non ancora registrato",
+    "shapes": {
+      "octagon": "Ottagono",
+      "triangle_down": "Triangolo con la punta in basso",
+      "triangle_up": "Triangolo con la punta in alto",
+      "circle": "Cerchio",
+      "square": "Quadrato o rettangolo",
+      "diamond": "Rombo"
+    },
+    "colours": {
+      "red": "Rosso",
+      "white": "Bianco",
+      "blue": "Blu",
+      "yellow": "Giallo",
+      "black": "Nero"
+    }
   },
   "footer": {
     "disclaimer": "Questo sito non è un servizio ufficiale d'esame. Non sostituisce la formazione obbligatoria di ciascun paese."

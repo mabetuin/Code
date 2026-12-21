@@ -21,11 +21,99 @@
   "home": {
     "title": "De verkeersregels van elk Europees land, in jouw taal",
     "lead": "Kies het land waarvan je de regels wilt leren. Je kunt op elk moment van taal wisselen zonder van land te wisselen.",
-    "chooseCountry": "Voor welk land leer je?"
+    "chooseCountry": "Voor welk land leer je?",
+    "tools": "Voor alle landen",
+    "compare": "Twee landen vergelijken",
+    "signs": "Een verkeersbord zoeken"
   },
   "country": {
-    "inPreparation": "De module voor dit land is in voorbereiding. Lessen, oefeningen en proefexamens volgen in de volgende versies.",
+    "start": "Begin met de lessen",
+    "more": "Ook voor dit land",
+    "travel": "Reisinformatie",
+    "travelHint": "Het belangrijkste voor vertrek, zonder account.",
+    "compare": "Vergelijken met een ander land",
+    "compareHint": "Alleen de regels die verschillen.",
+    "signs": "Verkeersborden van dit land",
+    "signsHint": "Zoeken op vorm, kleur of woord.",
     "changeCountry": "Ander land kiezen"
+  },
+  "lessons": {
+    "title": "Lessen",
+    "common": "Gemeenschappelijk Europees deel",
+    "commonHint": "Geldig in de hele Unie.",
+    "national": "Regels van dit land",
+    "minutes": "{count} min",
+    "empty": "Nog geen lessen beschikbaar.",
+    "all": "Alle lessen"
+  },
+  "lesson": {
+    "fallback": "Deze pagina is nog niet in jouw taal vertaald. Ze wordt getoond in het {shown}.",
+    "listen": "Luister naar de les",
+    "pause": "Pauze",
+    "resume": "Verder",
+    "stop": "Stoppen",
+    "captions": "Ondertiteling",
+    "audioHelp": "Voorgelezen door de synthetische stem van je apparaat.",
+    "rulesUsed": "Geciteerde regels en bronnen"
+  },
+  "rules": {
+    "none": "geen algemene limiet",
+    "prohibited": "verboden",
+    "unknown": "waarde nog te bevestigen",
+    "source": "Bron:",
+    "consulted": "geraadpleegd op {date}",
+    "inForceSince": "van kracht sinds {date}",
+    "upcoming": "Vanaf {date}: {value}"
+  },
+  "travel": {
+    "rules": "Regels om te kennen",
+    "tips": "Goed om te weten",
+    "official": "Officiële tekst",
+    "missing": "De reisinformatie voor dit land is nog niet beschikbaar."
+  },
+  "compare": {
+    "title": "Twee landen vergelijken",
+    "lead": "Kies twee landen: alleen de regels die verschillen worden getoond.",
+    "from": "Land dat je kent",
+    "to": "Land waar je naartoe gaat",
+    "submit": "Vergelijken",
+    "heading": "{a} en {b}",
+    "rule": "Regel",
+    "noEquivalent": "geen vergelijkbare regel vastgelegd",
+    "notComparable": "verschillende eenheden: geen directe vergelijking mogelijk",
+    "unknown": "een van de waarden moet nog worden bevestigd",
+    "noDifference": "Geen verschillen tussen de vastgelegde regels.",
+    "hiddenSame": "{count, plural, one {# gelijke regel wordt niet getoond.} other {# gelijke regels worden niet getoond.}}",
+    "sameCountry": "Kies twee verschillende landen."
+  },
+  "signs": {
+    "title": "Verkeersborden",
+    "lead": "Zoek een bord op vorm, kleur, woord of land.",
+    "query": "Woord of officiële code",
+    "shape": "Vorm",
+    "colour": "Kleur",
+    "country": "Land",
+    "any": "Alle",
+    "submit": "Zoeken",
+    "reset": "Filters wissen",
+    "results": "{count, plural, =0 {Geen bord gevonden.} one {# bord} other {# borden}}",
+    "officialCodes": "Officiële codes:",
+    "noCountry": "Land nog niet vastgelegd",
+    "shapes": {
+      "octagon": "Achthoek",
+      "triangle_down": "Driehoek met de punt naar beneden",
+      "triangle_up": "Driehoek met de punt naar boven",
+      "circle": "Cirkel",
+      "square": "Vierkant of rechthoek",
+      "diamond": "Ruit"
+    },
+    "colours": {
+      "red": "Rood",
+      "white": "Wit",
+      "blue": "Blauw",
+      "yellow": "Geel",
+      "black": "Zwart"
+    }
   },
   "footer": {
     "disclaimer": "Deze site is geen officiële examendienst. Hij vervangt niet de verplichte opleiding van elk land."

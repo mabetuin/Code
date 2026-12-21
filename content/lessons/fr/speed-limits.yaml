@@ -1,0 +1,47 @@
+# France. Les valeurs ne figurent jamais ici : chaque {{rule:clé}} est remplacé à l'affichage
+# par la valeur en vigueur (content/rules/fr.yaml).
+# Statut : brouillon rédigé par Claude, à relire par un expert français. Traduction à relire.
+kind: lesson
+slug: speed-limits
+country: fr
+sourceLocale: fr
+position: 1
+texts:
+  fr:
+    title: Les limitations de vitesse en France
+    summary: Les vitesses maximales pour une voiture, selon le type de route et la météo.
+    minutes: 4
+    sections:
+      - heading: En agglomération
+        paragraphs:
+          - En agglomération, la vitesse maximale est de {{rule:speed.urban.default}}. L'autorité locale peut fixer une limite plus basse, indiquée par des panneaux.
+      - heading: Hors agglomération
+        paragraphs:
+          - Sur une route à double sens sans séparateur central, la limite est de {{rule:speed.rural.default}}. L'autorité locale peut la relever sur certaines sections, et les panneaux l'indiquent alors.
+          - Sur une route à deux chaussées séparées par un terre-plein central, la limite est de {{rule:speed.rural.divided}}.
+      - heading: Sur autoroute
+        paragraphs:
+          - La limite est de {{rule:speed.motorway.default}}. Par temps de pluie ou d'autres précipitations, elle descend à {{rule:speed.motorway.wet}}.
+      - heading: Quand on voit mal
+        paragraphs:
+          - Si la visibilité est inférieure à 50 mètres, la vitesse maximale est de {{rule:speed.low_visibility}}, quelle que soit la route.
+          - Ces vitesses sont des maximums. Adaptez toujours votre vitesse à la circulation, à la visibilité et à l'état de la route.
+  en:
+    title: Speed limits in France
+    summary: Maximum speeds for a car, by type of road and weather.
+    minutes: 4
+    sections:
+      - heading: In built-up areas
+        paragraphs:
+          - In built-up areas, the maximum speed is {{rule:speed.urban.default}}. The local authority may set a lower limit, shown by signs.
+      - heading: Outside built-up areas
+        paragraphs:
+          - On a two-way road without a central separator, the limit is {{rule:speed.rural.default}}. The local authority may raise it on some sections, and signs then show it.
+          - On a road with two carriageways separated by a central reservation, the limit is {{rule:speed.rural.divided}}.
+      - heading: On motorways
+        paragraphs:
+          - The limit is {{rule:speed.motorway.default}}. In rain or other precipitation, it drops to {{rule:speed.motorway.wet}}.
+      - heading: When visibility is poor
+        paragraphs:
+          - If visibility is below 50 metres, the maximum speed is {{rule:speed.low_visibility}}, whatever the road.
+          - These speeds are maximums. Always adapt your speed to traffic, visibility and road conditions.

@@ -1,0 +1,360 @@
+# Panneaux de démonstration (F09). Les dessins sont des créations originales simplifiées
+# (public/signs/), pas des reproductions des modèles officiels.
+# Un pays n'est rattaché à un panneau qu'avec le texte officiel qui le définit, réellement ouvert.
+# France : aucun rattachement, la source officielle (arrêté du 24 novembre 1967) n'a pas pu être
+# ouverte (voir docs/A_VALIDER.md). Espagne : seuls les codes confirmés dans le texte ouvert.
+# Statut : brouillon, textes et traductions à relire.
+- slug: stop
+  shape: octagon
+  colours: [red, white]
+  image: /signs/stop.svg
+  sourceLocale: fr
+  countries:
+    - code: de
+      officialCode: Zeichen 206
+      sourceUrl: https://www.gesetze-im-internet.de/stvo_2013/anlage_2.html
+      sourceRef: StVO, Anlage 2, Zeichen 206 « Halt. Vorfahrt gewähren. »
+    - code: es
+      officialCode: R-2
+      sourceUrl: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+      sourceRef: Reglamento General de Circulación, catálogo, marca M-4.1 « señal de detención obligatoria (R-2) »
+    - code: it
+      officialCode: fig. II.37
+      sourceUrl: https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1992-12-16;495~art107
+      sourceRef: Regolamento del Codice della strada (DPR 495/1992), art. 107, « FERMARSI E DARE PRECEDENZA (fig. II.37) »
+    - code: nl
+      officialCode: B7
+      sourceUrl: https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml
+      sourceRef: RVV 1990, bijlage 1, B7 « Stop; verleen voorrang aan bestuurders op de kruisende weg »
+  texts:
+    fr:
+      {
+        name: Arrêt obligatoire (stop),
+        meaning: "Marquez l'arrêt à la ligne, puis cédez le passage aux véhicules de la route que vous abordez.",
+        keywords: [stop, arrêt, priorité, intersection],
+      }
+    en:
+      {
+        name: Stop,
+        meaning: Stop at the line,
+        then give way to traffic on the road you are entering.,
+        keywords: [stop, halt, priority, junction],
+      }
+    de:
+      {
+        name: Halt. Vorfahrt gewähren,
+        meaning: An der Haltlinie anhalten und dem Verkehr auf der kreuzenden Straße Vorfahrt gewähren.,
+        keywords: [stopp, halt, vorfahrt, kreuzung],
+      }
+    es:
+      {
+        name: Detención obligatoria (STOP),
+        meaning: Deténgase ante la línea y ceda el paso a los vehículos de la vía a la que se aproxima.,
+        keywords: [stop, detención, prioridad, intersección],
+      }
+    it:
+      {
+        name: Fermarsi e dare precedenza (stop),
+        meaning: Fermarsi alla striscia di arresto e dare la precedenza ai veicoli della strada che si incrocia.,
+        keywords: [stop, fermarsi, precedenza, incrocio],
+      }
+    nl:
+      {
+        name: Stop,
+        meaning: Stoppen bij de stopstreep en voorrang verlenen aan bestuurders op de kruisende weg.,
+        keywords: [stop, stoppen, voorrang, kruispunt],
+      }
+- slug: give-way
+  shape: triangle_down
+  colours: [red, white]
+  image: /signs/give-way.svg
+  sourceLocale: fr
+  countries:
+    - code: de
+      officialCode: Zeichen 205
+      sourceUrl: https://www.gesetze-im-internet.de/stvo_2013/anlage_2.html
+      sourceRef: StVO, Anlage 2, Zeichen 205 « Vorfahrt gewähren. »
+    - code: es
+      officialCode: R-1
+      sourceUrl: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+      sourceRef: Reglamento General de Circulación, catálogo, marca M-4.2 « señal vertical (R-1) o marca vial de ceda el paso »
+    - code: it
+      officialCode: fig. II.36
+      sourceUrl: https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1992-12-16;495~art106
+      sourceRef: Regolamento del Codice della strada (DPR 495/1992), art. 106, « DARE PRECEDENZA (fig. II.36) »
+    - code: nl
+      officialCode: B6
+      sourceUrl: https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml
+      sourceRef: RVV 1990, bijlage 1, B6 « Verleen voorrang aan bestuurders op de kruisende weg »
+  texts:
+    fr:
+      {
+        name: Cédez le passage,
+        meaning: "Cédez le passage aux véhicules de la route que vous abordez, en vous arrêtant si nécessaire.",
+        keywords: [cédez, priorité, intersection, triangle],
+      }
+    en:
+      {
+        name: Give way,
+        meaning: Give way to traffic on the road you are entering,
+        stopping if necessary.,
+        keywords: [give way, yield, priority, junction],
+      }
+    de:
+      {
+        name: Vorfahrt gewähren,
+        meaning: Dem Verkehr auf der kreuzenden Straße Vorfahrt gewähren,
+        wenn nötig anhalten.,
+        keywords: [vorfahrt, kreuzung, dreieck],
+      }
+    es:
+      {
+        name: Ceda el paso,
+        meaning: Ceda el paso a los vehículos de la vía a la que se aproxima,
+        deteniéndose si es necesario.,
+        keywords: [ceda, prioridad, intersección, triángulo],
+      }
+    it:
+      {
+        name: Dare precedenza,
+        meaning: Dare la precedenza ai veicoli della strada su cui ci si immette o che si attraversa.,
+        keywords: [precedenza, incrocio, triangolo],
+      }
+    nl:
+      {
+        name: Voorrang verlenen,
+        meaning: Voorrang verlenen aan bestuurders op de kruisende weg,
+        zo nodig stoppen.,
+        keywords: [voorrang, haaientanden, kruispunt, driehoek],
+      }
+- slug: no-entry
+  shape: circle
+  colours: [red, white]
+  image: /signs/no-entry.svg
+  sourceLocale: fr
+  countries:
+    - code: de
+      officialCode: Zeichen 267
+      sourceUrl: https://www.gesetze-im-internet.de/stvo_2013/anlage_2.html
+      sourceRef: StVO, Anlage 2, Zeichen 267 « Verbot der Einfahrt »
+    - code: it
+      officialCode: fig. II.47
+      sourceUrl: https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1992-12-16;495~art116
+      sourceRef: Regolamento del Codice della strada (DPR 495/1992), art. 116, « SENSO VIETATO (fig. II.47) »
+    - code: nl
+      officialCode: C2
+      sourceUrl: https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml
+      sourceRef: RVV 1990, bijlage 1, C2 « Eenrichtingsweg, in deze richting gesloten voor voertuigen »
+  texts:
+    fr:
+      {
+        name: Sens interdit,
+        meaning: "Accès interdit aux véhicules dans ce sens.",
+        keywords: [sens interdit, entrée interdite, sens unique],
+      }
+    en:
+      {
+        name: No entry,
+        meaning: Vehicles may not enter in this direction.,
+        keywords: [no entry, one way, wrong way],
+      }
+    de:
+      {
+        name: Verbot der Einfahrt,
+        meaning: Fahrzeuge dürfen in dieser Richtung nicht einfahren.,
+        keywords: [einfahrt verboten, einbahnstraße],
+      }
+    es:
+      {
+        name: Entrada prohibida,
+        meaning: Los vehículos no pueden entrar en este sentido.,
+        keywords: [entrada prohibida, sentido prohibido, sentido único],
+      }
+    it:
+      {
+        name: Senso vietato,
+        meaning: Divieto di accesso ai veicoli in questo senso di marcia.,
+        keywords: [senso vietato, divieto di accesso, senso unico],
+      }
+    nl:
+      {
+        name: Eenrichtingsweg,
+        gesloten in deze richting,
+        meaning: Voertuigen mogen in deze richting niet inrijden.,
+        keywords: [eenrichtingsweg, inrijverbod, verboden in te rijden],
+      }
+- slug: speed-limit
+  shape: circle
+  colours: [red, white, black]
+  image: /signs/speed-limit.svg
+  sourceLocale: fr
+  countries:
+    - code: de
+      officialCode: Zeichen 274
+      sourceUrl: https://www.gesetze-im-internet.de/stvo_2013/anlage_2.html
+      sourceRef: StVO, Anlage 2, Zeichen 274 « Zulässige Höchstgeschwindigkeit »
+    - code: es
+      officialCode: R-301
+      sourceUrl: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+      sourceRef: Reglamento General de Circulación, catálogo, « R-301 Velocidad máxima »
+    - code: it
+      officialCode: fig. II.50
+      sourceUrl: https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1992-12-16;495~art116
+      sourceRef: Regolamento del Codice della strada (DPR 495/1992), art. 116, « LIMITE MASSIMO DI VELOCITÀ (fig. II.50) »
+    - code: nl
+      officialCode: A1
+      sourceUrl: https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml
+      sourceRef: RVV 1990, bijlage 1, A1 « Maximumsnelheid »
+  texts:
+    fr:
+      {
+        name: Limitation de vitesse,
+        meaning: "Vitesse maximale autorisée, en km/h, indiquée sur le panneau.",
+        keywords: [vitesse, limitation, maximum, km/h],
+      }
+    en:
+      {
+        name: Speed limit,
+        meaning: Maximum speed allowed,
+        in km/h,
+        shown on the sign.,
+        keywords: [speed, limit, maximum, km/h],
+      }
+    de:
+      {
+        name: Zulässige Höchstgeschwindigkeit,
+        meaning: Die auf dem Zeichen angegebene Höchstgeschwindigkeit in km/h.,
+        keywords: [geschwindigkeit, tempolimit, höchstgeschwindigkeit, km/h],
+      }
+    es:
+      {
+        name: Velocidad máxima,
+        meaning: Velocidad máxima permitida,
+        en km/h,
+        indicada en la señal.,
+        keywords: [velocidad, límite, máxima, km/h],
+      }
+    it:
+      {
+        name: Limite massimo di velocità,
+        meaning: Velocità massima consentita,
+        in km/h,
+        indicata sul segnale.,
+        keywords: [velocità, limite, massima, km/h],
+      }
+    nl:
+      {
+        name: Maximumsnelheid,
+        meaning: De maximaal toegestane snelheid in km/h die op het bord staat.,
+        keywords: [snelheid, maximumsnelheid, limiet, km/h],
+      }
+- slug: no-overtaking
+  shape: circle
+  colours: [red, white, black]
+  image: /signs/no-overtaking.svg
+  sourceLocale: fr
+  countries:
+    - code: de
+      officialCode: Zeichen 276
+      sourceUrl: https://www.gesetze-im-internet.de/stvo_2013/anlage_2.html
+      sourceRef: StVO, Anlage 2, Zeichen 276 « Überholverbot für Kraftfahrzeuge aller Art »
+    - code: it
+      officialCode: fig. II.48
+      sourceUrl: https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1992-12-16;495~art116
+      sourceRef: Regolamento del Codice della strada (DPR 495/1992), art. 116, « DIVIETO DI SORPASSO (fig. II.48) »
+    - code: nl
+      officialCode: F1
+      sourceUrl: https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml
+      sourceRef: RVV 1990, bijlage 1, F1 « Verbod voor motorvoertuigen om elkaar onderling in te halen »
+  texts:
+    fr:
+      {
+        name: Interdiction de dépasser,
+        meaning: "Interdit de dépasser les autres véhicules à moteur. Les exceptions varient selon les pays.",
+        keywords: [dépasser, dépassement, interdiction],
+      }
+    en:
+      {
+        name: No overtaking,
+        meaning: Overtaking other motor vehicles is prohibited. Exceptions vary by country.,
+        keywords: [overtaking, passing, prohibited],
+      }
+    de:
+      {
+        name: Überholverbot,
+        meaning: Kraftfahrzeuge dürfen nicht überholt werden. Ausnahmen unterscheiden sich je nach Land.,
+        keywords: [überholen, überholverbot],
+      }
+    es:
+      {
+        name: Adelantamiento prohibido,
+        meaning: Prohibido adelantar a otros vehículos de motor. Las excepciones varían según el país.,
+        keywords: [adelantar, adelantamiento, prohibido],
+      }
+    it:
+      {
+        name: Divieto di sorpasso,
+        meaning: Vietato sorpassare gli altri veicoli a motore. Le eccezioni variano da paese a paese.,
+        keywords: [sorpasso, sorpassare, divieto],
+      }
+    nl:
+      {
+        name: Inhaalverbod,
+        meaning: Motorvoertuigen mogen elkaar niet inhalen. De uitzonderingen verschillen per land.,
+        keywords: [inhalen, inhaalverbod],
+      }
+- slug: roundabout
+  shape: circle
+  colours: [blue, white]
+  image: /signs/roundabout.svg
+  sourceLocale: fr
+  countries:
+    - code: de
+      officialCode: Zeichen 215
+      sourceUrl: https://www.gesetze-im-internet.de/stvo_2013/anlage_2.html
+      sourceRef: StVO, Anlage 2, Zeichen 215 « Kreisverkehr »
+    - code: it
+      officialCode: fig. II.84
+      sourceUrl: https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1992-12-16;495~art122
+      sourceRef: Regolamento del Codice della strada (DPR 495/1992), art. 122, « ROTATORIA (fig. II.84) »
+    - code: nl
+      officialCode: D1
+      sourceUrl: https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml
+      sourceRef: RVV 1990, bijlage 1, D1 « Rotonde; verplichte rijrichting »
+  texts:
+    fr:
+      {
+        name: Carrefour à sens giratoire obligatoire,
+        meaning: "Circulez dans le sens indiqué par les flèches.",
+        keywords: [rond-point, giratoire, sens obligatoire],
+      }
+    en:
+      {
+        name: Roundabout,
+        meaning: Drive in the direction shown by the arrows.,
+        keywords: [roundabout, traffic circle, mandatory direction],
+      }
+    de:
+      {
+        name: Kreisverkehr,
+        meaning: In der Richtung der Pfeile fahren.,
+        keywords: [kreisverkehr, kreisel],
+      }
+    es:
+      {
+        name: Intersección de sentido giratorio obligatorio,
+        meaning: Circule en el sentido indicado por las flechas.,
+        keywords: [glorieta, rotonda, sentido giratorio],
+      }
+    it:
+      {
+        name: Rotatoria,
+        meaning: Circolare nel senso indicato dalle frecce.,
+        keywords: [rotatoria, rotonda],
+      }
+    nl:
+      {
+        name: Rotonde,
+        meaning: Rijden in de richting van de pijlen.,
+        keywords: [rotonde, verplichte rijrichting],
+      }

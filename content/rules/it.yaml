@@ -1,0 +1,80 @@
+# Italie. Codice della strada (D.Lgs. 30 aprile 1992, n. 285), texte en vigueur sur normattiva.it.
+# Statut : brouillon, jusqu'à validation par un expert italien.
+country: it
+rules:
+  - key: speed.urban.default
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 50 }
+        sourceUrl: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art142
+        sourceRef: "Codice della strada, art. 142, comma 1"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+        note:
+          it: Elevabile fino a 70 km/h sulle strade urbane che lo consentono, previa installazione degli appositi segnali.
+          fr: Peut être portée à 70 km/h sur les routes urbaines adaptées, avec une signalisation spécifique.
+          en: May be raised to 70 km/h on suitable urban roads, with specific signs.
+  - key: speed.rural.default
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 90 }
+        sourceUrl: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art142
+        sourceRef: "Codice della strada, art. 142, comma 1 (strade extraurbane secondarie e locali)"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: speed.rural.main_road
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 110 }
+        sourceUrl: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art142
+        sourceRef: "Codice della strada, art. 142, comma 1 (strade extraurbane principali)"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+        note:
+          it: In caso di precipitazioni atmosferiche, 90 km/h.
+          fr: 90 km/h en cas de précipitations.
+          en: 90 km/h in case of precipitation.
+  - key: speed.motorway.default
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 130 }
+        sourceUrl: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art142
+        sourceRef: "Codice della strada, art. 142, comma 1 (autostrade)"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+        note:
+          it: Sulle autostrade a tre corsie più corsia di emergenza, con controllo della velocità media, gli enti proprietari possono elevare il limite fino a 150 km/h con appositi segnali.
+          fr: Sur certaines autoroutes à trois voies avec contrôle de vitesse moyenne, le gestionnaire peut relever la limite jusqu'à 150 km/h, avec une signalisation.
+          en: On some three-lane motorways with average-speed control, the operator may raise the limit up to 150 km/h, with signs.
+  - key: speed.motorway.wet
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 110 }
+        sourceUrl: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art142
+        sourceRef: "Codice della strada, art. 142, comma 1, ultimo periodo"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: alcohol.blood.general
+    unit: g/L
+    versions:
+      - value: { kind: number, value: 0.5 }
+        sourceUrl: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art186
+        sourceRef: "Codice della strada, art. 186, commi 2 e 6"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+        note:
+          it: Oltre 0,5 g/l il conducente è considerato in stato di ebbrezza.
+          fr: Au-delà de 0,5 g/l, le conducteur est considéré en état d'ivresse.
+          en: Above 0.5 g/l, the driver is considered intoxicated.
+  - key: alcohol.blood.novice
+    unit: null
+    versions:
+      - value: { kind: prohibited }
+        sourceUrl: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art186bis
+        sourceRef: "Codice della strada, art. 186-bis, comma 1, lettera a)"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+        note:
+          it: Vietato guidare dopo aver assunto bevande alcoliche per i conducenti di età inferiore a ventuno anni e nei primi tre anni dal conseguimento della patente B.
+          fr: Interdit de conduire après avoir bu de l'alcool avant 21 ans et pendant les trois premières années du permis B.
+          en: Driving after drinking alcohol is prohibited under 21 and during the first three years of the B licence.

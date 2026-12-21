@@ -1,0 +1,49 @@
+# Tronc commun, chapitre 3 (la route : distances, freinage). Aucune règle nationale.
+# Les distances ci-dessous sont de simples conversions (vitesse en km/h divisée par 3,6).
+# Statut : brouillon rédigé par Claude, à relire par un expert. Traduction anglaise à relire.
+kind: lesson
+slug: reaction-distance
+country: null
+sourceLocale: fr
+position: 3
+texts:
+  fr:
+    title: Le temps de réaction
+    summary: Pendant que vous réagissez, la voiture continue d'avancer. Combien de mètres ?
+    minutes: 4
+    sections:
+      - heading: La voiture avance pendant que vous réagissez
+        paragraphs:
+          - Entre le moment où vous voyez un danger et celui où vous appuyez sur le frein, il s'écoule un temps de réaction. Pendant ce temps, la voiture garde sa vitesse.
+          - La distance parcourue est égale à la vitesse multipliée par le temps de réaction.
+        illustration:
+          src: /illustrations/reaction-distance.svg
+          alt: Trois barres horizontales montrent la distance parcourue en une seconde à 50, 90 et 130 km/h, soit environ 14, 25 et 36 mètres.
+      - heading: Quelques ordres de grandeur
+        paragraphs:
+          - À 50 km/h, une voiture parcourt près de 14 mètres par seconde. À 90 km/h, 25 mètres. À 130 km/h, environ 36 mètres.
+          - Si vous mettez une seconde à réagir, la voiture a déjà parcouru cette distance avant même de commencer à freiner.
+      - heading: Ce qui allonge le temps de réaction
+        paragraphs:
+          - La fatigue, l'alcool, certains médicaments et le téléphone allongent le temps de réaction.
+          - À cette distance s'ajoute ensuite la distance de freinage, qui dépend de la vitesse, de l'état de la route et des pneus. Elle est plus longue sur route mouillée. Gardez donc une distance suffisante avec le véhicule qui vous précède.
+  en:
+    title: Reaction time
+    summary: While you react, the car keeps moving. How many metres?
+    minutes: 4
+    sections:
+      - heading: The car moves while you react
+        paragraphs:
+          - Between the moment you see a hazard and the moment you press the brake, a reaction time passes. During that time, the car keeps its speed.
+          - The distance covered equals the speed multiplied by the reaction time.
+        illustration:
+          src: /illustrations/reaction-distance.svg
+          alt: Three horizontal bars show the distance covered in one second at 50, 90 and 130 km/h, about 14, 25 and 36 metres.
+      - heading: Some orders of magnitude
+        paragraphs:
+          - At 50 km/h, a car covers nearly 14 metres per second. At 90 km/h, 25 metres. At 130 km/h, about 36 metres.
+          - If you take one second to react, the car has already covered that distance before it even starts braking.
+      - heading: What lengthens reaction time
+        paragraphs:
+          - Fatigue, alcohol, some medicines and the phone lengthen reaction time.
+          - The braking distance then comes on top of this distance. It depends on speed, road condition and tyres, and is longer on a wet road. So keep a sufficient distance from the vehicle in front.

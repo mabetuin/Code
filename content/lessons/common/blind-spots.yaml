@@ -1,0 +1,48 @@
+# Tronc commun, chapitre 3 (la route) et 4 (les autres usagers). Aucune règle nationale.
+# Statut : brouillon rédigé par Claude, à relire par un expert. Traduction anglaise à relire.
+kind: lesson
+slug: blind-spots
+country: null
+sourceLocale: fr
+position: 1
+texts:
+  fr:
+    title: Les angles morts
+    summary: Repérer les zones que vous ne voyez pas, et celles où les autres ne vous voient pas.
+    minutes: 3
+    sections:
+      - heading: Ce qu'est un angle mort
+        paragraphs:
+          - Un angle mort est une zone autour du véhicule que le conducteur ne voit ni directement, ni dans ses rétroviseurs.
+          - Sa taille dépend du véhicule. Elle est bien plus grande pour un camion, un bus ou un camping-car que pour une voiture.
+        illustration:
+          src: /illustrations/blind-spots.svg
+          alt: Vue de dessus d'une voiture. Deux zones grisées, à l'arrière gauche et à l'arrière droite, échappent aux rétroviseurs.
+      - heading: Vérifier avant de bouger
+        paragraphs:
+          - Avant de changer de voie, de tourner, de vous insérer ou de repartir après un arrêt, regardez dans vos rétroviseurs, puis tournez brièvement la tête du côté où vous allez.
+          - Ce coup d'œil ne dure qu'un instant. Il suffit à voir un cycliste ou un deux-roues que le rétroviseur ne montrait pas.
+      - heading: Les angles morts des autres
+        paragraphs:
+          - Les conducteurs de poids lourds et de bus ne voient pas tout ce qui se trouve près de leur véhicule, en particulier sur le côté droit et juste devant la cabine.
+          - Si vous ne voyez pas les rétroviseurs du conducteur, il ne vous voit probablement pas. Ne restez pas à côté d'un poids lourd, surtout lorsqu'il tourne.
+  en:
+    title: Blind spots
+    summary: Spot the areas you cannot see, and those where others cannot see you.
+    minutes: 3
+    sections:
+      - heading: What a blind spot is
+        paragraphs:
+          - A blind spot is an area around the vehicle that the driver can see neither directly nor in the mirrors.
+          - Its size depends on the vehicle. It is much larger for a lorry, a bus or a motorhome than for a car.
+        illustration:
+          src: /illustrations/blind-spots.svg
+          alt: Top view of a car. Two shaded areas, at the rear left and rear right, are out of reach of the mirrors.
+      - heading: Check before you move
+        paragraphs:
+          - Before changing lanes, turning, merging or moving off after a stop, look in your mirrors, then briefly turn your head towards the side you are going to.
+          - This glance only takes a moment. It is enough to see a cyclist or a two-wheeler that the mirror did not show.
+      - heading: Other drivers' blind spots
+        paragraphs:
+          - Lorry and bus drivers cannot see everything close to their vehicle, especially on the right-hand side and just in front of the cab.
+          - If you cannot see the driver's mirrors, the driver probably cannot see you. Do not stay alongside a lorry, especially when it is turning.

@@ -21,11 +21,99 @@
   "home": {
     "title": "Die Verkehrsregeln jedes europäischen Landes – in Ihrer Sprache",
     "lead": "Wählen Sie das Land, dessen Regeln Sie lernen möchten. Die Sprache können Sie jederzeit wechseln, ohne das Land zu wechseln.",
-    "chooseCountry": "Für welches Land lernen Sie?"
+    "chooseCountry": "Für welches Land lernen Sie?",
+    "tools": "Für alle Länder",
+    "compare": "Zwei Länder vergleichen",
+    "signs": "Ein Verkehrszeichen suchen"
   },
   "country": {
-    "inPreparation": "Das Modul für dieses Land wird vorbereitet. Lektionen, Übungen und Probeprüfungen folgen in den nächsten Versionen.",
+    "start": "Mit den Lektionen beginnen",
+    "more": "Außerdem für dieses Land",
+    "travel": "Reiseinfo",
+    "travelHint": "Das Wichtigste vor der Abfahrt, ohne Konto.",
+    "compare": "Mit einem anderen Land vergleichen",
+    "compareHint": "Nur die Regeln, die sich unterscheiden.",
+    "signs": "Verkehrszeichen dieses Landes",
+    "signsHint": "Nach Form, Farbe oder Wort suchen.",
     "changeCountry": "Land wechseln"
+  },
+  "lessons": {
+    "title": "Lektionen",
+    "common": "Gemeinsamer europäischer Teil",
+    "commonHint": "Gilt in der ganzen Union.",
+    "national": "Regeln dieses Landes",
+    "minutes": "{count} Min.",
+    "empty": "Noch keine Lektion verfügbar.",
+    "all": "Alle Lektionen"
+  },
+  "lesson": {
+    "fallback": "Diese Seite ist noch nicht in Ihre Sprache übersetzt. Sie wird auf {shown} angezeigt.",
+    "listen": "Lektion anhören",
+    "pause": "Pause",
+    "resume": "Fortsetzen",
+    "stop": "Beenden",
+    "captions": "Untertitel",
+    "audioHelp": "Vorgelesen von der synthetischen Stimme Ihres Geräts.",
+    "rulesUsed": "Zitierte Regeln und Quellen"
+  },
+  "rules": {
+    "none": "keine allgemeine Höchstgeschwindigkeit",
+    "prohibited": "verboten",
+    "unknown": "Wert noch zu bestätigen",
+    "source": "Quelle:",
+    "consulted": "abgerufen am {date}",
+    "inForceSince": "in Kraft seit {date}",
+    "upcoming": "Ab {date}: {value}"
+  },
+  "travel": {
+    "rules": "Wichtige Regeln",
+    "tips": "Gut zu wissen",
+    "official": "Amtlicher Text",
+    "missing": "Die Reiseinfo für dieses Land ist noch nicht verfügbar."
+  },
+  "compare": {
+    "title": "Zwei Länder vergleichen",
+    "lead": "Wählen Sie zwei Länder: Es werden nur die Regeln angezeigt, die sich unterscheiden.",
+    "from": "Land, das Sie kennen",
+    "to": "Land, in das Sie fahren",
+    "submit": "Vergleichen",
+    "heading": "{a} und {b}",
+    "rule": "Regel",
+    "noEquivalent": "keine vergleichbare Regel erfasst",
+    "notComparable": "unterschiedliche Einheiten: kein direkter Vergleich möglich",
+    "unknown": "einer der Werte ist noch zu bestätigen",
+    "noDifference": "Keine Unterschiede bei den erfassten Regeln.",
+    "hiddenSame": "{count, plural, one {# gleiche Regel wird nicht angezeigt.} other {# gleiche Regeln werden nicht angezeigt.}}",
+    "sameCountry": "Wählen Sie zwei verschiedene Länder."
+  },
+  "signs": {
+    "title": "Verkehrszeichen",
+    "lead": "Suchen Sie ein Zeichen nach Form, Farbe, Wort oder Land.",
+    "query": "Wort oder amtliche Nummer",
+    "shape": "Form",
+    "colour": "Farbe",
+    "country": "Land",
+    "any": "Alle",
+    "submit": "Suchen",
+    "reset": "Filter zurücksetzen",
+    "results": "{count, plural, =0 {Kein Zeichen gefunden.} one {# Zeichen} other {# Zeichen}}",
+    "officialCodes": "Amtliche Nummern:",
+    "noCountry": "Land noch nicht erfasst",
+    "shapes": {
+      "octagon": "Achteck",
+      "triangle_down": "Dreieck mit Spitze nach unten",
+      "triangle_up": "Dreieck mit Spitze nach oben",
+      "circle": "Kreis",
+      "square": "Quadrat oder Rechteck",
+      "diamond": "Raute"
+    },
+    "colours": {
+      "red": "Rot",
+      "white": "Weiß",
+      "blue": "Blau",
+      "yellow": "Gelb",
+      "black": "Schwarz"
+    }
   },
   "footer": {
     "disclaimer": "Diese Website ist kein offizieller Prüfungsdienst. Sie ersetzt nicht die vorgeschriebene Ausbildung des jeweiligen Landes."

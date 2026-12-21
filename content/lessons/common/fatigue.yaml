@@ -1,0 +1,40 @@
+# Tronc commun, chapitre 2 (le conducteur). Aucune règle nationale.
+# Statut : brouillon rédigé par Claude, à relire par un expert. Traduction anglaise à relire.
+kind: lesson
+slug: fatigue
+country: null
+sourceLocale: fr
+position: 2
+texts:
+  fr:
+    title: Fatigue et vigilance
+    summary: Reconnaître les signes de la fatigue au volant et savoir quoi faire.
+    minutes: 3
+    sections:
+      - heading: Les signes qui doivent alerter
+        paragraphs:
+          - Des paupières lourdes, des bâillements répétés, du mal à garder sa trajectoire ou l'impression de ne pas se souvenir des derniers kilomètres sont des signes de fatigue.
+          - La fatigue arrive souvent sans prévenir, y compris sur un trajet connu ou court.
+      - heading: La seule réponse, c'est le repos
+        paragraphs:
+          - Dès les premiers signes, arrêtez-vous dans un endroit sûr et reposez-vous. Ouvrir la fenêtre ou monter le son ne fait que masquer la fatigue quelques minutes.
+          - Avant un long trajet, dormez suffisamment et prévoyez des pauses régulières.
+      - heading: Médicaments et fatigue
+        paragraphs:
+          - Certains médicaments rendent somnolent. Lisez la notice et demandez conseil à votre médecin ou à votre pharmacien avant de conduire.
+  en:
+    title: Fatigue and alertness
+    summary: Recognise the signs of fatigue at the wheel and know what to do.
+    minutes: 3
+    sections:
+      - heading: Warning signs
+        paragraphs:
+          - Heavy eyelids, repeated yawning, trouble keeping your line or the feeling of not remembering the last few kilometres are signs of fatigue.
+          - Fatigue often comes without warning, even on a familiar or short journey.
+      - heading: Rest is the only answer
+        paragraphs:
+          - At the first signs, stop in a safe place and rest. Opening the window or turning up the music only hides fatigue for a few minutes.
+          - Before a long journey, sleep enough and plan regular breaks.
+      - heading: Medicines and fatigue
+        paragraphs:
+          - Some medicines cause drowsiness. Read the leaflet and ask your doctor or pharmacist for advice before driving.
