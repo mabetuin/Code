@@ -2,7 +2,14 @@ import { createHash } from "node:crypto";
 import type { AppEnv } from "@/env";
 
 export type ContentStatus =
-  "draft" | "in_review" | "to_review" | "validated" | "published" | "archived";
+  | "draft"
+  | "in_review"
+  | "to_review"
+  /** Translation read by a native reviewer, awaiting the expert (phase 6). */
+  | "reviewed"
+  | "validated"
+  | "published"
+  | "archived";
 
 export type Version = {
   id: string;
@@ -24,7 +31,7 @@ export class RestoreError extends Error {
 export function servableStatuses(appEnv: AppEnv): readonly ContentStatus[] {
   return appEnv === "production"
     ? ["published"]
-    : ["draft", "in_review", "to_review", "validated", "published"];
+    : ["draft", "in_review", "to_review", "reviewed", "validated", "published"];
 }
 
 export function servableVersion<V extends Version>(

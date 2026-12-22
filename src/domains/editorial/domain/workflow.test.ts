@@ -145,14 +145,39 @@ describe("translation: translator, native reviewer, then the country's expert", 
       run(REVIEWER, "approve", translation({ status: "in_review" })),
     ).toEqual({
       ok: true,
-      to: "validated",
+      to: "reviewed",
     });
+    expect(run(EXPERT, "approve", translation({ status: "reviewed" }))).toEqual(
+      {
+        ok: true,
+        to: "validated",
+      },
+    );
     expect(
       run(EXPERT, "publish", translation({ status: "validated" })),
     ).toEqual({
       ok: true,
       to: "published",
     });
+  });
+
+  it("is validated only by the country's expert, after the native review (rule 2)", () => {
+    expect(
+      run(EXPERT, "approve", translation({ status: "in_review" })),
+    ).toEqual({ ok: false, reason: "forbidden" });
+    expect(
+      run(REVIEWER, "approve", translation({ status: "reviewed" })),
+    ).toEqual({ ok: false, reason: "forbidden" });
+    expect(run(EXPERT, "publish", translation({ status: "reviewed" }))).toEqual(
+      { ok: false, reason: "invalid_transition" },
+    );
+    expect(run(EXPERT, "reject", translation({ status: "reviewed" }))).toEqual({
+      ok: true,
+      to: "draft",
+    });
+    expect(
+      run(EXPERT, "approve", translation({ status: "reviewed", stale: true })),
+    ).toEqual({ ok: false, reason: "stale" });
   });
 
   it("refuses a reviewer of another language and the translator themself", () => {

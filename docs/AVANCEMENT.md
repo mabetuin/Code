@@ -17,7 +17,7 @@
 
 ### Ce qui marche (vérifié)
 
-- **Condition de fin** : un cycle complet est testé avec chaque rôle, en intégration (services, base de test) et de bout en bout (écrans, Chromium). L'administrateur attribue les rôles ; la rédaction écrit et envoie, sans pouvoir valider ; l'expert du pays valide et publie ; le traducteur traduit en allemand ; le relecteur de la langue valide, sans pouvoir publier ; l'expert publie la traduction, qui s'affiche au visiteur. Un compte sans rôle n'entre pas. Personne ne valide son propre texte (testé).
+- **Condition de fin** : un cycle complet est testé avec chaque rôle, en intégration (services, base de test) et de bout en bout (écrans, Chromium). L'administrateur attribue les rôles ; la rédaction écrit et envoie, sans pouvoir valider ; l'expert du pays valide et publie ; le traducteur traduit en allemand ; le relecteur de la langue relit, sans pouvoir valider ni publier ; l'expert valide puis publie la traduction, qui s'affiche au visiteur. Un compte sans rôle n'entre pas. Personne ne valide son propre texte, et qui a relu une traduction ne peut pas aussi la valider (testé).
 - **F22** Rôles par pays (rédaction, expertise ; « tronc commun » pour les contenus communs) et par langue (traduction, relecture), administration des rôles sans droit éditorial (D64, D65). Premier administrateur : `make admin EMAIL=…` ; les rôles se donnent à des comptes existants. Droits revérifiés dans chaque action du serveur ; en-tête Origin exigé (D70).
 - **F20, F21** Écran des règles d'un pays : toutes les versions datées avec valeur, période, source et auteur ; programmation d'un changement (valeur, date d'entrée en vigueur, source officielle en https, référence, date de consultation), qui liste aussitôt les contenus touchés ; validation par un autre expert du pays ; une version sans valeur sourcée ne peut pas être validée ; retirer une version programmée rouvre la précédente (D67).
 - **F23** Une traduction dont le texte source a changé est marquée « périmée » ; elle ne peut être ni envoyée, ni validée, ni publiée avant d'être refaite. Une traduction n'est publiée qu'après sa source.
@@ -26,11 +26,10 @@
 - **F25** Lien « Signaler une erreur sur cette page » en bas de chaque page publique, dans les six langues ; formulaire sans compte ni adresse ; jeton de suivi montré une fois ; réponse publique de l'équipe visible avec ce lien. 5 signalements par heure et par source, 200 par heure en tout ; l'adresse IP n'est jamais gardée, seulement une empreinte salée effacée après un jour (D69). API : `POST /api/v1/reports`, `GET /api/v1/reports/{token}`, décrites dans OpenAPI.
 - **Corrections trouvées en route** : programmer un changement de règle retirait de la production une traduction publiée (comportement de la phase 2, corrigé, D67) ; `make seed` aurait recouvert un texte retravaillé dans le back-office par celui du fichier (corrigé, D66).
 - Écrans du back-office (à faire, contenus, fiche, édition, règles, traductions, signalements, rôles) et du signalement (formulaire et suivi en allemand) : 360 et 1440 px, clair et sombre, sans violation axe-core, sans défilement horizontal, cibles ≥ 44 px ; captures relues.
-- `make check` : 293 tests, sans avertissement. `make e2e` : 131 tests.
+- `make check` : 295 tests, sans avertissement. `make e2e` : 131 tests.
 
 ### Ce qui manque ou reste partiel
 
-- **Règle 2 et traductions** : le relecteur natif valide une traduction, l'expert du pays la publie. La règle dit « seul l'expert du pays passe un contenu à validé » : à confirmer (`A_VALIDER.md`).
 - **Structure des contenus** : le back-office modifie les textes un par un ; ajouter une section, une réponse ou une image, ou changer les règles citées, passe encore par les fichiers YAML. Pas de création de contenu depuis le back-office.
 - **Back-office en français seulement** (CLAUDE.md) : les captures sont en français, pas en allemand ; seules les pages publiques du signalement sont testées en allemand.
 - **Formulaire de signalement** : il demande JavaScript (les formulaires du back-office fonctionnent sans).

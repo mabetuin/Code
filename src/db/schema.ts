@@ -108,6 +108,8 @@ export const contentStatus = pgEnum("content_status", [
   "validated",
   "published",
   "archived",
+  /** Translation read by a native reviewer, awaiting the country's expert. */
+  "reviewed",
 ]);
 
 export const contentItems = pgTable(

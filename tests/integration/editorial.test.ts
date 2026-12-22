@@ -98,7 +98,13 @@ const enBody = {
 let ruleId = "";
 let itemId = "";
 const people: Record<
-  "admin" | "author" | "expert" | "translator" | "reviewer" | "translatorDe",
+  | "admin"
+  | "author"
+  | "expert"
+  | "translator"
+  | "reviewer"
+  | "translatorDe"
+  | "dual",
   Actor
 > = {} as never;
 
@@ -376,6 +382,19 @@ describe("full cycle of a content with each role (phase 6 exit condition)", () =
     });
     expect(await act(versionId, "approve", people.reviewer)).toEqual({
       ok: true,
+      to: "reviewed",
+    });
+    // Rule 2: only the country's expert passes the translation to validated.
+    expect(await act(versionId, "publish", people.expert)).toEqual({
+      ok: false,
+      reason: "invalid_transition",
+    });
+    expect(await act(versionId, "approve", people.reviewer)).toEqual({
+      ok: false,
+      reason: "forbidden",
+    });
+    expect(await act(versionId, "approve", people.expert)).toEqual({
+      ok: true,
       to: "validated",
     });
     expect(await act(versionId, "publish", people.reviewer)).toEqual({
@@ -450,6 +469,7 @@ describe("full cycle of a content with each role (phase 6 exit condition)", () =
       "content.edit",
       "content.submit",
       "content.approve",
+      "content.approve",
       "content.publish",
       "content.restore",
     ]);
@@ -472,6 +492,50 @@ describe("full cycle of a content with each role (phase 6 exit condition)", () =
     expect(await act(versionId, "approve", people.expert)).toEqual({
       ok: false,
       reason: "own_work",
+    });
+  });
+
+  it("never lets the same person read and validate a translation (rule 2)", async () => {
+    people.dual = await staff(
+      EMAIL("dual"),
+      { role: "reviewer", country: null, locale: "en" },
+      people.admin.id,
+    );
+    await grantRole(db, {
+      email: EMAIL("dual"),
+      grant: { role: "expert", country: "fr", locale: null },
+      grantedBy: people.admin.id,
+    });
+    people.dual = {
+      ...people.dual,
+      grants: await grantsOf(db, people.dual.id),
+    };
+
+    const texts = await textsOf("en");
+    texts.summary = "Summary read twice.";
+    const written = await writeTexts(db, {
+      itemId,
+      locale: "en",
+      texts,
+      actor: people.translator,
+    });
+    const versionId = written.ok ? written.versionId : "";
+    await act(versionId, "submit", people.translator);
+    expect(await act(versionId, "approve", people.dual)).toEqual({
+      ok: true,
+      to: "reviewed",
+    });
+    expect(await act(versionId, "approve", people.dual)).toEqual({
+      ok: false,
+      reason: "own_work",
+    });
+    expect(await act(versionId, "approve", people.expert)).toEqual({
+      ok: true,
+      to: "validated",
+    });
+    // The source's latest version is a draft (restored): the translation waits.
+    expect(await act(versionId, "publish", people.expert)).toMatchObject({
+      ok: false,
     });
   });
 
@@ -503,11 +567,19 @@ describe("rules from the back-office (F20, F21, F22)", () => {
     expect(result).toMatchObject({
       ok: true,
       affected: [{ itemId, kind: "lesson", slug: SLUG }],
-      // The English translation is published: it stays online.
-      translationsSentToReview: 0,
+      // The latest English version (validated, not published) goes back to
+      // review; the published one is untouched and stays online.
+      translationsSentToReview: 1,
     });
     versionId = result.ok ? result.versionId : "";
-    expect((await latest("en")).version.status).toBe("published");
+    expect((await latest("en")).version.status).toBe("to_review");
+    const online = await getContent(
+      db,
+      { kind: "lesson", countryCode: "fr", slug: SLUG },
+      "en",
+      "production",
+    );
+    expect(online?.body.title).toBe("Test distance (revised)");
     expect(
       await scheduleFromBackOffice(db, {
         ...input,

@@ -129,7 +129,11 @@ export default async function ContentPage({
                                 : secondary
                             }
                           >
-                            {ACTION_LABELS[action]}
+                            {action === "approve" &&
+                            !l.context.isSource &&
+                            l.context.status === "in_review"
+                              ? "Valider la relecture"
+                              : ACTION_LABELS[action]}
                           </button>
                         </form>
                       ))}

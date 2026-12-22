@@ -195,6 +195,24 @@ export async function applyContentAction(
       ...current.context,
     });
     if (!decision.ok) return decision;
+    if (version.status === "reviewed" && input.action === "approve") {
+      // Two different people: the one who read the translation cannot also
+      // validate it as the country's expert.
+      const [review] = await tx
+        .select({ actorId: editorialEvents.actorId })
+        .from(editorialEvents)
+        .where(
+          and(
+            eq(editorialEvents.versionId, version.id),
+            eq(editorialEvents.toStatus, "reviewed"),
+          ),
+        )
+        .orderBy(desc(editorialEvents.at))
+        .limit(1);
+      if (review?.actorId === input.actor.id) {
+        return { ok: false, reason: "own_work" } as const;
+      }
+    }
     if (input.action === "publish") {
       const { archive } = planPublish(versions, version.id);
       if (archive.length > 0) {

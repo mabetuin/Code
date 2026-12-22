@@ -85,6 +85,8 @@ export function fieldLabel(path: string): string {
 export const NOTICES: Record<string, string> = {
   "ok.submit": "Version envoyée en relecture.",
   "ok.approve": "Version validée.",
+  "ok.review":
+    "Traduction relue : l'expert du pays doit maintenant la valider.",
   "ok.reject": "Version renvoyée en brouillon.",
   "ok.publish": "Version publiée.",
   "ok.archive": "Version retirée de la publication.",

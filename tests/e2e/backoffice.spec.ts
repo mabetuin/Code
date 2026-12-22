@@ -253,24 +253,32 @@ test("full editorial cycle with each role (F20 to F25)", async ({
     ).toHaveCount(0);
   });
 
-  await test.step("the native reviewer validates the translation, without publishing", async () => {
+  await test.step("the native reviewer reads the translation, without validating or publishing", async () => {
     const { page } = people.reviewer;
     await page.goto(contentUrl);
     await row(page, "Allemand")
-      .getByRole("button", { name: "Valider" })
+      .getByRole("button", { name: "Valider la relecture" })
       .click();
-    await expect(notice(page)).toHaveText("Version validée.");
+    await expect(notice(page)).toHaveText(
+      "Traduction relue : l'expert du pays doit maintenant la valider.",
+    );
+    await expect(row(page, "Allemand")).toContainText("Relu, à valider");
     await expect(
-      row(page, "Allemand").getByRole("button", { name: "Publier" }),
+      row(page, "Allemand").getByRole("button", { name: /Valider|Publier/ }),
     ).toHaveCount(0);
   });
 
-  await test.step("the expert publishes the translation; the visitor reads it", async () => {
+  await test.step("the expert validates then publishes the translation; the visitor reads it", async () => {
     const { page } = people.expert;
     await page.goto(contentUrl);
     await row(page, "Allemand")
-      .getByRole("button", { name: "Publier" })
+      .getByRole("button", { name: "Valider", exact: true })
       .click();
+    await expect(notice(page)).toHaveText("Version validée.");
+    await press(
+      page,
+      row(page, "Allemand").getByRole("button", { name: "Publier" }),
+    );
     await expect(notice(page)).toHaveText("Version publiée.");
     const visitor =
       people.visitor ?? (people.visitor = await person(browser, null));

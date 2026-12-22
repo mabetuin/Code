@@ -43,6 +43,13 @@
       "when": 1797958543104,
       "tag": "0005_back_office",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797971435942,
+      "tag": "0006_translation_review",
+      "breakpoints": true
     }
   ]
 }

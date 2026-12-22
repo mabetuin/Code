@@ -72,7 +72,8 @@ export async function contentAction(formData: FormData) {
     action,
     actor: staff,
   });
-  back(`/admin/contents/${itemId}`, result, action);
+  const done = result.ok && result.to === "reviewed" ? "review" : action;
+  back(`/admin/contents/${itemId}`, result, done);
 }
 
 export async function restoreAction(formData: FormData) {

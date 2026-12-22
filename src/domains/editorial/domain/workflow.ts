@@ -9,8 +9,9 @@ import { can, type Grant } from "./roles";
  * Source text:  author or expert submits → expert of the country validates →
  *               expert publishes.
  * Translation:  translator of the language submits → reviewer of the
- *               language validates → expert of the country publishes, once
- *               the source is published and the translation is up to date.
+ *               language reads it (reviewed) → expert of the country
+ *               validates, then publishes once the source is published and
+ *               the translation is up to date.
  *
  * Nobody validates their own text. Content written by Claude has no creator
  * account: any human expert or reviewer may validate it, never Claude.
@@ -24,15 +25,24 @@ export const CONTENT_ACTIONS = [
 ] as const;
 export type ContentAction = (typeof CONTENT_ACTIONS)[number];
 
-const TRANSITIONS: Record<
-  ContentAction,
-  { from: readonly ContentStatus[]; to: ContentStatus }
-> = {
+type Transition = { from: readonly ContentStatus[]; to: ContentStatus };
+
+const TRANSITIONS: Record<ContentAction, Transition> = {
   submit: { from: ["draft", "to_review"], to: "in_review" },
   approve: { from: ["in_review"], to: "validated" },
-  reject: { from: ["in_review", "validated"], to: "draft" },
+  reject: { from: ["in_review", "reviewed", "validated"], to: "draft" },
   publish: { from: ["validated"], to: "published" },
   archive: { from: ["published"], to: "archived" },
+};
+
+/**
+ * A translation is validated in two steps (rule 2): the native reviewer
+ * reads it (in review → reviewed), then the country's expert validates it
+ * (reviewed → validated). Only the expert passes a content to "validated".
+ */
+const TRANSLATION_APPROVALS: Record<"reviewer" | "expert", Transition> = {
+  reviewer: { from: ["in_review"], to: "reviewed" },
+  expert: { from: ["reviewed"], to: "validated" },
 };
 
 export type Refusal =
@@ -62,29 +72,42 @@ export type ContentContext = {
 
 type Actor = { actorId: string; grants: readonly Grant[] };
 
-function allowed(
+/** The transition the actor may make with this action, or null if forbidden. */
+function transitionFor(
   action: ContentAction,
   ctx: ContentContext,
   grants: readonly Grant[],
-): boolean {
+): Transition | null {
   const expert = can(grants, "expert", { country: ctx.scope });
-  if (action === "publish" || action === "archive") return expert;
+  const reviewer = can(grants, "reviewer", { locale: ctx.locale });
+  const base = TRANSITIONS[action];
+  if (action === "publish" || action === "archive") return expert ? base : null;
   if (ctx.isSource) {
     if (action === "submit")
-      return expert || can(grants, "author", { country: ctx.scope });
-    return expert;
+      return expert || can(grants, "author", { country: ctx.scope })
+        ? base
+        : null;
+    return expert ? base : null;
   }
   if (action === "submit")
-    return can(grants, "translator", { locale: ctx.locale });
-  return can(grants, "reviewer", { locale: ctx.locale });
+    return can(grants, "translator", { locale: ctx.locale }) ? base : null;
+  if (action === "approve") {
+    // The step depends on the status: the reviewer reads, the expert validates.
+    if (ctx.status === "reviewed")
+      return expert ? TRANSLATION_APPROVALS.expert : null;
+    return reviewer ? TRANSLATION_APPROVALS.reviewer : null;
+  }
+  // reject: the reviewer during the reading, the expert afterwards.
+  if (ctx.status === "in_review") return reviewer ? base : null;
+  return expert ? base : null;
 }
 
 export function checkContentAction(
   input: Actor & ContentContext & { action: ContentAction },
 ): Decision<ContentStatus> {
   const { action, actorId, grants, ...ctx } = input;
-  if (!allowed(action, ctx, grants)) return { ok: false, reason: "forbidden" };
-  const transition = TRANSITIONS[action];
+  const transition = transitionFor(action, ctx, grants);
+  if (!transition) return { ok: false, reason: "forbidden" };
   if (!transition.from.includes(ctx.status))
     return { ok: false, reason: "invalid_transition" };
   if (
@@ -224,6 +247,7 @@ export const STATUS_LABELS: Record<ContentStatus | RuleStatus, string> = {
   draft: "Brouillon",
   in_review: "En relecture",
   to_review: "À revoir",
+  reviewed: "Relu, à valider",
   validated: "Validé",
   published: "Publié",
   archived: "Archivé",
