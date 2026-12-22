@@ -2,7 +2,7 @@
 
 Plateforme web pour apprendre le code de la route de chaque État membre de l'Union européenne, dans une langue choisie indépendamment du pays. La V1 couvre la France, l'Allemagne, l'Espagne, l'Italie et les Pays-Bas, en six langues d'interface (français, anglais, allemand, espagnol, italien, néerlandais).
 
-> **État : phase 3 (entraînement et examens) terminée.** Leçons, fiches voyageur, comparaison, panneaux, entraînement par thème, test de positionnement, révision des erreurs et examen blanc au format de chacun des cinq pays fonctionnent sur un contenu de démonstration : 56 règles sourcées, 7 leçons, 166 questions. La simulation arrive en phase 4 (voir [docs/AVANCEMENT.md](docs/AVANCEMENT.md)). Tout contenu affiché est une **démonstration non validée** par un expert.
+> **État : phase 4 (simulation et jeu) terminée.** Leçons, fiches voyageur, comparaison, panneaux, entraînement par thème, test de positionnement, révision des erreurs, examen blanc au format de chacun des cinq pays et huit scènes 3D précalculées (modes Découverte, Défi, Examen ; carte, points et badges) fonctionnent sur un contenu de démonstration : 56 règles sourcées, 7 leçons, 166 questions, 8 scènes. Les comptes arrivent en phase 5 (voir [docs/AVANCEMENT.md](docs/AVANCEMENT.md)). Tout contenu affiché est une **démonstration non validée** par un expert.
 
 Le besoin est décrit dans [docs/cahier-des-charges.md](docs/cahier-des-charges.md), le plan dans [docs/CADRAGE.md](docs/CADRAGE.md).
 
@@ -10,18 +10,19 @@ Le besoin est décrit dans [docs/cahier-des-charges.md](docs/cahier-des-charges.
 
 Linux, macOS ou Windows avec WSL2 (Ubuntu). Sous Windows, toutes les commandes se lancent **dans Ubuntu (WSL)**.
 
-| Outil                              | Version                                | Vérification             |
-| ---------------------------------- | -------------------------------------- | ------------------------ |
-| Docker Engine et Docker Compose v2 | Docker 29, Compose 2.40 ou plus récent | `docker compose version` |
-| GNU Make                           | 4 ou plus récent                       | `make --version`         |
-| Node.js                            | 26.15.1 (LTS), voir `.node-version`    | `node -v`                |
-| git                                | toute version récente                  | `git --version`          |
+| Outil                                 | Version                                  | Vérification             |
+| ------------------------------------- | ---------------------------------------- | ------------------------ |
+| Docker Engine et Docker Compose v2    | Docker 29, Compose 2.40 ou plus récent   | `docker compose version` |
+| GNU Make                              | 4 ou plus récent                         | `make --version`         |
+| Node.js                               | 26.15.1 (LTS), voir `.node-version`      | `node -v`                |
+| git                                   | toute version récente                    | `git --version`          |
+| ffmpeg (pour `make scenes` seulement) | 6 ou plus récent, avec libvpx et libx264 | `ffmpeg -version`        |
 
 Installation sur Ubuntu (le mot de passe `sudo` est demandé) :
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y make docker.io docker-compose-v2 docker-buildx
+sudo apt-get install -y make docker.io docker-compose-v2 docker-buildx ffmpeg
 sudo usermod -aG docker "$USER"   # puis fermer et rouvrir la session (sous Windows : wsl --shutdown)
 ```
 
@@ -51,7 +52,9 @@ Le fichier `.env` créé automatiquement contient des valeurs de **développemen
 | `make check` | Format, lint, types, tests unitaires et d'intégration avec couverture. Doit passer sans avertissement                                       |
 | `make e2e`   | Tests de bout en bout et d'accessibilité (Playwright et axe-core), à lancer après `make up`. Les captures sont dans `test-results/screens/` |
 
-Les commandes `make scenes`, `make backup` et `make restore` arriveront avec les phases 4 et 8.
+| `make scenes` | Précalcule les scènes 3D (Three.js dans le conteneur Playwright, puis ffmpeg) dans `public/scenes/`, et refuse une scène de plus de 8 Mo. `SCENES="slug"` pour une seule ; `make scenes-preview` pour un aperçu rapide. Format : [docs/SCENES.md](docs/SCENES.md) |
+
+Les commandes `make backup` et `make restore` arriveront avec la phase 8.
 
 ## Architecture
 

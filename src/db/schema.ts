@@ -91,6 +91,7 @@ export const contentKind = pgEnum("content_kind", [
   "travel_sheet",
   "sign",
   "question",
+  "scene",
 ]);
 
 export const contentScope = pgEnum("content_scope", ["common", "country"]);
@@ -202,6 +203,22 @@ export const questions = pgTable("questions", {
   lessonSlug: varchar({ length: 120 }),
   lessonCountryCode: varchar({ length: 2 }),
   /** Official texts backing a national question that cites no rule. */
+  sources: jsonb().$type<QuestionSource[]>().notNull().default([]),
+});
+
+// ---------------------------------------------------------------- 3D scenes (F28 to F30)
+
+/**
+ * Language-independent part of a scene: the declarative definition read by the
+ * offline renderer. Rendered files live in public/scenes/, described by their
+ * manifest.json (docs/SCENES.md).
+ */
+export const scenes = pgTable("scenes", {
+  itemId: uuid()
+    .primaryKey()
+    .references(() => contentItems.id),
+  definition: jsonb().notNull(),
+  /** Official texts backing a national scene, besides the rules it cites. */
   sources: jsonb().$type<QuestionSource[]>().notNull().default([]),
 });
 

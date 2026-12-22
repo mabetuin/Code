@@ -1,0 +1,75 @@
+# Tronc commun : un piéton s'engage sur un passage piéton. Statut : brouillon.
+slug: pedestrian-crossing
+country: null
+theme: users
+sourceLocale: fr
+position: 1
+definition:
+  environment: urban
+  time: day
+  weather: clear
+  egoSpeedKmh: 30
+  decisionAt: 3
+  ego:
+    id: ego
+    type: car
+    path: [[1.75, 0], [1.75, -140]]
+    keys: [[0, 0], [3, 25], [9, 75]]
+  actors:
+    - id: walker
+      type: pedestrian
+      color: "#c0392b"
+      path: [[5.6, -45], [-5.6, -45]]
+      keys: [[0, 0], [1.5, 0], [3, 1.6], [10, 10.7]]
+  parked:
+    - { x: 4.6, z: -20 }
+    - { x: 4.6, z: -60, color: "#2e5d8c" }
+  signs:
+    - { kind: pedestrian-crossing, x: 4.4, z: -42 }
+  markings:
+    - { kind: zebra, z: -45 }
+  choices:
+    - id: stop
+      correct: true
+      duration: 4
+      ego: [[4, 32.2], [5, 37.2], [6, 39.6], [6.6, 40], [7, 40]]
+    - id: horn
+      correct: false
+      duration: 3
+      actors: { walker: [[3.4, 1.7], [6, 1.7]] }
+    - id: hurry
+      correct: false
+      duration: 3
+      ego: [[4, 34], [5, 44], [6, 54]]
+      actors: { walker: [[3.3, 1.7], [6, 1.7]] }
+  altCamera:
+    kind: pedestrian
+    position: [-7, 1.7, -52]
+    lookAt: [2, 1, -36]
+texts:
+  fr:
+    title: Le passage piéton
+    situation: "En ville, vous roulez à 30 km/h. Un passage piéton se trouve à une vingtaine de mètres. Sur le trottoir de droite, une femme s'engage pour traverser."
+    question: Que faites-vous ?
+    choices:
+      stop: Je m'arrête avant le passage
+      horn: Je klaxonne et je passe
+      hurry: J'accélère pour passer avant elle
+    consequences:
+      stop: "Vous vous arrêtez avant le passage. La piétonne traverse en sécurité."
+      horn: "Surprise, la piétonne recule sur le trottoir au dernier moment. Elle avait la priorité."
+      hurry: "Vous passez juste devant elle : elle a dû s'arrêter net au bord de la chaussée."
+    explanation: "Un piéton qui s'engage sur un passage piéton, ou qui montre clairement son intention de traverser, doit pouvoir le faire. Ralentissez dès que vous voyez un passage, et arrêtez-vous pour le laisser passer."
+  en:
+    title: The zebra crossing
+    situation: "In town, you are driving at 30 km/h. A zebra crossing is about twenty metres ahead. On the right pavement, a woman starts to cross."
+    question: What do you do?
+    choices:
+      stop: I stop before the crossing
+      horn: I sound the horn and go on
+      hurry: I speed up to pass before her
+    consequences:
+      stop: "You stop before the crossing. The pedestrian crosses safely."
+      horn: "Startled, the pedestrian steps back onto the pavement at the last moment. She had priority."
+      hurry: "You pass just in front of her: she had to stop dead at the kerb."
+    explanation: "A pedestrian who steps onto a zebra crossing, or clearly shows the intention to cross, must be able to do so. Slow down as soon as you see a crossing, and stop to let them cross."

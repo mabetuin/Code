@@ -10,10 +10,10 @@ COMPOSE := docker compose
 PLAYWRIGHT_IMAGE := mcr.microsoft.com/playwright:v1.66.1-noble
 HTTP_PORT ?= 8080
 
-.PHONY: help up down seed dev check e2e
+.PHONY: help up down seed dev check e2e scenes scenes-preview
 
 help: ## Affiche les commandes disponibles
-	@awk 'BEGIN {FS = ":.*## "} /^[a-z]+:.*## / {printf "  \033[36m%-6s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
+	@awk 'BEGIN {FS = ":.*## "} /^[a-z-]+:.*## / {printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
 .env:
 	cp .env.example .env
@@ -51,3 +51,18 @@ e2e: node_modules ## Tests de bout en bout et d'accessibilité (après make up)
 	  -e E2E_BASE_URL=http://localhost:$(HTTP_PORT) \
 	  -v "$(CURDIR)":/work -w /work \
 	  $(PLAYWRIGHT_IMAGE) npx playwright test
+
+scenes: node_modules ## Précalcule les scènes 3D (images, WebM, MP4) dans public/scenes ; SCENES="slug" pour une seule
+	node tools/scene-renderer/build.mjs
+	docker run --rm --ipc host \
+	  --user "$$(id -u):$$(id -g)" -e HOME=/tmp -e NPM_CONFIG_UPDATE_NOTIFIER=false \
+	  -v "$(CURDIR)":/work -w /work \
+	  $(PLAYWRIGHT_IMAGE) node .scene-build/render.mjs $(SCENES)
+	node .scene-build/encode.mjs
+
+scenes-preview: node_modules ## Aperçu rapide (affiche et une image par angle) dans .scene-frames
+	node tools/scene-renderer/build.mjs
+	docker run --rm --ipc host \
+	  --user "$$(id -u):$$(id -g)" -e HOME=/tmp -e NPM_CONFIG_UPDATE_NOTIFIER=false \
+	  -v "$(CURDIR)":/work -w /work \
+	  $(PLAYWRIGHT_IMAGE) node .scene-build/render.mjs --preview $(SCENES)

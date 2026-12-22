@@ -40,6 +40,7 @@ export default async function CountryPage({
       label: t("practice"),
       hint: t("practiceHint"),
     },
+    { href: `/${country}/scenes`, label: t("scenes"), hint: t("scenesHint") },
     { href: `/${country}/exam`, label: t("exam"), hint: t("examHint") },
     {
       href: `/${country}/placement`,
@@ -47,6 +48,11 @@ export default async function CountryPage({
       hint: t("placementHint"),
     },
     { href: `/${country}/review`, label: t("review"), hint: t("reviewHint") },
+    {
+      href: `/${country}/progress`,
+      label: t("progress"),
+      hint: t("progressHint"),
+    },
     { href: `/${country}/travel`, label: t("travel"), hint: t("travelHint") },
     {
       href: `/compare?a=${country}`,

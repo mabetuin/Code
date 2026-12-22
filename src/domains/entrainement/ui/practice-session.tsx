@@ -76,7 +76,9 @@ export function PracticeSession({
             onClick={() => {
               setChecked(true);
               if (correct) setRight((r) => r + 1);
-              saveAnswers(country, [{ id: question.id, correct }]);
+              saveAnswers(country, "practice", [
+                { id: question.id, theme: question.theme, correct },
+              ]);
             }}
           >
             {t("check")}

@@ -20,3 +20,7 @@ blob-report/
 # Divers
 .DS_Store
 npm-debug.log*
+
+# Rendu des scènes (make scenes)
+.scene-build/
+.scene-frames/

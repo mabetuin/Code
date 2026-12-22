@@ -1,17 +1,44 @@
 # Avancement
 
-| Phase                      | Statut                                 | Date       | Note                                                                                                                                           |
-| -------------------------- | -------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0. Cadrage                 | Validée                                | 2026-12-21 | Voir `CADRAGE.md` (§7 : décisions Q1 à Q6) et `DECISIONS.md`                                                                                   |
-| 1. Socle                   | Validée                                | 2026-12-21 | `make up` affiche l'accueil dans les six langues ; CI verte sur GitHub                                                                         |
-| 2. Règles et contenus      | Validée                                | 2026-12-22 | Un changement de règle daté modifie les contenus liés ; CI verte                                                                               |
-| 3. Entraînement et examens | **Terminée, en attente de validation** | 2026-12-22 | Condition de fin atteinte : les cinq barèmes passent leurs tests aux limites (`src/domains/examens/domain/scoring.test.ts`). Détail ci-dessous |
-| 4. Simulation et jeu       | Non commencée                          |            |                                                                                                                                                |
-| 5. Comptes et hors ligne   | Non commencée                          |            |                                                                                                                                                |
-| 6. Back-office             | Non commencée                          |            |                                                                                                                                                |
-| 7. Publicité               | Non commencée                          |            |                                                                                                                                                |
-| 8. Exploitation            | Non commencée                          |            |                                                                                                                                                |
-| 9. Recette                 | Non commencée                          |            |                                                                                                                                                |
+| Phase                      | Statut                                 | Date       | Note                                                                                                                                              |
+| -------------------------- | -------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0. Cadrage                 | Validée                                | 2026-12-21 | Voir `CADRAGE.md` (§7 : décisions Q1 à Q6) et `DECISIONS.md`                                                                                      |
+| 1. Socle                   | Validée                                | 2026-12-21 | `make up` affiche l'accueil dans les six langues ; CI verte sur GitHub                                                                            |
+| 2. Règles et contenus      | Validée                                | 2026-12-22 | Un changement de règle daté modifie les contenus liés ; CI verte                                                                                  |
+| 3. Entraînement et examens | Validée                                | 2026-12-22 | Les cinq barèmes passent leurs tests aux limites ; CI verte                                                                                       |
+| 4. Simulation et jeu       | **Terminée, en attente de validation** | 2026-12-22 | Condition de fin atteinte : les 8 scènes sont jouables au clavier, au toucher et en version texte (`tests/e2e/scenes.spec.ts`). Détail ci-dessous |
+| 5. Comptes et hors ligne   | Non commencée                          |            |                                                                                                                                                   |
+| 6. Back-office             | Non commencée                          |            |                                                                                                                                                   |
+| 7. Publicité               | Non commencée                          |            |                                                                                                                                                   |
+| 8. Exploitation            | Non commencée                          |            |                                                                                                                                                   |
+| 9. Recette                 | Non commencée                          |            |                                                                                                                                                   |
+
+## Phase 4 – Simulation et jeu
+
+### Ce qui marche (vérifié)
+
+- **Condition de fin** : les 8 scènes (4 du tronc commun, 2 France, 2 Allemagne) se jouent au clavier (touches 1 à 4, Échap), au toucher (cibles ≥ 44 px, testé en 360 px tactile) et en version texte, avec lecture par la synthèse vocale de l'appareil. Tests de bout en bout dans `tests/e2e/scenes.spec.ts`.
+- **F28** Format déclaratif validé par un schéma Zod : décor, météo, heure, usagers, signalisation, moment de décision, choix, conséquences, règle liée, version texte. Chargé depuis `content/scenes/*.yaml` (migration 0003, table `scenes`), textes versionnés en brouillon, règles citées par leur clé ; une scène nationale sans règle ni source est refusée.
+- **F29** Déroulé : approche, arrêt sur la décision, conséquence, explication de la règle, revue au ralenti (vitesse 0,5) ou sous un autre angle (piéton ou vue de dessus).
+- **F30** Rendu précalculé hors ligne : `make scenes` (Three.js dans Chromium sans écran, WebGL logiciel, puis ffmpeg), WebM VP9 et MP4 H.264, affiche et `manifest.json`. Matériaux physiques, ombres, ciel physique, brouillard, pluie, chaussée mouillée avec reflets, gerbes d'eau, nuit avec phares et réverbères. Tout est créé par code. Format décrit pour un studio dans `docs/SCENES.md`.
+- **N13** Budget de 8 Mo par scène, tous fichiers compris : vérifié à l'encodage (échelle de qualité automatique) et par un test d'intégration. Tailles mesurées : voir le bilan.
+- **F34** Aucune collision montrée : un test mesure l'écart entre les emprises au sol de chaque usager, pour chaque choix (bonne décision ≥ 1 m, aucun choix sous 0,3 m). Il a révélé et fait corriger un chevauchement et un arrêt au-delà de la ligne de stop. Un second test vérifie qu'au moment de décider, un usager est dans le champ du conducteur ; la revue des captures avait montré deux scènes où le danger restait hors champ (corrigées). L'occultation par un bâtiment ou une voiture garée n'est pas calculée : elle se vérifie à l'œil sur l'affiche (make scenes-preview).
+- **F33** Modes Découverte (sans limite), Défi (10 s pour décider, temps écoulé = sans réponse) et Examen (toutes les scènes, correction à la fin, ni point ni son ; temps par scène tiré du format sourcé du pays, sinon pas de minuterie).
+- **F31, F32** Carte des huit thèmes (une étape s'ouvre à 80 % de maîtrise de la précédente), points (maîtrise et régularité, jamais la vitesse), niveaux, badges. Jeu, sons et animations se désactivent séparément. Ni monnaie virtuelle ni pénalité d'absence. L'entraînement, la révision, le positionnement et les scènes alimentent la progression ; l'examen blanc compte pour la maîtrise, sans point. Logique pure testée.
+- Pendant une scène, seuls restent la route, la question, le temps éventuel, le bouton Quitter et la mention de démonstration.
+- **Tailles mesurées** (meilleure qualité de l'échelle pour les huit) : passage piéton 2,90 Mo, cycliste 3,75 Mo, brouillard 1,38 Mo, ballon de nuit sous la pluie 6,34 Mo, stop 2,16 Mo, autoroute sous la pluie 7,11 Mo, priorité à droite 1,81 Mo, virage à droite 3,31 Mo ; 30 Mo au total.
+- `make check` : 191 tests, sans avertissement (couverture de `regles` et `examens` ≥ 80 % ; couverture globale 76,8 %, sans seuil sur `simulation`). `make e2e` : 110 tests, dont les écrans des scènes et de la progression à 360 et 1440 px en thèmes clair et sombre, sans violation axe-core ; captures relues.
+
+### Ce qui manque ou reste partiel
+
+- **Réalisme** : modèles simples créés par code (silhouettes sans visage, voitures sans marque ni intérieur, planche de bord sombre). Un studio peut remplacer les rendus (`docs/SCENES.md`).
+- **Panneau de vitesse** : prévu dans le format (chiffre tiré de la règle), pas encore dessiné par le rendu, qui le refuse. Aucune scène n'en contient.
+- **Textes des scènes** : tronc commun en français et en anglais, scènes allemandes en allemand et en anglais ; les autres langues s'affichent en anglais.
+- **Audio** : synthèse vocale de l'appareil, pas d'enregistrement ; les vidéos n'ont pas de son.
+- **Délai du mode Examen** : la France et l'Allemagne n'ont pas de durée sourcée, donc pas de minuterie en mode Examen pour elles.
+- **Progression** dans le navigateur seulement, jusqu'aux comptes (phase 5).
+- **Rendus versionnés dans git** (D47) : à revoir (Git LFS ou stockage objet) avant d'ajouter beaucoup de scènes.
+- Le rendu complet prend environ 15 minutes sur ce poste (WebGL logiciel) ; il n'est pas relancé en CI.
 
 ## Phase 3 – Entraînement et examens
 

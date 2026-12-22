@@ -1,0 +1,86 @@
+# Allemagne : tourner à droite avec un cycliste qui va tout droit. Statut : brouillon.
+slug: turn-right-cyclist
+country: de
+theme: users
+sourceLocale: de
+position: 2
+sources:
+  - {
+      url: "https://www.gesetze-im-internet.de/stvo_2013/__9.html",
+      ref: "StVO § 9 Abs. 3 Satz 1",
+    }
+definition:
+  environment: urban
+  junctionZ: -50
+  time: day
+  weather: clear
+  cycleLane: true
+  egoSpeedKmh: 30
+  decisionAt: 3
+  ego:
+    id: ego
+    type: car
+    path:
+      [
+        [1.75, 0],
+        [1.75, -40],
+        [2.6, -44.5],
+        [5, -47.4],
+        [9, -48.25],
+        [80, -48.25],
+      ]
+    keys: [[0, 0], [3, 25], [9, 52]]
+  actors:
+    - id: cyclist
+      type: cyclist
+      color: "#2874a6"
+      path: [[4.6, -20], [4.6, -170]]
+      keys: [[0, 0], [12, 50]]
+  choices:
+    - id: let-through
+      correct: true
+      duration: 6
+      ego: [[4, 31], [5, 35.5], [6, 38.5], [6.5, 39], [7.5, 39], [9, 42]]
+    - id: turn-first
+      correct: false
+      duration: 5
+      ego: [[4, 32], [5, 36], [6, 40], [7, 44], [8, 48]]
+      actors:
+        { cyclist: [[4, 16.7], [5, 20], [5.8, 21.2], [6.3, 21.4], [8, 21.4]] }
+    - id: horn
+      correct: false
+      duration: 5
+      ego: [[4, 32.5], [5, 36.5], [6, 40.5], [7, 44.5], [8, 48.5]]
+      actors:
+        { cyclist: [[4, 16.7], [5, 19.8], [5.6, 21], [6, 21.2], [8, 21.2]] }
+  altCamera:
+    kind: aerial
+    position: [16, 13, -28]
+    lookAt: [3, 0, -46]
+texts:
+  de:
+    title: Rechts abbiegen, Radfahrer geradeaus
+    situation: "Sie wollen an der nächsten Kreuzung rechts abbiegen. Rechts vor Ihnen fährt auf dem Radweg ein Radfahrer geradeaus."
+    question: Was tun Sie?
+    choices:
+      let-through: Ich warte und lasse den Radfahrer durchfahren
+      turn-first: Ich biege zuerst ab, ich bin schneller
+      horn: Ich hupe und biege ab
+    consequences:
+      let-through: "Sie warten vor der Kreuzung. Der Radfahrer fährt geradeaus durch, dann biegen Sie ab."
+      turn-first: "Sie schneiden dem Radfahrer den Weg ab: Er muss eine Vollbremsung machen."
+      horn: "Der Radfahrer erschrickt und bremst hart. Er hatte Vorrang."
+    explanation: "Wer abbiegt, muss Radfahrer durchfahren lassen, auch wenn sie neben der Fahrbahn in gleicher Richtung fahren. Achten Sie vor dem Abbiegen auf den toten Winkel."
+  en:
+    title: Turning right, cyclist going straight
+    situation: "You want to turn right at the next junction. Ahead on your right, a cyclist is riding straight on along the cycle lane."
+    question: What do you do?
+    choices:
+      let-through: I wait and let the cyclist go through
+      turn-first: I turn first, I am faster
+      horn: I sound the horn and turn
+    consequences:
+      let-through: "You wait before the junction. The cyclist goes straight on, then you turn."
+      turn-first: "You cut across the cyclist's path: they have to brake hard."
+      horn: "The cyclist is startled and brakes hard. They had priority."
+    explanation: "A driver who turns must let cyclists through, even when they ride next to the road in the same direction. Check the blind spot before turning."

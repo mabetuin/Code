@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { z } from "zod";
 import { PILOT_TIME_ZONE, isoDateIn } from "@/domains/regles/domain/dates";
+import { recordProgress } from "@/domains/simulation/ui/progress-store";
 import { recordReview, type ReviewDeck } from "../domain/review";
 
 /**
@@ -56,10 +57,13 @@ export function useReviewDeck(country: string): ReviewDeck {
   );
 }
 
+/** Records answers in the review deck and in the progress history (F31). */
 export function saveAnswers(
   country: string,
-  results: readonly { id: string; correct: boolean }[],
+  source: "practice" | "placement" | "exam",
+  results: readonly { id: string; theme: string; correct: boolean }[],
 ) {
+  recordProgress(country, source, results);
   const today = todayLocal();
   let deck = read(country);
   for (const r of results) deck = recordReview(deck, r.id, r.correct, today);

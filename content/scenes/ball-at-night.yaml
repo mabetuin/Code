@@ -1,0 +1,76 @@
+# Tronc commun : de nuit, sous la pluie, un ballon roule entre deux voitures garées. Statut : brouillon.
+slug: ball-at-night
+country: null
+theme: users
+sourceLocale: fr
+position: 4
+definition:
+  environment: urban
+  time: night
+  weather: rain
+  egoSpeedKmh: 30
+  decisionAt: 3
+  ego:
+    id: ego
+    type: car
+    path: [[1.75, 0], [1.75, -140]]
+    keys: [[0, 0], [3, 25], [9, 75]]
+  actors:
+    - id: ball
+      type: ball
+      color: "#e67e22"
+      path: [[3.9, -40], [-5, -40]]
+      keys: [[0, 0], [2.2, 0], [3, 2.6], [6, 8.9]]
+    - id: child
+      type: child
+      color: "#2e86c1"
+      path: [[4.7, -41.5], [-4, -41.5]]
+      keys: [[0, 0], [3.4, 0], [4.4, 1.5], [6, 4]]
+  parked:
+    - { x: 4.6, z: -34 }
+    - { x: 4.6, z: -46, color: "#5d6d7e" }
+    - { x: 4.6, z: -58, color: "#7d3c98" }
+  choices:
+    - id: brake
+      correct: true
+      duration: 4
+      ego: [[4, 31.5], [5, 34.5], [6, 35.6], [7, 35.8]]
+    - id: horn
+      correct: false
+      duration: 3
+      actors: { child: [[3.4, 0], [4.1, 0.6], [6, 0.6]] }
+    - id: carry-on
+      correct: false
+      duration: 3
+      actors: { child: [[3.4, 0], [4.2, 0.7], [6, 0.7]] }
+  altCamera:
+    kind: pedestrian
+    position: [6.5, 1.2, -43]
+    lookAt: [1, 1, -25]
+texts:
+  fr:
+    title: Le ballon, la nuit
+    situation: "De nuit, sous la pluie, vous roulez à 30 km/h dans une rue bordée de voitures garées. Un ballon surgit d'entre deux voitures et traverse la chaussée."
+    question: Que faites-vous ?
+    choices:
+      brake: Je freine et je m'attends à voir un enfant
+      horn: Je klaxonne et je continue
+      carry-on: Je continue, le ballon est déjà passé
+    consequences:
+      brake: "Vous freinez. Un enfant sort en courant derrière le ballon : vous êtes déjà arrêté."
+      horn: "Un enfant sort derrière le ballon et s'arrête net au bord de la chaussée, juste avant votre passage."
+      carry-on: "Un enfant surgit derrière le ballon. Il s'arrête de justesse au bord de la chaussée."
+    explanation: "Un ballon qui traverse annonce souvent un enfant qui court derrière. De nuit et sous la pluie, on le voit tard et on freine moins bien : ralentissez dès le premier signe."
+  en:
+    title: The ball at night
+    situation: "At night, in the rain, you are driving at 30 km/h along a street lined with parked cars. A ball bounces out between two cars and crosses the road."
+    question: What do you do?
+    choices:
+      brake: I brake and expect a child
+      horn: I sound the horn and carry on
+      carry-on: I carry on, the ball has already gone past
+    consequences:
+      brake: "You brake. A child runs out after the ball: you have already stopped."
+      horn: "A child runs out after the ball and stops dead at the kerb, just before you pass."
+      carry-on: "A child darts out after the ball and only just stops at the kerb."
+    explanation: "A ball crossing the road often means a child running after it. At night and in the rain, you see them late and brake less well: slow down at the first sign."

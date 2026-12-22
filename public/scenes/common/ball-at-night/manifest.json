@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "slug": "ball-at-night",
+  "country": null,
+  "width": 854,
+  "height": 480,
+  "fps": 24,
+  "decisionAt": 3,
+  "poster": "poster.jpg",
+  "approach": {
+    "webm": "approach.webm",
+    "mp4": "approach.mp4",
+    "start": 0,
+    "duration": 3
+  },
+  "choices": {
+    "brake": {
+      "consequence": {
+        "webm": "brake.consequence.webm",
+        "mp4": "brake.consequence.mp4",
+        "start": 3,
+        "duration": 4
+      },
+      "alt": {
+        "webm": "brake.alt.webm",
+        "mp4": "brake.alt.mp4",
+        "start": 0.5,
+        "duration": 6.5
+      }
+    },
+    "horn": {
+      "consequence": {
+        "webm": "horn.consequence.webm",
+        "mp4": "horn.consequence.mp4",
+        "start": 3,
+        "duration": 3
+      },
+      "alt": {
+        "webm": "horn.alt.webm",
+        "mp4": "horn.alt.mp4",
+        "start": 0.5,
+        "duration": 5.5
+      }
+    },
+    "carry-on": {
+      "consequence": {
+        "webm": "carry-on.consequence.webm",
+        "mp4": "carry-on.consequence.mp4",
+        "start": 3,
+        "duration": 3
+      },
+      "alt": {
+        "webm": "carry-on.alt.webm",
+        "mp4": "carry-on.alt.mp4",
+        "start": 0.5,
+        "duration": 5.5
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "slug": "turn-right-cyclist",
+  "country": "de",
+  "width": 854,
+  "height": 480,
+  "fps": 24,
+  "decisionAt": 3,
+  "poster": "poster.jpg",
+  "approach": {
+    "webm": "approach.webm",
+    "mp4": "approach.mp4",
+    "start": 0,
+    "duration": 3
+  },
+  "choices": {
+    "let-through": {
+      "consequence": {
+        "webm": "let-through.consequence.webm",
+        "mp4": "let-through.consequence.mp4",
+        "start": 3,
+        "duration": 6
+      },
+      "alt": {
+        "webm": "let-through.alt.webm",
+        "mp4": "let-through.alt.mp4",
+        "start": 0.5,
+        "duration": 8.5
+      }
+    },
+    "turn-first": {
+      "consequence": {
+        "webm": "turn-first.consequence.webm",
+        "mp4": "turn-first.consequence.mp4",
+        "start": 3,
+        "duration": 5
+      },
+      "alt": {
+        "webm": "turn-first.alt.webm",
+        "mp4": "turn-first.alt.mp4",
+        "start": 0.5,
+        "duration": 7.5
+      }
+    },
+    "horn": {
+      "consequence": {
+        "webm": "horn.consequence.webm",
+        "mp4": "horn.consequence.mp4",
+        "start": 3,
+        "duration": 5
+      },
+      "alt": {
+        "webm": "horn.alt.webm",
+        "mp4": "horn.alt.mp4",
+        "start": 0.5,
+        "duration": 7.5
+      }
+    }
+  }
+}

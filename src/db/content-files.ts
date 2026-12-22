@@ -7,6 +7,7 @@ import {
 } from "@/domains/contenus/domain/sign-search";
 import { THEMES } from "@/domains/contenus/domain/themes";
 import { examFormatSchema } from "@/domains/examens/domain/format";
+import { sceneDefinitionSchema } from "@/domains/simulation/domain/scene";
 import { routing } from "@/i18n/routing";
 
 /**
@@ -81,6 +82,20 @@ export const questionsFile = z.object({
       texts: z.partialRecord(locale, z.unknown()),
     }),
   ),
+});
+
+/** A 3D scene: its definition is validated by the simulation domain. */
+export const sceneFile = z.object({
+  slug,
+  country: country.nullable(),
+  theme,
+  sourceLocale: locale,
+  position: z.number().int().default(0),
+  sources: z
+    .array(z.object({ url: https, ref: z.string().min(1) }))
+    .default([]),
+  definition: sceneDefinitionSchema,
+  texts: z.partialRecord(locale, z.unknown()),
 });
 
 export const examFormatsFile = z.array(

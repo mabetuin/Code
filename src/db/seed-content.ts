@@ -10,6 +10,7 @@ import {
   sameRuleRefs,
   type ContentKind,
   type QuestionBody,
+  type SceneBody,
 } from "@/domains/contenus/domain/bodies";
 import {
   contentHash,
@@ -22,6 +23,7 @@ import {
   examFormatsFile,
   questionsFile,
   ruleDefinitionsFile,
+  sceneFile,
   signsFile,
 } from "./content-files";
 import {
@@ -33,6 +35,7 @@ import {
   ruleDefinitions,
   ruleVersions,
   rules,
+  scenes,
   signCountries,
   signs,
 } from "./schema";
@@ -44,6 +47,7 @@ type Counts = {
   signs: number;
   questions: number;
   examFormats: number;
+  scenes: number;
   newVersions: number;
 };
 
@@ -187,6 +191,7 @@ export async function seedContent(
     signs: 0,
     questions: 0,
     examFormats: 0,
+    scenes: 0,
     newVersions: 0,
   };
 
@@ -379,6 +384,55 @@ export async function seedContent(
       );
     }
     counts.signs += 1;
+    counts.newVersions += created;
+  }
+
+  for (const file of await yamlFiles(path.join(dir, "scenes"))) {
+    const data = await readYaml(file, sceneFile);
+    const choiceIds = data.definition.choices
+      .map((c) => c.id)
+      .sort()
+      .join(",");
+    for (const [locale, body] of Object.entries(data.texts)) {
+      const b = parseBody("scene", body) as SceneBody;
+      for (const part of [b.choices, b.consequences]) {
+        if (Object.keys(part).sort().join(",") !== choiceIds) {
+          throw new Error(
+            `${file} (${locale}) : les textes ne couvrent pas exactement les choix ${choiceIds}`,
+          );
+        }
+      }
+    }
+    const { itemId, created, ruleKeys } = await upsertTexts(
+      db,
+      {
+        kind: "scene",
+        countryCode: data.country,
+        slug: data.slug,
+        sourceLocale: data.sourceLocale,
+        position: data.position,
+        theme: data.theme,
+      },
+      data.texts,
+      `seed:${path.relative(dir, file)}`,
+      file,
+    );
+    const cited = [
+      ...new Set([
+        ...ruleKeys,
+        ...data.definition.signs.flatMap((s) => (s.ruleKey ? [s.ruleKey] : [])),
+      ]),
+    ];
+    if (data.country && cited.length === 0 && data.sources.length === 0) {
+      throw new Error(`${file} : scène nationale sans règle ni source`);
+    }
+    await linkRules(db, itemId, data.country, cited, file);
+    const meta = { definition: data.definition, sources: data.sources };
+    await db
+      .insert(scenes)
+      .values({ itemId, ...meta })
+      .onConflictDoUpdate({ target: scenes.itemId, set: meta });
+    counts.scenes += 1;
     counts.newVersions += created;
   }
 

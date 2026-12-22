@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "slug": "stop-sign",
+  "country": "fr",
+  "width": 854,
+  "height": 480,
+  "fps": 24,
+  "decisionAt": 3,
+  "poster": "poster.jpg",
+  "approach": {
+    "webm": "approach.webm",
+    "mp4": "approach.mp4",
+    "start": 0,
+    "duration": 3
+  },
+  "choices": {
+    "stop-line": {
+      "consequence": {
+        "webm": "stop-line.consequence.webm",
+        "mp4": "stop-line.consequence.mp4",
+        "start": 3,
+        "duration": 5
+      },
+      "alt": {
+        "webm": "stop-line.alt.webm",
+        "mp4": "stop-line.alt.mp4",
+        "start": 0.5,
+        "duration": 7.5
+      }
+    },
+    "roll": {
+      "consequence": {
+        "webm": "roll.consequence.webm",
+        "mp4": "roll.consequence.mp4",
+        "start": 3,
+        "duration": 4
+      },
+      "alt": {
+        "webm": "roll.alt.webm",
+        "mp4": "roll.alt.mp4",
+        "start": 0.5,
+        "duration": 6.5
+      }
+    },
+    "past-line": {
+      "consequence": {
+        "webm": "past-line.consequence.webm",
+        "mp4": "past-line.consequence.mp4",
+        "start": 3,
+        "duration": 4
+      },
+      "alt": {
+        "webm": "past-line.alt.webm",
+        "mp4": "past-line.alt.mp4",
+        "start": 0.5,
+        "duration": 6.5
+      }
+    }
+  }
+}

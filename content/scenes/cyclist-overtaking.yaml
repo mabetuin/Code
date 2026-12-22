@@ -1,0 +1,73 @@
+# Tronc commun : dépasser un cycliste alors qu'une voiture arrive en face. Statut : brouillon.
+slug: cyclist-overtaking
+country: null
+theme: users
+sourceLocale: fr
+position: 2
+definition:
+  environment: rural
+  time: day
+  weather: clear
+  egoSpeedKmh: 50
+  decisionAt: 3
+  ego:
+    id: ego
+    type: car
+    path: [[1.75, 0], [1.75, -300]]
+    keys: [[0, 0], [2, 32], [3, 44], [9, 110]]
+  actors:
+    - id: cyclist
+      type: cyclist
+      color: "#1f7a3d"
+      path: [[3.35, -45], [3.35, -400]]
+      keys: [[0, 0], [10, 55]]
+    - id: oncoming
+      type: car
+      color: "#d9d9d9"
+      path: [[-1.75, -260], [-1.75, 120]]
+      keys: [[0, 0], [10, 200]]
+  choices:
+    - id: wait
+      correct: true
+      duration: 5
+      ego: [[4, 52], [5, 58.5], [8, 75]]
+    - id: squeeze
+      correct: false
+      duration: 4
+      ego: [[4, 58], [5, 72], [7, 100]]
+    - id: horn
+      correct: false
+      duration: 4
+      ego: [[4, 55], [5, 64], [7, 76]]
+  altCamera:
+    kind: aerial
+    follow: true
+    position: [-12, 11, 6]
+    lookAt: [1, 0, -22]
+texts:
+  fr:
+    title: Le cycliste et la voiture en face
+    situation: "Sur une route de campagne à une voie dans chaque sens, vous rattrapez un cycliste. Une voiture arrive en face."
+    question: Que faites-vous ?
+    choices:
+      wait: Je reste derrière le cycliste jusqu'à ce que la voie d'en face soit libre
+      squeeze: Je le dépasse sans changer de voie, en le frôlant
+      horn: Je klaxonne pour qu'il se range
+    consequences:
+      wait: "Vous attendez derrière le cycliste, à distance. La voiture passe ; vous pourrez dépasser en laissant un large écart."
+      squeeze: "Vous passez tout près du cycliste. Un écart, un trou dans la chaussée, et vous le touchiez."
+      horn: "Le cycliste sursaute et fait un écart. Le klaxon ne lui laisse aucune place de plus."
+    explanation: "Pour dépasser un cycliste, il faut une distance latérale suffisante et une voie d'en face libre. Si ce n'est pas le cas, restez derrière lui, à distance, en attendant de pouvoir dépasser."
+  en:
+    title: The cyclist and the oncoming car
+    situation: "On a country road with one lane in each direction, you catch up with a cyclist. A car is coming the other way."
+    question: What do you do?
+    choices:
+      wait: I stay behind the cyclist until the oncoming lane is clear
+      squeeze: I overtake without changing lane, brushing past
+      horn: I sound the horn so that the cyclist moves aside
+    consequences:
+      wait: "You wait behind the cyclist, at a distance. The car passes; you can then overtake with a wide gap."
+      squeeze: "You pass very close to the cyclist. A swerve or a pothole and you would have hit them."
+      horn: "The cyclist is startled and swerves. The horn does not give them any more room."
+    explanation: "To overtake a cyclist, you need enough side distance and a clear oncoming lane. If you do not have both, stay behind at a distance until you can overtake."

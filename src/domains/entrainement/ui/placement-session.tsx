@@ -112,8 +112,10 @@ export function PlacementSession({
             }
             saveAnswers(
               country,
+              "placement",
               questions.map((q, i) => ({
                 id: q.id,
+                theme: q.theme,
                 correct: isAnswerCorrect(q.key, answers[i] ?? null),
               })),
             );

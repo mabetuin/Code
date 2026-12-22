@@ -22,6 +22,8 @@ const PAGES = [
   { slug: "exam-de-de", path: "/de/de/exam" },
   { slug: "placement-de-de", path: "/de/de/placement" },
   { slug: "review-de-de", path: "/de/de/review" },
+  { slug: "scenes-de-de", path: "/de/de/scenes" },
+  { slug: "progress-de-de", path: "/de/de/progress" },
   { slug: "notfound-de", path: "/de/xx" },
 ];
 const VIEWPORTS = [

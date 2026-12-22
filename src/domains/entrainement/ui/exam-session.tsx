@@ -51,13 +51,14 @@ export function ExamSession({
   const finish = (byTimer: boolean) => {
     const checked = questions.map((q, i) => ({
       id: q.id,
+      theme: q.theme,
       correct: isAnswerCorrect(q.key, answers[i] ?? null),
       weight: q.weight,
     }));
     setResult(scoreExam(format, checked));
     setTimeUp(byTimer);
     setState("done");
-    saveAnswers(country, checked);
+    saveAnswers(country, "exam", checked);
     window.scrollTo({ top: 0 });
   };
 

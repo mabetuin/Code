@@ -1,0 +1,79 @@
+# France : panneau STOP à un carrefour, une voiture arrive par la gauche. Statut : brouillon.
+slug: stop-sign
+country: fr
+theme: traffic
+sourceLocale: fr
+position: 1
+sources:
+  - {
+      url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F31551",
+      ref: "Service-public.gouv.fr, fiche F31551 : non-respect de l'arrêt au stop",
+    }
+definition:
+  environment: rural
+  junctionZ: -50
+  time: day
+  weather: clear
+  egoSpeedKmh: 40
+  decisionAt: 3
+  ego:
+    id: ego
+    type: car
+    path: [[1.75, 0], [1.75, -160]]
+    keys: [[0, 0], [1.5, 17], [3, 30], [9, 64]]
+  actors:
+    - id: crossing
+      type: car
+      color: "#2b4c7e"
+      path: [[-36, -48.25], [120, -48.25]]
+      keys: [[0, 0], [12, 108]]
+  signs:
+    - { kind: stop, x: 4.3, z: -44.5 }
+  markings:
+    - { kind: stop-line, z: -46 }
+  choices:
+    - id: stop-line
+      correct: true
+      duration: 5
+      ego: [[4, 38], [5, 42], [6, 43.4], [6.5, 43.5], [8, 43.5]]
+    - id: roll
+      correct: false
+      duration: 4
+      ego: [[4, 39], [5, 46], [6.5, 56], [7, 59]]
+      actors: { crossing: [[4, 33], [4.5, 33.7], [5, 34], [7, 34]] }
+    - id: past-line
+      correct: false
+      duration: 4
+      ego: [[4, 39], [5, 45.5], [6, 47.2], [7, 47.2]]
+      actors: { crossing: [[4, 32.8], [4.5, 33.4], [5, 33.6], [7, 33.6]] }
+  altCamera:
+    kind: aerial
+    position: [-16, 14, -30]
+    lookAt: [0, 0, -50]
+texts:
+  fr:
+    title: Le stop
+    situation: "Vous arrivez à un carrefour signalé par un panneau STOP, avec une ligne d'arrêt au sol. Une voiture arrive par la gauche sur la route prioritaire."
+    question: Que faites-vous ?
+    choices:
+      stop-line: Je m'arrête à la ligne et je laisse passer la voiture
+      roll: Je ralentis fortement sans m'arrêter, puis je passe
+      past-line: Je m'arrête une fois la ligne franchie, pour mieux voir
+    consequences:
+      stop-line: "Vous marquez l'arrêt à la ligne. La voiture passe, puis vous repartez quand la voie est libre."
+      roll: "Vous vous engagez sans vous arrêter : la voiture prioritaire doit freiner fort pour vous éviter."
+      past-line: "Arrêté au-delà de la ligne, le nez de votre voiture empiète sur la route : l'autre conducteur freine brusquement."
+    explanation: "Au STOP, l'arrêt complet à la ligne est obligatoire, même si la route paraît libre, puis il faut céder le passage. Ne pas marquer l'arrêt coûte {{rule:points.stop}} points."
+  en:
+    title: The stop sign
+    situation: "You reach a junction with a STOP sign and a stop line on the road. A car is coming from the left on the main road."
+    question: What do you do?
+    choices:
+      stop-line: I stop at the line and let the car pass
+      roll: I slow down a lot without stopping, then go
+      past-line: I stop once past the line, to see better
+    consequences:
+      stop-line: "You stop at the line. The car passes, then you move off when the road is clear."
+      roll: "You pull out without stopping: the car with priority has to brake hard to avoid you."
+      past-line: "Stopped beyond the line, the front of your car sticks out into the road: the other driver brakes sharply."
+    explanation: "At a STOP sign, a complete stop at the line is compulsory, even if the road looks clear, and then you must give way. Not stopping costs {{rule:points.stop}} points."

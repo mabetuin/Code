@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "slug": "right-before-left",
+  "country": "de",
+  "width": 854,
+  "height": 480,
+  "fps": 24,
+  "decisionAt": 3,
+  "poster": "poster.jpg",
+  "approach": {
+    "webm": "approach.webm",
+    "mp4": "approach.mp4",
+    "start": 0,
+    "duration": 3
+  },
+  "choices": {
+    "give-way": {
+      "consequence": {
+        "webm": "give-way.consequence.webm",
+        "mp4": "give-way.consequence.mp4",
+        "start": 3,
+        "duration": 5
+      },
+      "alt": {
+        "webm": "give-way.alt.webm",
+        "mp4": "give-way.alt.mp4",
+        "start": 0.5,
+        "duration": 7.5
+      }
+    },
+    "go-on": {
+      "consequence": {
+        "webm": "go-on.consequence.webm",
+        "mp4": "go-on.consequence.mp4",
+        "start": 3,
+        "duration": 4
+      },
+      "alt": {
+        "webm": "go-on.alt.webm",
+        "mp4": "go-on.alt.mp4",
+        "start": 0.5,
+        "duration": 6.5
+      }
+    },
+    "horn": {
+      "consequence": {
+        "webm": "horn.consequence.webm",
+        "mp4": "horn.consequence.mp4",
+        "start": 3,
+        "duration": 4
+      },
+      "alt": {
+        "webm": "horn.alt.webm",
+        "mp4": "horn.alt.mp4",
+        "start": 0.5,
+        "duration": 6.5
+      }
+    }
+  }
+}

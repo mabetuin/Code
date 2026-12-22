@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "slug": "pedestrian-crossing",
+  "country": null,
+  "width": 854,
+  "height": 480,
+  "fps": 24,
+  "decisionAt": 3,
+  "poster": "poster.jpg",
+  "approach": {
+    "webm": "approach.webm",
+    "mp4": "approach.mp4",
+    "start": 0,
+    "duration": 3
+  },
+  "choices": {
+    "stop": {
+      "consequence": {
+        "webm": "stop.consequence.webm",
+        "mp4": "stop.consequence.mp4",
+        "start": 3,
+        "duration": 4
+      },
+      "alt": {
+        "webm": "stop.alt.webm",
+        "mp4": "stop.alt.mp4",
+        "start": 0.5,
+        "duration": 6.5
+      }
+    },
+    "horn": {
+      "consequence": {
+        "webm": "horn.consequence.webm",
+        "mp4": "horn.consequence.mp4",
+        "start": 3,
+        "duration": 3
+      },
+      "alt": {
+        "webm": "horn.alt.webm",
+        "mp4": "horn.alt.mp4",
+        "start": 0.5,
+        "duration": 5.5
+      }
+    },
+    "hurry": {
+      "consequence": {
+        "webm": "hurry.consequence.webm",
+        "mp4": "hurry.consequence.mp4",
+        "start": 3,
+        "duration": 3
+      },
+      "alt": {
+        "webm": "hurry.alt.webm",
+        "mp4": "hurry.alt.mp4",
+        "start": 0.5,
+        "duration": 5.5
+      }
+    }
+  }
+}

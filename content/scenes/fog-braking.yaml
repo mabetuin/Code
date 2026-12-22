@@ -1,0 +1,68 @@
+# Tronc commun : la voiture de devant freine dans le brouillard. Statut : brouillon.
+slug: fog-braking
+country: null
+theme: road
+sourceLocale: fr
+position: 3
+definition:
+  environment: rural
+  time: day
+  weather: fog
+  egoSpeedKmh: 80
+  decisionAt: 3
+  ego:
+    id: ego
+    type: car
+    path: [[1.75, 0], [1.75, -400]]
+    keys: [[0, 0], [3, 66], [9, 198]]
+  actors:
+    - id: lead
+      type: car
+      color: "#8c2e2e"
+      path: [[1.75, -35], [1.75, -400]]
+      keys: [[0, 0], [2.5, 55], [3, 64], [4, 72], [5, 76], [6, 77.5], [9, 77.5]]
+  choices:
+    - id: brake
+      correct: true
+      duration: 3.3
+      ego: [[4, 84], [5, 95], [6, 99.8], [6.3, 100.2]]
+    - id: late
+      correct: false
+      duration: 3.3
+      ego: [[3.6, 79], [4.6, 93], [5.6, 102], [6.3, 106]]
+    - id: flash
+      correct: false
+      duration: 3.3
+      ego: [[3.8, 83], [4.8, 98], [5.8, 105.5], [6.3, 107.6]]
+  altCamera:
+    kind: aerial
+    follow: true
+    position: [-9, 8, 8]
+    lookAt: [1.75, 0, -14]
+texts:
+  fr:
+    title: Freinage dans le brouillard
+    situation: "Dans le brouillard, vous suivez une voiture sur une route de campagne. Ses feux stop s'allument : elle freine fort."
+    question: Que faites-vous ?
+    choices:
+      brake: Je freine aussitôt et j'augmente la distance
+      late: Je garde ma vitesse un instant, puis je freine
+      flash: Je fais un appel de phares et je continue
+    consequences:
+      brake: "Vous freinez tout de suite et vous vous arrêtez avec une bonne marge derrière la voiture."
+      late: "En freinant plus tard, vous vous arrêtez à quelques mètres seulement de la voiture."
+      flash: "L'appel de phares ne ralentit pas votre voiture : vous vous arrêtez tout près de celle de devant."
+    explanation: "Dans le brouillard, on voit tard et on s'arrête plus loin. Gardez une grande distance et freinez dès que le véhicule de devant ralentit."
+  en:
+    title: Braking in fog
+    situation: "In fog, you are following a car on a country road. Its brake lights come on: it is braking hard."
+    question: What do you do?
+    choices:
+      brake: I brake at once and increase the distance
+      late: I keep my speed for a moment, then brake
+      flash: I flash my headlights and carry on
+    consequences:
+      brake: "You brake immediately and stop with a good margin behind the car."
+      late: "Braking later, you stop only a few metres from the car."
+      flash: "Flashing does not slow your car down: you stop very close to the car in front."
+    explanation: "In fog, you see late and stop further. Keep a large distance and brake as soon as the vehicle ahead slows down."

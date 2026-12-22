@@ -10,3 +10,6 @@ playwright-report
 !.env.example
 docs
 *.md
+.scene-build
+.scene-frames
+tools

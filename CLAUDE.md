@@ -9,6 +9,7 @@ Plateforme européenne d'apprentissage du code de la route. Besoin : `docs/cahie
 - `make dev` : Next.js en développement sur l'hôte, base dans Docker
 - `make check` : format, lint, types, tests unitaires et d'intégration. Doit passer **sans avertissement**
 - `make e2e` : Playwright + axe-core dans le conteneur officiel, après `make up`. Captures dans `test-results/screens/`
+- `make scenes` : rendu hors ligne des scènes 3D (`tools/scene-renderer`, format dans `docs/SCENES.md`), ffmpeg sur l'hôte ; `make scenes-preview` pour regarder vite
 - `npm run db:generate` : nouvelle migration après une modification de `src/db/schema.ts`
 - Node 26.15.1 est installé dans `~/.local/node/bin`
 

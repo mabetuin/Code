@@ -1,0 +1,73 @@
+# Allemagne : carrefour sans panneau, une voiture arrive par la droite. Statut : brouillon.
+slug: right-before-left
+country: de
+theme: traffic
+sourceLocale: de
+position: 1
+sources:
+  - {
+      url: "https://www.gesetze-im-internet.de/stvo_2013/__8.html",
+      ref: "StVO § 8 Abs. 1",
+    }
+definition:
+  environment: urban
+  junctionZ: -50
+  time: dusk
+  weather: clear
+  egoSpeedKmh: 30
+  decisionAt: 3
+  ego:
+    id: ego
+    type: car
+    path: [[1.75, 0], [1.75, -150]]
+    keys: [[0, 0], [3, 25], [9, 75]]
+  actors:
+    - id: from-right
+      type: car
+      color: "#d4ac0d"
+      path: [[28, -51.75], [-90, -51.75]]
+      keys: [[0, 0], [3, 18], [10, 74]]
+  choices:
+    - id: give-way
+      correct: true
+      duration: 5
+      ego: [[4, 32], [5, 37], [6, 40], [6.5, 41], [8, 41]]
+    - id: go-on
+      correct: false
+      duration: 4
+      actors: { from-right: [[4, 21.2], [4.6, 22.1], [5, 22.4], [7, 22.4]] }
+    - id: horn
+      correct: false
+      duration: 4
+      actors: { from-right: [[4, 21.4], [4.6, 22.3], [5, 22.6], [7, 22.6]] }
+  altCamera:
+    kind: aerial
+    position: [16, 14, -30]
+    lookAt: [0, 0, -50]
+texts:
+  de:
+    title: Rechts vor links
+    situation: "In der Dämmerung erreichen Sie eine Kreuzung ohne Verkehrszeichen und ohne Ampel. Von rechts kommt ein Auto."
+    question: Was tun Sie?
+    choices:
+      give-way: Ich halte an und lasse das Auto von rechts durchfahren
+      go-on: Ich fahre weiter, ich fahre geradeaus
+      horn: Ich hupe und fahre weiter
+    consequences:
+      give-way: "Sie halten vor der Kreuzung. Das Auto von rechts fährt durch, dann fahren Sie weiter."
+      go-on: "Sie fahren in die Kreuzung: Das Auto von rechts muss scharf bremsen. Es hatte Vorfahrt."
+      horn: "Hupen ändert nichts an der Vorfahrt: Das Auto von rechts bremst im letzten Moment."
+    explanation: "An Kreuzungen und Einmündungen ohne Verkehrszeichen hat Vorfahrt, wer von rechts kommt."
+  en:
+    title: Priority to the right
+    situation: "At dusk, you reach a junction with no signs and no traffic lights. A car is coming from the right."
+    question: What do you do?
+    choices:
+      give-way: I stop and let the car from the right go through
+      go-on: I carry on, I am going straight ahead
+      horn: I sound the horn and carry on
+    consequences:
+      give-way: "You stop before the junction. The car from the right goes through, then you carry on."
+      go-on: "You enter the junction: the car from the right has to brake sharply. It had priority."
+      horn: "Sounding the horn does not change priority: the car from the right brakes at the last moment."
+    explanation: "At junctions without signs, priority goes to whoever comes from the right."

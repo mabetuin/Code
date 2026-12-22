@@ -7,3 +7,6 @@ drizzle/meta/
 package-lock.json
 docs/cahier-des-charges.md
 PROMPT_CLAUDE_CODE.md
+.scene-build/
+.scene-frames/
+public/scenes/

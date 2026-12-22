@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "slug": "motorway-rain",
+  "country": "fr",
+  "width": 854,
+  "height": 480,
+  "fps": 24,
+  "decisionAt": 3,
+  "poster": "poster.jpg",
+  "approach": {
+    "webm": "approach.webm",
+    "mp4": "approach.mp4",
+    "start": 0,
+    "duration": 3
+  },
+  "choices": {
+    "slow-down": {
+      "consequence": {
+        "webm": "slow-down.consequence.webm",
+        "mp4": "slow-down.consequence.mp4",
+        "start": 3,
+        "duration": 4
+      },
+      "alt": {
+        "webm": "slow-down.alt.webm",
+        "mp4": "slow-down.alt.mp4",
+        "start": 0.5,
+        "duration": 6.5
+      }
+    },
+    "keep": {
+      "consequence": {
+        "webm": "keep.consequence.webm",
+        "mp4": "keep.consequence.mp4",
+        "start": 3,
+        "duration": 4
+      },
+      "alt": {
+        "webm": "keep.alt.webm",
+        "mp4": "keep.alt.mp4",
+        "start": 0.5,
+        "duration": 6.5
+      }
+    },
+    "speed-up": {
+      "consequence": {
+        "webm": "speed-up.consequence.webm",
+        "mp4": "speed-up.consequence.mp4",
+        "start": 3,
+        "duration": 4
+      },
+      "alt": {
+        "webm": "speed-up.alt.webm",
+        "mp4": "speed-up.alt.mp4",
+        "start": 0.5,
+        "duration": 6.5
+      }
+    }
+  }
+}

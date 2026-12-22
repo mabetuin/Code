@@ -60,18 +60,33 @@ export const questionBodySchema = z.discriminatedUnion("type", [
   }),
 ]);
 
+/** Texts of a 3D scene (F28): its motion and choices live in the scene definition. */
+const choiceTexts = z.record(z.string().regex(/^[a-z][a-z0-9-]*$/), text);
+export const sceneBodySchema = z.object({
+  title: text,
+  /** Text alternative of the approach, read aloud by the audio version. */
+  situation: text,
+  question: text,
+  choices: choiceTexts,
+  consequences: choiceTexts,
+  explanation: text,
+});
+
 export type LessonBody = z.infer<typeof lessonBodySchema>;
+export type SceneBody = z.infer<typeof sceneBodySchema>;
 export type TravelSheetBody = z.infer<typeof travelSheetBodySchema>;
 export type SignBody = z.infer<typeof signBodySchema>;
 export type QuestionBody = z.infer<typeof questionBodySchema>;
 
-export type ContentKind = "lesson" | "travel_sheet" | "sign" | "question";
+export type ContentKind =
+  "lesson" | "travel_sheet" | "sign" | "question" | "scene";
 
 type BodyOf = {
   lesson: LessonBody;
   travel_sheet: TravelSheetBody;
   sign: SignBody;
   question: QuestionBody;
+  scene: SceneBody;
 };
 
 const schemas = {
@@ -79,6 +94,7 @@ const schemas = {
   travel_sheet: travelSheetBodySchema,
   sign: signBodySchema,
   question: questionBodySchema,
+  scene: sceneBodySchema,
 } as const;
 
 export function parseBody<K extends ContentKind>(
@@ -111,6 +127,17 @@ export function textsOf(kind: ContentKind, body: unknown): string[] {
     return b.type === "choice"
       ? [b.stem, ...b.choices.map((c) => c.text), b.explanation]
       : [b.statement, b.explanation];
+  }
+  if (kind === "scene") {
+    const b = parseBody("scene", body);
+    return [
+      b.title,
+      b.situation,
+      b.question,
+      ...Object.values(b.choices),
+      ...Object.values(b.consequences),
+      b.explanation,
+    ];
   }
   const b = parseBody("sign", body);
   return [b.name, b.meaning, ...b.keywords];

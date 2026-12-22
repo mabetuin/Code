@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "slug": "cyclist-overtaking",
+  "country": null,
+  "width": 854,
+  "height": 480,
+  "fps": 24,
+  "decisionAt": 3,
+  "poster": "poster.jpg",
+  "approach": {
+    "webm": "approach.webm",
+    "mp4": "approach.mp4",
+    "start": 0,
+    "duration": 3
+  },
+  "choices": {
+    "wait": {
+      "consequence": {
+        "webm": "wait.consequence.webm",
+        "mp4": "wait.consequence.mp4",
+        "start": 3,
+        "duration": 5
+      },
+      "alt": {
+        "webm": "wait.alt.webm",
+        "mp4": "wait.alt.mp4",
+        "start": 0.5,
+        "duration": 7.5
+      }
+    },
+    "squeeze": {
+      "consequence": {
+        "webm": "squeeze.consequence.webm",
+        "mp4": "squeeze.consequence.mp4",
+        "start": 3,
+        "duration": 4
+      },
+      "alt": {
+        "webm": "squeeze.alt.webm",
+        "mp4": "squeeze.alt.mp4",
+        "start": 0.5,
+        "duration": 6.5
+      }
+    },
+    "horn": {
+      "consequence": {
+        "webm": "horn.consequence.webm",
+        "mp4": "horn.consequence.mp4",
+        "start": 3,
+        "duration": 4
+      },
+      "alt": {
+        "webm": "horn.alt.webm",
+        "mp4": "horn.alt.mp4",
+        "start": 0.5,
+        "duration": 6.5
+      }
+    }
+  }
+}

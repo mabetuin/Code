@@ -1,0 +1,69 @@
+# France : la pluie commence sur autoroute. Statut : brouillon.
+slug: motorway-rain
+country: fr
+theme: traffic
+sourceLocale: fr
+position: 2
+definition:
+  environment: motorway
+  lanesPerDirection: 2
+  time: day
+  weather: rain
+  egoSpeedKmh: 130
+  decisionAt: 3
+  ego:
+    id: ego
+    type: car
+    path: [[1.75, 0], [1.75, -700]]
+    keys: [[0, 0], [3, 108], [9, 324]]
+  actors:
+    - id: truck
+      type: truck
+      color: "#bdc3c7"
+      path: [[5.25, -60], [5.25, -700]]
+      keys: [[0, 0], [10, 240]]
+  choices:
+    - id: slow-down
+      correct: true
+      duration: 4
+      ego: [[4, 143], [5, 176], [7, 238]]
+    - id: keep
+      correct: false
+      duration: 4
+      ego: [[4, 144], [5, 180], [7, 252]]
+    - id: speed-up
+      correct: false
+      duration: 4
+      ego: [[4, 146], [5, 185], [7, 263]]
+  altCamera:
+    kind: aerial
+    follow: true
+    position: [-11, 9, 10]
+    lookAt: [3, 0, -22]
+texts:
+  fr:
+    title: La pluie sur l'autoroute
+    situation: "Vous roulez sur autoroute par temps sec, à {{rule:speed.motorway.default}}. Une forte pluie se met à tomber ; un camion soulève des gerbes d'eau sur la voie de droite."
+    question: Quelle est maintenant votre vitesse maximale ?
+    choices:
+      slow-down: "{{rule:speed.motorway.wet}}"
+      keep: "{{rule:speed.motorway.default}}, la limite habituelle"
+      speed-up: "Plus vite, pour dépasser le camion au plus tôt"
+    consequences:
+      slow-down: "Vous ralentissez à {{rule:speed.motorway.wet}} et vous augmentez la distance avec les autres véhicules."
+      keep: "Sous la pluie, la limite n'est plus {{rule:speed.motorway.default}} : vous êtes en excès de vitesse et l'adhérence baisse."
+      speed-up: "Vous dépassez la limite et, dans les gerbes d'eau du camion, vous ne voyez presque plus rien."
+    explanation: "Par temps de pluie ou d'autres précipitations, la vitesse maximale sur autoroute descend à {{rule:speed.motorway.wet}}."
+  en:
+    title: Rain on the motorway
+    situation: "You are driving on a motorway in dry weather at {{rule:speed.motorway.default}}. Heavy rain starts to fall; a lorry throws up spray in the right lane."
+    question: What is your maximum speed now?
+    choices:
+      slow-down: "{{rule:speed.motorway.wet}}"
+      keep: "{{rule:speed.motorway.default}}, the usual limit"
+      speed-up: "Faster, to get past the lorry as soon as possible"
+    consequences:
+      slow-down: "You slow down to {{rule:speed.motorway.wet}} and increase the distance to other vehicles."
+      keep: "In rain, the limit is no longer {{rule:speed.motorway.default}}: you are speeding and grip is lower."
+      speed-up: "You exceed the limit and, in the lorry's spray, you can barely see anything."
+    explanation: "In rain or other precipitation, the maximum speed on motorways drops to {{rule:speed.motorway.wet}}."

@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "slug": "fog-braking",
+  "country": null,
+  "width": 854,
+  "height": 480,
+  "fps": 24,
+  "decisionAt": 3,
+  "poster": "poster.jpg",
+  "approach": {
+    "webm": "approach.webm",
+    "mp4": "approach.mp4",
+    "start": 0,
+    "duration": 3
+  },
+  "choices": {
+    "brake": {
+      "consequence": {
+        "webm": "brake.consequence.webm",
+        "mp4": "brake.consequence.mp4",
+        "start": 3,
+        "duration": 3.2916666666666665
+      },
+      "alt": {
+        "webm": "brake.alt.webm",
+        "mp4": "brake.alt.mp4",
+        "start": 0.5,
+        "duration": 5.791666666666667
+      }
+    },
+    "late": {
+      "consequence": {
+        "webm": "late.consequence.webm",
+        "mp4": "late.consequence.mp4",
+        "start": 3,
+        "duration": 3.2916666666666665
+      },
+      "alt": {
+        "webm": "late.alt.webm",
+        "mp4": "late.alt.mp4",
+        "start": 0.5,
+        "duration": 5.791666666666667
+      }
+    },
+    "flash": {
+      "consequence": {
+        "webm": "flash.consequence.webm",
+        "mp4": "flash.consequence.mp4",
+        "start": 3,
+        "duration": 3.2916666666666665
+      },
+      "alt": {
+        "webm": "flash.alt.webm",
+        "mp4": "flash.alt.mp4",
+        "start": 0.5,
+        "duration": 5.791666666666667
+      }
+    }
+  }
+}
