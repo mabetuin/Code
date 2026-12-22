@@ -97,6 +97,8 @@ export type ScheduleInput = {
   sourceConsultedAt: string;
   note?: Record<string, string>;
   author: string;
+  /** Back-office account scheduling the change (F22). */
+  createdBy?: string;
 };
 
 export type AffectedContent = {
@@ -155,6 +157,7 @@ export async function scheduleRuleChange(
         validFrom: input.validFrom,
         status: "draft",
         author: input.author,
+        createdBy: input.createdBy ?? null,
       })
       .returning({ id: ruleVersions.id });
 

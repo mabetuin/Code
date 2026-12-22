@@ -131,7 +131,8 @@
     }
   },
   "footer": {
-    "disclaimer": "Questo sito non è un servizio ufficiale d'esame. Non sostituisce la formazione obbligatoria di ciascun paese."
+    "disclaimer": "Questo sito non è un servizio ufficiale d'esame. Non sostituisce la formazione obbligatoria di ciascun paese.",
+    "report": "Segnala un errore in questa pagina"
   },
   "notFound": {
     "title": "Pagina non trovata",
@@ -371,7 +372,8 @@
     "error_passkey_refused": "Questa passkey non è stata riconosciuta.",
     "error_invalid_link": "Questo link non è più valido. Chiedine uno nuovo.",
     "error_last_sign_in_method": "È il tuo unico modo per accedere: non può essere rimossa.",
-    "error_server": "Si è verificato un errore. Riprova."
+    "error_server": "Si è verificato un errore. Riprova.",
+    "backOffice": "Apri l'area redazionale (in francese)"
   },
   "consent": {
     "title": "Consenso dei genitori",
@@ -419,5 +421,42 @@
     "consentBody": "Buongiorno,\n\nuna persona che dichiara di avere meno di {age} anni (paese di residenza: {country}) ha creato un account sul sito Codice della strada in Europa e ha indicato il tuo indirizzo per chiederti il consenso.\n\nPer leggere cosa conserva l'account, e poi acconsentire o rifiutare, apri questo link:\n{url}\n\nÈ valido 7 giorni. Senza risposta, l'account verrà eliminato dopo 30 giorni.",
     "purgeSubject": "Il tuo account verrà eliminato",
     "purgeBody": "Buongiorno,\n\nil tuo account sul sito Codice della strada in Europa non viene usato da quasi 24 mesi. Verrà eliminato con i suoi dati il {date}.\n\nPer conservarlo, accedi prima di questa data:\n{url}\n\nSe non fai nulla, l'eliminazione è automatica."
+  },
+  "report": {
+    "title": "Segnala un errore",
+    "intro": "Una regola sbagliata, una traduzione goffa, una domanda ambigua? Diccelo. Non servono account né indirizzo.",
+    "page": "Pagina interessata",
+    "category": "Tipo di errore",
+    "categories": {
+      "rule": "Norma di circolazione",
+      "translation": "Traduzione",
+      "question": "Domanda o correzione",
+      "accessibility": "Accessibilità",
+      "other": "Altro"
+    },
+    "message": "Che cosa non va",
+    "messageHint": "Tra 10 e 2000 caratteri. Non scrivere dati personali.",
+    "send": "Invia la segnalazione",
+    "sending": "Invio…",
+    "sent": "Grazie, la segnalazione è stata registrata.",
+    "keepLink": "Conserva questo link: è l'unico modo per seguire la risposta.",
+    "follow": "Segui la mia segnalazione",
+    "tooMany": "Troppe segnalazioni inviate dalla tua connessione. Riprova tra un'ora.",
+    "busy": "Il servizio riceve molte segnalazioni. Riprova più tardi.",
+    "invalid": "Controlla il messaggio: almeno 10 caratteri.",
+    "error": "Impossibile inviare la segnalazione. Riprova.",
+    "trackTitle": "La tua segnalazione",
+    "sentOn": "Inviata il {date}",
+    "status": "Stato",
+    "statuses": {
+      "received": "Ricevuta",
+      "in_progress": "In esame",
+      "fixed": "Corretta",
+      "rejected": "Non accolta"
+    },
+    "yourMessage": "Il tuo messaggio",
+    "answer": "Risposta del team",
+    "noAnswer": "Ancora nessuna risposta. Torna più tardi su questo link.",
+    "unknown": "Questo link non corrisponde a nessuna segnalazione."
   }
 }

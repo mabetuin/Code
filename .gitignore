@@ -11,6 +11,8 @@ next-env.d.ts
 test-results/
 playwright-report/
 blob-report/
+# Session de l'administrateur de démonstration gardée entre deux passages de make e2e
+.playwright-auth/
 
 # Environnement local : jamais de secret dans le dépôt
 .env

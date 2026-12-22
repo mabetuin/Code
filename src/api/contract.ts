@@ -4,6 +4,11 @@ import {
   learnerSnapshotSchema,
   prefsSchema,
 } from "@/domains/comptes/domain/sync";
+import {
+  REPORT_CATEGORIES,
+  REPORT_STATUSES,
+  reportInputSchema,
+} from "@/domains/editorial/domain/reports";
 import { PILOT_COUNTRIES } from "@/domains/regles/domain/countries";
 import { routing } from "@/i18n/routing";
 
@@ -122,12 +127,32 @@ export const moduleResponse = z.object({
   videos: z.array(z.object({ webm: file, mp4: file })),
 });
 
+export const reportRequest = reportInputSchema;
+export const reportCreatedResponse = z.object({
+  /** Shown once: it is the only way to follow the report. */
+  token,
+});
+export const reportStatusResponse = z.object({
+  pagePath: z.string(),
+  category: z.enum(REPORT_CATEGORIES),
+  message: z.string(),
+  status: z.enum(REPORT_STATUSES),
+  answer: z.string().nullable(),
+  answeredAt: z.string().nullable(),
+  createdAt: z.string(),
+});
+
 type Endpoint = {
   method: "get" | "post" | "put" | "delete";
   path: string;
   summary: string;
   tag:
-    "Connexion" | "Compte" | "Accord parental" | "Progression" | "Hors ligne";
+    | "Connexion"
+    | "Compte"
+    | "Accord parental"
+    | "Progression"
+    | "Hors ligne"
+    | "Signalement";
   auth?: boolean;
   params?: Record<string, z.ZodType>;
   query?: Record<string, z.ZodType>;
@@ -350,6 +375,31 @@ export const ENDPOINTS: readonly Endpoint[] = [
     responses: {
       200: { description: "Module", schema: moduleResponse },
       400: rejected,
+    },
+  },
+  {
+    method: "post",
+    path: "/api/v1/reports",
+    tag: "Signalement",
+    summary:
+      "Signale une erreur sur une page, sans compte (F25). Renvoie le jeton de suivi, une seule fois. 5 par heure et par source.",
+    body: reportRequest,
+    responses: {
+      201: { description: "Signalement reçu", schema: reportCreatedResponse },
+      400: rejected,
+      403: { description: "Origine refusée", schema: error },
+      429: { description: "Trop de signalements", schema: error },
+    },
+  },
+  {
+    method: "get",
+    path: "/api/v1/reports/{token}",
+    tag: "Signalement",
+    summary: "Suivi d'un signalement et réponse publique",
+    params: { token },
+    responses: {
+      200: { description: "Signalement", schema: reportStatusResponse },
+      404: { description: "Jeton inconnu", schema: error },
     },
   },
   {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import NextLink from "next/link";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -9,6 +10,7 @@ import { currentUser } from "@/domains/comptes/infra/http";
 import { AccountPanel } from "@/domains/comptes/ui/account-panel";
 import { SignIn } from "@/domains/comptes/ui/sign-in";
 import { SignedInMarker } from "@/domains/comptes/ui/signed-in-marker";
+import { grantsOf } from "@/domains/editorial/infra/staff-repository";
 import { routing } from "@/i18n/routing";
 
 export async function generateMetadata({
@@ -45,6 +47,17 @@ export default async function AccountPage({
       )}
       {user ? (
         <div className="mt-8">
+          {(await grantsOf(getDb(), user.id)).length > 0 ? (
+            <p className="mb-8">
+              {/* next/link: the back-office lives outside the language routes. */}
+              <NextLink
+                href="/admin"
+                className="inline-flex min-h-11 items-center underline underline-offset-4"
+              >
+                {t("backOffice")}
+              </NextLink>
+            </p>
+          ) : null}
           <AccountPanel
             account={await accountSummary(getDb(), user)}
             locale={locale}

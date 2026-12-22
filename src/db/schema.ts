@@ -1,4 +1,5 @@
 import {
+  type AnyPgColumn,
   boolean,
   date,
   index,
@@ -79,6 +80,10 @@ export const ruleVersions = pgTable(
     validTo: date({ mode: "string" }),
     status: ruleStatus().notNull().default("draft"),
     author: varchar({ length: 120 }).notNull(),
+    /** Back-office account that wrote it; null for loaded content (F22). */
+    createdBy: uuid().references((): AnyPgColumn => users.id, {
+      onDelete: "set null",
+    }),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index().on(t.ruleId)],
@@ -141,6 +146,9 @@ export const contentVersions = pgTable(
     sourceHash: varchar({ length: 64 }),
     restoredFromId: uuid(),
     author: varchar({ length: 120 }).notNull(),
+    createdBy: uuid().references((): AnyPgColumn => users.id, {
+      onDelete: "set null",
+    }),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [unique().on(t.itemId, t.locale, t.number)],
@@ -356,6 +364,106 @@ export const learnerProgress = pgTable(
   },
   (t) => [primaryKey({ columns: [t.userId, t.countryCode] })],
 );
+
+// ---------------------------------------------------------------- Back-office (F22, F24, F25)
+
+export const staffRole = pgEnum("staff_role", [
+  "admin",
+  "author",
+  "expert",
+  "translator",
+  "reviewer",
+]);
+
+/**
+ * F22: rights by country (author, expert; "eu" for the common core) or by
+ * language (translator, reviewer). Staff sign in like learners.
+ */
+export const staffRoles = pgTable(
+  "staff_roles",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    userId: userRef(),
+    role: staffRole().notNull(),
+    country: varchar({ length: 2 }),
+    locale: varchar({ length: 5 }),
+    grantedBy: uuid().references((): AnyPgColumn => users.id, {
+      onDelete: "set null",
+    }),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    unique().on(t.userId, t.role, t.country, t.locale).nullsNotDistinct(),
+  ],
+);
+
+/**
+ * F24: every editorial act, never modified. With the versions themselves,
+ * this is the full history of a content or a rule.
+ */
+export const editorialEvents = pgTable(
+  "editorial_events",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    at: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    actorId: uuid().references((): AnyPgColumn => users.id, {
+      onDelete: "set null",
+    }),
+    /** e.g. content.submit, rule.validate, role.grant, report.answer */
+    action: varchar({ length: 40 }).notNull(),
+    itemId: uuid(),
+    ruleId: uuid(),
+    versionId: uuid(),
+    fromStatus: varchar({ length: 20 }),
+    toStatus: varchar({ length: 20 }),
+    detail: jsonb().$type<Record<string, unknown>>(),
+  },
+  (t) => [index().on(t.itemId), index().on(t.ruleId)],
+);
+
+export const reportCategory = pgEnum("report_category", [
+  "rule",
+  "translation",
+  "question",
+  "accessibility",
+  "other",
+]);
+export const reportStatus = pgEnum("report_status", [
+  "received",
+  "in_progress",
+  "fixed",
+  "rejected",
+]);
+
+/** F25: an error reported by a visitor, followed with a token. */
+export const errorReports = pgTable(
+  "error_reports",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    tokenHash: varchar({ length: 64 }).notNull().unique(),
+    pagePath: varchar({ length: 300 }).notNull(),
+    locale: varchar({ length: 5 }).notNull(),
+    countryCode: varchar({ length: 2 }),
+    category: reportCategory().notNull(),
+    message: text().notNull(),
+    status: reportStatus().notNull().default("received"),
+    answer: text(),
+    answeredBy: uuid().references((): AnyPgColumn => users.id, {
+      onDelete: "set null",
+    }),
+    answeredAt: timestamp({ withTimezone: true }),
+    /** Salted hash of the sender's address, for the rate limit; erased after a day. */
+    sourceHash: varchar({ length: 64 }),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.createdAt), index().on(t.sourceHash)],
+);
+
+/** Random salt of the day for `sourceHash`, deleted after two days. */
+export const reportSalts = pgTable("report_salts", {
+  day: date({ mode: "string" }).primaryKey(),
+  salt: varchar({ length: 64 }).notNull(),
+});
 
 /** A country's exam format, dated and sourced like a rule (F05). */
 export const examFormats = pgTable(

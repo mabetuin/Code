@@ -131,7 +131,8 @@
     }
   },
   "footer": {
-    "disclaimer": "Este sitio no es un servicio oficial de examen. No sustituye la formación obligatoria de cada país."
+    "disclaimer": "Este sitio no es un servicio oficial de examen. No sustituye la formación obligatoria de cada país.",
+    "report": "Señalar un error en esta página"
   },
   "notFound": {
     "title": "Página no encontrada",
@@ -371,7 +372,8 @@
     "error_passkey_refused": "No se ha reconocido esta llave de acceso.",
     "error_invalid_link": "Este enlace ya no es válido. Pida uno nuevo.",
     "error_last_sign_in_method": "Es su único medio de acceso: no se puede quitar.",
-    "error_server": "Se ha producido un error. Vuelva a intentarlo."
+    "error_server": "Se ha producido un error. Vuelva a intentarlo.",
+    "backOffice": "Abrir el espacio editorial (en francés)"
   },
   "consent": {
     "title": "Consentimiento parental",
@@ -419,5 +421,42 @@
     "consentBody": "Hola:\n\nUna persona que declara tener menos de {age} años (país de residencia: {country}) ha creado una cuenta en el sitio Normas de tráfico en Europa y ha indicado su dirección para pedirle su consentimiento.\n\nPara leer lo que guarda la cuenta y después aceptar o rechazar, abra este enlace:\n{url}\n\nEs válido durante 7 días. Sin respuesta, la cuenta se eliminará a los 30 días.",
     "purgeSubject": "Su cuenta se eliminará",
     "purgeBody": "Hola:\n\nSu cuenta en el sitio Normas de tráfico en Europa no se ha usado desde hace casi 24 meses. Se eliminará con sus datos el {date}.\n\nPara conservarla, entre antes de esa fecha:\n{url}\n\nSi no hace nada, la eliminación es automática."
+  },
+  "report": {
+    "title": "Señalar un error",
+    "intro": "¿Una norma equivocada, una traducción torpe, una pregunta ambigua? Díganoslo. No se pide cuenta ni dirección.",
+    "page": "Página afectada",
+    "category": "Tipo de error",
+    "categories": {
+      "rule": "Norma de circulación",
+      "translation": "Traducción",
+      "question": "Pregunta o corrección",
+      "accessibility": "Accesibilidad",
+      "other": "Otro"
+    },
+    "message": "Qué falla",
+    "messageHint": "Entre 10 y 2000 caracteres. No escriba datos personales.",
+    "send": "Enviar el aviso",
+    "sending": "Enviando…",
+    "sent": "Gracias, su aviso ha quedado registrado.",
+    "keepLink": "Guarde este enlace: es la única forma de seguir la respuesta.",
+    "follow": "Seguir mi aviso",
+    "tooMany": "Demasiados avisos enviados desde su conexión. Inténtelo de nuevo en una hora.",
+    "busy": "El servicio recibe muchos avisos. Inténtelo más tarde.",
+    "invalid": "Revise el mensaje: 10 caracteres como mínimo.",
+    "error": "No se ha podido enviar el aviso. Inténtelo de nuevo.",
+    "trackTitle": "Su aviso",
+    "sentOn": "Enviado el {date}",
+    "status": "Estado",
+    "statuses": {
+      "received": "Recibido",
+      "in_progress": "En estudio",
+      "fixed": "Corregido",
+      "rejected": "No aceptado"
+    },
+    "yourMessage": "Su mensaje",
+    "answer": "Respuesta del equipo",
+    "noAnswer": "Todavía no hay respuesta. Vuelva más tarde a este enlace.",
+    "unknown": "Este enlace de seguimiento no corresponde a ningún aviso."
   }
 }

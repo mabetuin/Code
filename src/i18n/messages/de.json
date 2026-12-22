@@ -131,7 +131,8 @@
     }
   },
   "footer": {
-    "disclaimer": "Diese Website ist kein offizieller Prüfungsdienst. Sie ersetzt nicht die vorgeschriebene Ausbildung des jeweiligen Landes."
+    "disclaimer": "Diese Website ist kein offizieller Prüfungsdienst. Sie ersetzt nicht die vorgeschriebene Ausbildung des jeweiligen Landes.",
+    "report": "Fehler auf dieser Seite melden"
   },
   "notFound": {
     "title": "Seite nicht gefunden",
@@ -371,7 +372,8 @@
     "error_passkey_refused": "Dieser Passkey wurde nicht erkannt.",
     "error_invalid_link": "Dieser Link ist nicht mehr gültig. Fordern Sie einen neuen an.",
     "error_last_sign_in_method": "Das ist Ihre einzige Anmeldemöglichkeit: sie kann nicht entfernt werden.",
-    "error_server": "Ein Fehler ist aufgetreten. Versuchen Sie es erneut."
+    "error_server": "Ein Fehler ist aufgetreten. Versuchen Sie es erneut.",
+    "backOffice": "Redaktionsbereich öffnen (auf Französisch)"
   },
   "consent": {
     "title": "Zustimmung der Eltern",
@@ -419,5 +421,42 @@
     "consentBody": "Guten Tag,\n\neine Person, die angibt, unter {age} Jahre alt zu sein (Wohnsitzland: {country}), hat ein Konto auf der Website Verkehrsregeln in Europa erstellt und Ihre Adresse angegeben, um Ihre Zustimmung zu erbitten.\n\nUm zu lesen, was das Konto speichert, und dann zuzustimmen oder abzulehnen, öffnen Sie diesen Link:\n{url}\n\nEr ist 7 Tage gültig. Ohne Antwort wird das Konto nach 30 Tagen gelöscht.",
     "purgeSubject": "Ihr Konto wird gelöscht",
     "purgeBody": "Guten Tag,\n\nIhr Konto auf der Website Verkehrsregeln in Europa wurde seit fast 24 Monaten nicht benutzt. Es wird am {date} mit seinen Daten gelöscht.\n\nUm es zu behalten, melden Sie sich vor diesem Datum an:\n{url}\n\nWenn Sie nichts tun, erfolgt die Löschung automatisch."
+  },
+  "report": {
+    "title": "Fehler melden",
+    "intro": "Eine falsche Regel, eine holprige Übersetzung, eine missverständliche Frage? Sagen Sie es uns. Weder Konto noch Adresse sind nötig.",
+    "page": "Betroffene Seite",
+    "category": "Art des Fehlers",
+    "categories": {
+      "rule": "Verkehrsregel",
+      "translation": "Übersetzung",
+      "question": "Frage oder Lösung",
+      "accessibility": "Barrierefreiheit",
+      "other": "Sonstiges"
+    },
+    "message": "Was ist falsch?",
+    "messageHint": "10 bis 2.000 Zeichen. Bitte keine persönlichen Daten angeben.",
+    "send": "Meldung senden",
+    "sending": "Wird gesendet…",
+    "sent": "Danke, Ihre Meldung ist eingegangen.",
+    "keepLink": "Bewahren Sie diesen Link auf: Nur damit können Sie die Antwort verfolgen.",
+    "follow": "Meine Meldung verfolgen",
+    "tooMany": "Zu viele Meldungen von Ihrer Verbindung. Versuchen Sie es in einer Stunde erneut.",
+    "busy": "Gerade gehen sehr viele Meldungen ein. Versuchen Sie es später erneut.",
+    "invalid": "Prüfen Sie die Nachricht: mindestens 10 Zeichen.",
+    "error": "Die Meldung konnte nicht gesendet werden. Versuchen Sie es erneut.",
+    "trackTitle": "Ihre Meldung",
+    "sentOn": "Gesendet am {date}",
+    "status": "Stand",
+    "statuses": {
+      "received": "Eingegangen",
+      "in_progress": "In Prüfung",
+      "fixed": "Korrigiert",
+      "rejected": "Nicht übernommen"
+    },
+    "yourMessage": "Ihre Nachricht",
+    "answer": "Antwort des Teams",
+    "noAnswer": "Noch keine Antwort. Schauen Sie später wieder über diesen Link vorbei.",
+    "unknown": "Zu diesem Link gibt es keine Meldung."
   }
 }

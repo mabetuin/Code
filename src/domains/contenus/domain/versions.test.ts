@@ -100,6 +100,13 @@ describe("latestPerLocale and translationsToReview (F21)", () => {
       "en1",
     ]);
   });
+
+  it("keeps a published translation online (phase 6)", () => {
+    const withPublished = [...versions, ver("es1", "es", 1, "published")];
+    expect(translationsToReview(withPublished, "fr").map((v) => v.id)).toEqual([
+      "en1",
+    ]);
+  });
 });
 
 describe("restoredVersion (F24)", () => {

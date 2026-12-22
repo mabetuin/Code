@@ -10,7 +10,7 @@ COMPOSE := docker compose
 PLAYWRIGHT_IMAGE := mcr.microsoft.com/playwright:v1.66.1-noble
 HTTP_PORT ?= 8080
 
-.PHONY: help up down seed purge dev check e2e scenes scenes-preview
+.PHONY: help up down seed purge admin dev check e2e scenes scenes-preview
 
 help: ## Affiche les commandes disponibles
 	@awk 'BEGIN {FS = ":.*## "} /^[a-z-]+:.*## / {printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -35,6 +35,10 @@ seed: .env ## Charge les données de démonstration (idempotent)
 
 purge: .env ## Préavis et suppression des comptes inactifs (24 mois, préavis de 30 jours) ; tâche quotidienne
 	$(COMPOSE) run --rm migrate npm run accounts:purge
+
+admin: .env ## Nomme administrateur des rôles un compte existant : make admin EMAIL=adresse
+	@test -n "$(EMAIL)" || { echo "Usage : make admin EMAIL=adresse@exemple.org"; exit 1; }
+	$(COMPOSE) run --rm migrate npm run staff:admin -- "$(EMAIL)"
 
 dev: .env node_modules ##Lance Next.js en développement sur la machine, base dans Docker
 	$(COMPOSE) up --detach --wait db

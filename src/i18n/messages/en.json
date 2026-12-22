@@ -131,7 +131,8 @@
     }
   },
   "footer": {
-    "disclaimer": "This site is not an official examination service. It does not replace the mandatory training of each country."
+    "disclaimer": "This site is not an official examination service. It does not replace the mandatory training of each country.",
+    "report": "Report an error on this page"
   },
   "notFound": {
     "title": "Page not found",
@@ -371,7 +372,8 @@
     "error_passkey_refused": "This passkey was not recognised.",
     "error_invalid_link": "This link is no longer valid. Ask for a new one.",
     "error_last_sign_in_method": "This is your only way to sign in: it cannot be removed.",
-    "error_server": "Something went wrong. Try again."
+    "error_server": "Something went wrong. Try again.",
+    "backOffice": "Open the editorial back-office (in French)"
   },
   "consent": {
     "title": "Parental consent",
@@ -419,5 +421,42 @@
     "consentBody": "Hello,\n\nSomeone who says they are under {age} (country of residence: {country}) has created an account on the Road rules in Europe website, and gave your address to ask for your consent.\n\nTo read what the account keeps, then agree or refuse, open this link:\n{url}\n\nIt is valid for 7 days. Without an answer, the account will be deleted after 30 days.",
     "purgeSubject": "Your account will be deleted",
     "purgeBody": "Hello,\n\nYour account on the Road rules in Europe website has not been used for almost 24 months. It will be deleted with its data on {date}.\n\nTo keep it, sign in before that date:\n{url}\n\nIf you do nothing, deletion is automatic."
+  },
+  "report": {
+    "title": "Report an error",
+    "intro": "A wrong rule, a clumsy translation, an ambiguous question? Tell us. No account or address is needed.",
+    "page": "Page concerned",
+    "category": "Type of error",
+    "categories": {
+      "rule": "Traffic rule",
+      "translation": "Translation",
+      "question": "Question or answer",
+      "accessibility": "Accessibility",
+      "other": "Other"
+    },
+    "message": "What is wrong",
+    "messageHint": "Between 10 and 2,000 characters. Do not write any personal data.",
+    "send": "Send the report",
+    "sending": "Sending…",
+    "sent": "Thank you, your report has been recorded.",
+    "keepLink": "Keep this link: it is the only way to follow the answer.",
+    "follow": "Follow my report",
+    "tooMany": "Too many reports sent from your connection. Try again in an hour.",
+    "busy": "The service is receiving many reports. Try again later.",
+    "invalid": "Check the message: at least 10 characters.",
+    "error": "The report could not be sent. Try again.",
+    "trackTitle": "Your report",
+    "sentOn": "Sent on {date}",
+    "status": "Status",
+    "statuses": {
+      "received": "Received",
+      "in_progress": "Being examined",
+      "fixed": "Fixed",
+      "rejected": "Not accepted"
+    },
+    "yourMessage": "Your message",
+    "answer": "Answer from the team",
+    "noAnswer": "No answer yet. Come back to this link later.",
+    "unknown": "This tracking link matches no report."
   }
 }

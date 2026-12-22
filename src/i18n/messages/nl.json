@@ -131,7 +131,8 @@
     }
   },
   "footer": {
-    "disclaimer": "Deze site is geen officiële examendienst. Hij vervangt niet de verplichte opleiding van elk land."
+    "disclaimer": "Deze site is geen officiële examendienst. Hij vervangt niet de verplichte opleiding van elk land.",
+    "report": "Een fout op deze pagina melden"
   },
   "notFound": {
     "title": "Pagina niet gevonden",
@@ -371,7 +372,8 @@
     "error_passkey_refused": "Deze passkey is niet herkend.",
     "error_invalid_link": "Deze link is niet meer geldig. Vraag een nieuwe aan.",
     "error_last_sign_in_method": "Dit is uw enige manier om in te loggen: hij kan niet worden verwijderd.",
-    "error_server": "Er is iets misgegaan. Probeer het opnieuw."
+    "error_server": "Er is iets misgegaan. Probeer het opnieuw.",
+    "backOffice": "Redactieomgeving openen (in het Frans)"
   },
   "consent": {
     "title": "Toestemming van de ouders",
@@ -419,5 +421,42 @@
     "consentBody": "Goedendag,\n\nIemand die zegt jonger dan {age} jaar te zijn (land van verblijf: {country}) heeft een account gemaakt op de website Verkeersregels in Europa en heeft uw adres opgegeven om uw toestemming te vragen.\n\nOm te lezen wat het account bewaart en daarna toestemming te geven of te weigeren, opent u deze link:\n{url}\n\nHij is 7 dagen geldig. Zonder antwoord wordt het account na 30 dagen verwijderd.",
     "purgeSubject": "Uw account wordt verwijderd",
     "purgeBody": "Goedendag,\n\nUw account op de website Verkeersregels in Europa is bijna 24 maanden niet gebruikt. Het wordt op {date} met de gegevens verwijderd.\n\nOm het te houden, logt u vóór die datum in:\n{url}\n\nAls u niets doet, gebeurt het verwijderen automatisch."
+  },
+  "report": {
+    "title": "Een fout melden",
+    "intro": "Een verkeerde regel, een stroeve vertaling, een dubbelzinnige vraag? Laat het ons weten. Er is geen account of adres nodig.",
+    "page": "Betreffende pagina",
+    "category": "Soort fout",
+    "categories": {
+      "rule": "Verkeersregel",
+      "translation": "Vertaling",
+      "question": "Vraag of antwoord",
+      "accessibility": "Toegankelijkheid",
+      "other": "Overig"
+    },
+    "message": "Wat klopt er niet",
+    "messageHint": "Tussen 10 en 2000 tekens. Vermeld geen persoonsgegevens.",
+    "send": "Melding versturen",
+    "sending": "Versturen…",
+    "sent": "Bedankt, uw melding is ontvangen.",
+    "keepLink": "Bewaar deze link: alleen hiermee kunt u het antwoord volgen.",
+    "follow": "Mijn melding volgen",
+    "tooMany": "Te veel meldingen vanaf uw verbinding. Probeer het over een uur opnieuw.",
+    "busy": "Er komen veel meldingen binnen. Probeer het later opnieuw.",
+    "invalid": "Controleer het bericht: minstens 10 tekens.",
+    "error": "De melding kon niet worden verstuurd. Probeer het opnieuw.",
+    "trackTitle": "Uw melding",
+    "sentOn": "Verstuurd op {date}",
+    "status": "Stand",
+    "statuses": {
+      "received": "Ontvangen",
+      "in_progress": "In behandeling",
+      "fixed": "Verbeterd",
+      "rejected": "Niet overgenomen"
+    },
+    "yourMessage": "Uw bericht",
+    "answer": "Antwoord van het team",
+    "noAnswer": "Nog geen antwoord. Kom later terug via deze link.",
+    "unknown": "Bij deze link hoort geen melding."
   }
 }

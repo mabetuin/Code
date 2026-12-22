@@ -5,6 +5,7 @@ Plateforme européenne d'apprentissage du code de la route. Besoin : `docs/cahie
 ## Commandes (dans Ubuntu/WSL, jamais dans PowerShell)
 
 - `make up` / `make down` : pile complète (PostgreSQL, migrations, app, Caddy, Mailpit) sur http://localhost:8080 ; courriels de développement sur http://localhost:8025
+- `make admin EMAIL=…` : nomme administrateur des rôles un compte existant (premier accès au back-office)
 - `make purge` : préavis et suppression des comptes inactifs (24 mois, 30 jours de préavis)
 - `make seed` : données de démonstration, idempotent
 - `make dev` : Next.js en développement sur l'hôte, base dans Docker
@@ -26,7 +27,7 @@ Plateforme européenne d'apprentissage du code de la route. Besoin : `docs/cahie
 - `content/` : contenu de démonstration en YAML, validé par `src/db/content-files.ts` et chargé par `make seed`. Une règle = clé + versions datées sourcées (`content/rules/<pays>.yaml`). Un texte cite une règle par `{{rule:clé}}`, jamais par sa valeur ; le chargeur refuse une clé inconnue, une règle nationale dans le tronc commun et une traduction qui ne cite pas les mêmes règles.
 - Questions : `content/questions/<pays>.yaml`. Une question nationale cite une règle (`{{rule:clé}}` ou `relatedRules`) ou une source officielle, sinon le chargement échoue. Formats d'examen : `content/exam-formats.yaml`, moteur pur dans `src/domains/examens/domain/`.
 - Sources ouvertes : `docs/SOURCES.md`. Légifrance et wetten.overheid.nl bloquent les robots : ne pas contourner.
-- API : `src/app/api/v1/`, contrat Zod dans `src/api/contract.ts` (toute nouvelle route y est déclarée, un test le vérifie), OpenAPI sur `/api/v1/openapi.json`. Comptes : `src/domains/comptes/` (session en cookie, en-tête Origin vérifié). Hors ligne : `src/offline/` et `public/sw.js` (jamais de cache pour `/api` ni pour le compte).
+- API : `src/app/api/v1/`, contrat Zod dans `src/api/contract.ts` (toute nouvelle route y est déclarée, un test le vérifie), OpenAPI sur `/api/v1/openapi.json`. Comptes : `src/domains/comptes/` (session en cookie, en-tête Origin vérifié). Back-office : `src/app/admin/` (français, Server Actions, droits revérifiés dans chaque action), circuit et rôles purs dans `src/domains/editorial/domain/`. Hors ligne : `src/offline/` et `public/sw.js` (jamais de cache pour `/api` ni pour le compte).
 - Tests d'intégration sur la base `<nom>_test`, recréée à chaque passage (`tests/integration/global-setup.ts`).
 
 ## Conventions

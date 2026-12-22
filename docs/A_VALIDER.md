@@ -49,6 +49,15 @@ Ce que Claude ne peut ni faire ni déclarer fait. Rien ici n'est simulé.
 | Dépôt distant (GitHub) pour lancer l'intégration continue                                                                                         | Porteur             | Fait : `mabetuin/Code`, intégration continue verte |
 | VPS Hostinger (France, secours en Allemagne)                                                                                                      | Porteur             | À souscrire                                        |
 
+## Back-office (phase 6)
+
+| Sujet                                                                                                                                                                                                                                                                        | Responsable supposé                                 | Statut                     |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | -------------------------- |
+| Règle non négociable 2 : « seul l'expert du pays passe un contenu à validé ». Le circuit fait valider une traduction par le relecteur natif de la langue, puis publier par l'expert du pays (D65). Confirmer, ou exiger aussi la validation de l'expert pour les traductions | Porteur                                             | À confirmer                |
+| Conservation du journal éditorial (qui a validé quoi) après la suppression d'un compte de rédaction ou d'expertise : aujourd'hui le lien vers le compte est effacé, l'acte reste. Preuve de validation exigée par le cahier (§9) contre droit à l'effacement                 | Porteur, délégué à la protection des données (AIPD) | À trancher                 |
+| Accès au back-office en production : même session de 30 jours que les apprenants. Exiger une clé d'accès et une session courte pour les rôles éditoriaux                                                                                                                     | Porteur                                             | À décider avant la phase 8 |
+| Clé de chiffrement des Server Actions (`NEXT_SERVER_ACTIONS_ENCRYPTION_KEY`) stable si plusieurs instances                                                                                                                                                                   | Exploitation                                        | Phase 8                    |
+
 ## Licence
 
 | Sujet                                                  | Responsable supposé                                              | Statut    |

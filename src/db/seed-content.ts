@@ -135,6 +135,14 @@ async function upsertTexts(
     const parsed = parseBody(item.kind, body);
     const isSource = locale === item.sourceLocale;
     const current = latest.get(locale);
+    // Once a language has been worked on in the back-office, the database is
+    // its reference: reloading the file must not stack an older text on top.
+    // The "back-office" mark stays when the editor's account is deleted.
+    if (
+      existing.some((v) => v.locale === locale && v.author === "back-office")
+    ) {
+      continue;
+    }
     const unchanged =
       current &&
       contentHash(current.body) === contentHash(parsed) &&

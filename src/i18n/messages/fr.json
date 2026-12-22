@@ -131,7 +131,8 @@
     }
   },
   "footer": {
-    "disclaimer": "Ce site n'est pas un service officiel d'examen. Il ne remplace pas la formation obligatoire de chaque pays."
+    "disclaimer": "Ce site n'est pas un service officiel d'examen. Il ne remplace pas la formation obligatoire de chaque pays.",
+    "report": "Signaler une erreur sur cette page"
   },
   "notFound": {
     "title": "Page introuvable",
@@ -371,7 +372,8 @@
     "error_passkey_refused": "Cette clé d'accès n'a pas été reconnue.",
     "error_invalid_link": "Ce lien n'est plus valable. Demandez-en un nouveau.",
     "error_last_sign_in_method": "C'est votre seul moyen de connexion : elle ne peut pas être retirée.",
-    "error_server": "Une erreur est survenue. Réessayez."
+    "error_server": "Une erreur est survenue. Réessayez.",
+    "backOffice": "Ouvrir le back-office éditorial"
   },
   "consent": {
     "title": "Accord parental",
@@ -419,5 +421,42 @@
     "consentBody": "Bonjour,\n\nUne personne qui déclare avoir moins de {age} ans (pays de résidence : {country}) a créé un compte sur le site Code de la route en Europe, et a donné votre adresse pour vous demander votre accord.\n\nPour lire ce que le compte garde, puis accepter ou refuser, ouvrez ce lien :\n{url}\n\nIl est valable 7 jours. Sans réponse, le compte sera supprimé après 30 jours.",
     "purgeSubject": "Votre compte sera supprimé",
     "purgeBody": "Bonjour,\n\nVotre compte sur le site Code de la route en Europe n'a pas servi depuis près de 24 mois. Il sera supprimé avec ses données le {date}.\n\nPour le garder, connectez-vous avant cette date :\n{url}\n\nSi vous ne faites rien, la suppression est automatique."
+  },
+  "report": {
+    "title": "Signaler une erreur",
+    "intro": "Une règle fausse, une traduction maladroite, une question ambiguë ? Dites-le-nous. Ni compte ni adresse ne sont demandés.",
+    "page": "Page concernée",
+    "category": "Type d'erreur",
+    "categories": {
+      "rule": "Règle de circulation",
+      "translation": "Traduction",
+      "question": "Question ou correction",
+      "accessibility": "Accessibilité",
+      "other": "Autre"
+    },
+    "message": "Ce qui ne va pas",
+    "messageHint": "Entre 10 et 2 000 caractères. N'écrivez pas de données personnelles.",
+    "send": "Envoyer le signalement",
+    "sending": "Envoi…",
+    "sent": "Merci, votre signalement est enregistré.",
+    "keepLink": "Gardez ce lien : c'est le seul moyen de suivre la réponse.",
+    "follow": "Suivre mon signalement",
+    "tooMany": "Trop de signalements envoyés depuis votre connexion. Réessayez dans une heure.",
+    "busy": "Le service reçoit beaucoup de signalements. Réessayez plus tard.",
+    "invalid": "Vérifiez le message : 10 caractères au moins.",
+    "error": "Le signalement n'a pas pu être envoyé. Réessayez.",
+    "trackTitle": "Suivi de votre signalement",
+    "sentOn": "Envoyé le {date}",
+    "status": "État",
+    "statuses": {
+      "received": "Reçu",
+      "in_progress": "En cours d'examen",
+      "fixed": "Corrigé",
+      "rejected": "Non retenu"
+    },
+    "yourMessage": "Votre message",
+    "answer": "Réponse de l'équipe",
+    "noAnswer": "Pas encore de réponse. Revenez plus tard sur ce lien.",
+    "unknown": "Ce lien de suivi ne correspond à aucun signalement."
   }
 }

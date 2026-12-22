@@ -88,7 +88,12 @@ export function latestPerLocale<V extends Version>(
   return latest;
 }
 
-/** F21: latest translations that must go back to review after a rule change. */
+/**
+ * F21: latest translations that must go back to review after a rule change.
+ * A published translation stays online: the rule is cited by its key, so
+ * the new value appears by itself on its date, and the change is listed to
+ * the editors when it is scheduled.
+ */
 export function translationsToReview<V extends Version>(
   versions: readonly V[],
   sourceLocale: string,
@@ -97,6 +102,7 @@ export function translationsToReview<V extends Version>(
     (v) =>
       v.locale !== sourceLocale &&
       v.status !== "archived" &&
+      v.status !== "published" &&
       v.status !== "to_review",
   );
 }
