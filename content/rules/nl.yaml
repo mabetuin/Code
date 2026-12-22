@@ -63,3 +63,11 @@ rules:
           nl: "Voor beginnende bestuurders; de voorwaarden staan in artikel 8, derde lid. Rijksoverheid.nl: 5 jaar na het eerste rijbewijs."
           fr: "Pour les conducteurs débutants ; les conditions figurent à l'article 8, troisième alinéa. Selon rijksoverheid.nl : pendant 5 ans après le premier permis."
           en: "For novice drivers; the conditions are in article 8, third paragraph. Rijksoverheid.nl: for 5 years after the first licence."
+  - key: child_seat.height_limit
+    unit: m
+    versions:
+      - value: { kind: number, value: 1.35 }
+        sourceUrl: https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml
+        sourceRef: "RVV 1990, artikel 59, eerste lid (versie 1 juli 2026)"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null

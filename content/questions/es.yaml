@@ -1,0 +1,328 @@
+# Espagne : 14 questions originales (avec le tronc commun : 30 questions à choix pour l'examen).
+# Statut : brouillon, à relire par un expert espagnol.
+country: es
+sourceLocale: es
+questions:
+  - slug: urban-multi-lane
+    theme: traffic
+    weight: 3
+    texts:
+      es:
+        type: choice
+        stem: "En una vía urbana de dos o más carriles por sentido, ¿cuál es el límite genérico para un turismo?"
+        choices:
+          - { text: "{{rule:speed.urban.multi_lane}}", correct: true }
+          - { text: "{{rule:speed.urban.single_lane}}", correct: false }
+          - { text: "60 km/h", correct: false }
+        explanation: "En vías de dos o más carriles por sentido el límite genérico es {{rule:speed.urban.multi_lane}}."
+      en:
+        type: choice
+        stem: "On an urban road with two or more lanes per direction, what is the general limit for a car?"
+        choices:
+          - { text: "{{rule:speed.urban.multi_lane}}", correct: true }
+          - { text: "{{rule:speed.urban.single_lane}}", correct: false }
+          - { text: "60 km/h", correct: false }
+        explanation: "On roads with two or more lanes per direction the general limit is {{rule:speed.urban.multi_lane}}."
+  - slug: urban-single-lane
+    theme: traffic
+    weight: 4
+    texts:
+      es:
+        type: choice
+        stem: "En una calle con un único carril por sentido, ¿cuál es el límite genérico?"
+        choices:
+          - { text: "{{rule:speed.urban.single_lane}}", correct: true }
+          - { text: "{{rule:speed.urban.multi_lane}}", correct: false }
+          - { text: "40 km/h", correct: false }
+        explanation: "En vías de un único carril por sentido el límite genérico es {{rule:speed.urban.single_lane}}."
+      en:
+        type: choice
+        stem: "On a street with a single lane per direction, what is the general limit?"
+        choices:
+          - { text: "{{rule:speed.urban.single_lane}}", correct: true }
+          - { text: "{{rule:speed.urban.multi_lane}}", correct: false }
+          - { text: "40 km/h", correct: false }
+        explanation: "On roads with a single lane per direction the general limit is {{rule:speed.urban.single_lane}}."
+  - slug: urban-shared
+    theme: traffic
+    weight: 4
+    texts:
+      es:
+        type: choice
+        stem: "En una vía de plataforma única, con calzada y acera al mismo nivel, ¿cuál es el límite genérico?"
+        choices:
+          - { text: "{{rule:speed.urban.shared_surface}}", correct: true }
+          - { text: "{{rule:speed.urban.single_lane}}", correct: false }
+          - { text: "10 km/h", correct: false }
+        explanation: "En vías de plataforma única de calzada y acera el límite genérico es {{rule:speed.urban.shared_surface}}."
+      en:
+        type: choice
+        stem: "On a single-level street where roadway and pavement are at the same height, what is the general limit?"
+        choices:
+          - { text: "{{rule:speed.urban.shared_surface}}", correct: true }
+          - { text: "{{rule:speed.urban.single_lane}}", correct: false }
+          - { text: "10 km/h", correct: false }
+        explanation: "On single-level streets the general limit is {{rule:speed.urban.shared_surface}}."
+  - slug: urban-raised
+    theme: traffic
+    weight: 3
+    relatedRules: [speed.urban.single_lane]
+    sources:
+      - {
+          url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a50",
+          ref: "Reglamento General de Circulación, art. 50.3",
+        }
+    texts:
+      es:
+        type: choice
+        stem: "¿Puede la autoridad municipal aumentar el límite en una vía de un único carril por sentido?"
+        choices:
+          - { text: "Sí, con señalización específica", correct: true }
+          - { text: "No, nunca", correct: false }
+          - { text: "Sí, sin necesidad de señales", correct: false }
+        explanation: "Excepcionalmente, la autoridad municipal puede aumentarlo, previa señalización específica."
+      en:
+        type: choice
+        stem: "Can the municipal authority raise the limit on a road with a single lane per direction?"
+        choices:
+          - { text: "Yes, with specific signs", correct: true }
+          - { text: "No, never", correct: false }
+          - { text: "Yes, without any signs", correct: false }
+        explanation: "Exceptionally, the municipal authority may raise it, with specific signs."
+  - slug: bus-lane-not-counted
+    theme: traffic
+    weight: 2
+    relatedRules: [speed.urban.single_lane, speed.urban.multi_lane]
+    sources:
+      - {
+          url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a50",
+          ref: "Reglamento General de Circulación, art. 50.1, último párrafo",
+        }
+    texts:
+      es:
+        type: choice
+        stem: "Para saber el límite urbano, ¿se cuenta el carril reservado al transporte público?"
+        choices:
+          - {
+              text: "No, los carriles reservados no se contabilizan",
+              correct: true,
+            }
+          - { text: "Sí, siempre", correct: false }
+          - { text: "Solo de noche", correct: false }
+        explanation: "Los carriles reservados a determinados usuarios o al transporte público no se cuentan."
+      en:
+        type: choice
+        stem: "To work out the urban limit, do you count the lane reserved for public transport?"
+        choices:
+          - { text: "No, reserved lanes are not counted", correct: true }
+          - { text: "Yes, always", correct: false }
+          - { text: "Only at night", correct: false }
+        explanation: "Lanes reserved for certain users or public transport are not counted."
+  - slug: conventional-road
+    theme: traffic
+    weight: 4
+    texts:
+      es:
+        type: choice
+        stem: "En una carretera convencional, ¿cuál es la velocidad máxima para un turismo?"
+        choices:
+          - { text: "{{rule:speed.rural.default}}", correct: true }
+          - { text: "80 km/h", correct: false }
+          - { text: "110 km/h", correct: false }
+        explanation: "En carreteras convencionales, la velocidad máxima para turismos es {{rule:speed.rural.default}}."
+      en:
+        type: choice
+        stem: "On a conventional road, what is the maximum speed for a car?"
+        choices:
+          - { text: "{{rule:speed.rural.default}}", correct: true }
+          - { text: "80 km/h", correct: false }
+          - { text: "110 km/h", correct: false }
+        explanation: "On conventional roads, the maximum speed for cars is {{rule:speed.rural.default}}."
+  - slug: conventional-separated
+    theme: traffic
+    weight: 2
+    relatedRules: [speed.rural.default]
+    sources:
+      - {
+          url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a48",
+          ref: "Reglamento General de Circulación, art. 48.1 a) 1.º",
+        }
+    texts:
+      es:
+        type: choice
+        stem: "En una carretera convencional con separación física de los dos sentidos, ¿qué puede hacer el titular de la vía?"
+        choices:
+          - { text: "Fijar un límite más alto para turismos", correct: true }
+          - { text: "Suprimir todo límite", correct: false }
+          - { text: "Nada: el límite no puede cambiar", correct: false }
+        explanation: "En esas carreteras, el titular de la vía puede fijar para turismos un límite superior al genérico."
+      en:
+        type: choice
+        stem: "On a conventional road with physically separated directions, what can the road owner do?"
+        choices:
+          - { text: "Set a higher limit for cars", correct: true }
+          - { text: "Remove any limit", correct: false }
+          - { text: "Nothing: the limit cannot change", correct: false }
+        explanation: "On such roads, the road owner may set a higher limit for cars than the general one."
+  - slug: motorway
+    theme: traffic
+    weight: 4
+    texts:
+      es:
+        type: choice
+        stem: "En autopista o autovía, ¿cuál es la velocidad máxima para un turismo?"
+        choices:
+          - { text: "{{rule:speed.motorway.default}}", correct: true }
+          - { text: "130 km/h", correct: false }
+          - { text: "100 km/h", correct: false }
+        explanation: "En autopistas y autovías, la velocidad máxima para turismos es {{rule:speed.motorway.default}}."
+      en:
+        type: choice
+        stem: "On a motorway, what is the maximum speed for a car?"
+        choices:
+          - { text: "{{rule:speed.motorway.default}}", correct: true }
+          - { text: "130 km/h", correct: false }
+          - { text: "100 km/h", correct: false }
+        explanation: "On motorways, the maximum speed for cars is {{rule:speed.motorway.default}}."
+  - slug: alcohol-general
+    theme: driver
+    weight: 5
+    texts:
+      es:
+        type: choice
+        stem: "¿Qué tasa de alcohol en sangre no puede superar un conductor, como regla general?"
+        choices:
+          - { text: "{{rule:alcohol.blood.general}}", correct: true }
+          - { text: "{{rule:alcohol.blood.novice}}", correct: false }
+          - { text: "0,8 g/l", correct: false }
+        explanation: "No se puede circular con una tasa de alcohol en sangre superior a {{rule:alcohol.blood.general}}."
+      en:
+        type: choice
+        stem: "Which blood alcohol level must a driver not exceed, as a general rule?"
+        choices:
+          - { text: "{{rule:alcohol.blood.general}}", correct: true }
+          - { text: "{{rule:alcohol.blood.novice}}", correct: false }
+          - { text: "0.8 g/l", correct: false }
+        explanation: "Driving with a blood alcohol level above {{rule:alcohol.blood.general}} is prohibited."
+  - slug: alcohol-novice
+    theme: driver
+    weight: 5
+    texts:
+      es:
+        type: choice
+        stem: "Acaba de obtener el permiso. ¿Qué tasa de alcohol en sangre no puede superar?"
+        choices:
+          - { text: "{{rule:alcohol.blood.novice}}", correct: true }
+          - { text: "{{rule:alcohol.blood.general}}", correct: false }
+          - { text: "0,1 g/l", correct: false }
+        explanation: "Durante los dos años siguientes a la obtención del permiso, la tasa máxima es {{rule:alcohol.blood.novice}}."
+      en:
+        type: choice
+        stem: "You have just obtained your licence. Which blood alcohol level must you not exceed?"
+        choices:
+          - { text: "{{rule:alcohol.blood.novice}}", correct: true }
+          - { text: "{{rule:alcohol.blood.general}}", correct: false }
+          - { text: "0.1 g/l", correct: false }
+        explanation: "For two years after obtaining the licence, the maximum level is {{rule:alcohol.blood.novice}}."
+  - slug: novice-duration
+    theme: driver
+    weight: 3
+    relatedRules: [alcohol.blood.novice]
+    texts:
+      es:
+        type: choice
+        stem: "¿Durante cuánto tiempo se aplica la tasa de alcohol reducida a los conductores noveles?"
+        choices:
+          - {
+              text: "Durante los dos años siguientes a la obtención del permiso",
+              correct: true,
+            }
+          - { text: "Durante el primer mes", correct: false }
+          - { text: "Hasta los 30 años", correct: false }
+        explanation: "La tasa reducida se aplica durante los dos años siguientes a la obtención del permiso."
+      en:
+        type: choice
+        stem: "For how long does the reduced alcohol level apply to novice drivers?"
+        choices:
+          - { text: "For two years after obtaining the licence", correct: true }
+          - { text: "For the first month", correct: false }
+          - { text: "Until the age of 30", correct: false }
+        explanation: "The reduced level applies for two years after obtaining the licence."
+  - slug: sign-r2
+    theme: traffic
+    weight: 5
+    sources:
+      - {
+          url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+          ref: "Reglamento General de Circulación, catálogo, marca M-4.1 : señal de detención obligatoria (R-2)",
+        }
+    texts:
+      es:
+        type: choice
+        stem: "¿Qué exige la señal R-2?"
+        choices:
+          - {
+              text: "Detenerse obligatoriamente y ceder el paso",
+              correct: true,
+            }
+          - { text: "Reducir la velocidad sin detenerse", correct: false }
+          - { text: "Prohibición de estacionar", correct: false }
+        explanation: "La R-2 es la señal de detención obligatoria o STOP: hay que detenerse y ceder el paso."
+      en:
+        type: choice
+        stem: "What does sign R-2 require?"
+        choices:
+          - { text: "A compulsory stop and giving way", correct: true }
+          - { text: "Slowing down without stopping", correct: false }
+          - { text: "No parking", correct: false }
+        explanation: "R-2 is the compulsory stop (STOP) sign: you must stop and give way."
+  - slug: sign-r1
+    theme: traffic
+    weight: 4
+    sources:
+      - {
+          url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+          ref: "Reglamento General de Circulación, catálogo, marca M-4.2 : señal vertical (R-1) de ceda el paso",
+        }
+    texts:
+      es:
+        type: choice
+        stem: "¿Qué indica la señal R-1?"
+        choices:
+          - { text: "Ceda el paso", correct: true }
+          - { text: "Fin de prioridad", correct: false }
+          - { text: "Calzada con prioridad", correct: false }
+        explanation: "La R-1 es la señal de ceda el paso."
+      en:
+        type: choice
+        stem: "What does sign R-1 indicate?"
+        choices:
+          - { text: "Give way", correct: true }
+          - { text: "End of priority", correct: false }
+          - { text: "Priority road", correct: false }
+        explanation: "R-1 is the give-way sign."
+  - slug: sign-r301
+    theme: traffic
+    weight: 3
+    sources:
+      - {
+          url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+          ref: "Reglamento General de Circulación, catálogo : « R-301 Velocidad máxima »",
+        }
+    texts:
+      es:
+        type: choice
+        stem: "¿Qué indica la señal R-301?"
+        choices:
+          - { text: "Velocidad máxima", correct: true }
+          - { text: "Velocidad mínima", correct: false }
+          - { text: "Velocidad recomendada", correct: false }
+        explanation: "La R-301 indica la velocidad máxima que no se debe superar."
+      en:
+        type: choice
+        stem: "What does sign R-301 indicate?"
+        choices:
+          - { text: "Maximum speed", correct: true }
+          - { text: "Minimum speed", correct: false }
+          - { text: "Recommended speed", correct: false }
+        explanation: "R-301 shows the maximum speed that must not be exceeded."

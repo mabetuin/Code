@@ -1,0 +1,1064 @@
+# Allemagne : 40 questions originales, appuyées sur la StVO et la StVG (gesetze-im-internet.de).
+# Pondérations (2 à 5 points) attribuées par Claude, pas celles du catalogue officiel.
+# Statut : brouillon, à relire par un expert allemand.
+country: de
+sourceLocale: de
+questions:
+  - slug: urban-limit
+    theme: traffic
+    weight: 4
+    lesson: { slug: speed-limits, country: de }
+    texts:
+      de:
+        type: choice
+        stem: "Wie hoch ist die zulässige Höchstgeschwindigkeit innerhalb geschlossener Ortschaften?"
+        choices:
+          - { text: "{{rule:speed.urban.default}}", correct: true }
+          - { text: "60 km/h", correct: false }
+          - { text: "30 km/h", correct: false }
+        explanation: "Innerorts gilt für alle Kraftfahrzeuge {{rule:speed.urban.default}}, sofern Zeichen nichts anderes vorschreiben."
+      en:
+        type: choice
+        stem: "What is the maximum speed in built-up areas?"
+        choices:
+          - { text: "{{rule:speed.urban.default}}", correct: true }
+          - { text: "60 km/h", correct: false }
+          - { text: "30 km/h", correct: false }
+        explanation: "In built-up areas, {{rule:speed.urban.default}} applies to all motor vehicles unless signs say otherwise."
+  - slug: rural-limit
+    theme: traffic
+    weight: 4
+    lesson: { slug: speed-limits, country: de }
+    texts:
+      de:
+        type: choice
+        stem: "Wie schnell dürfen Sie mit einem Pkw außerhalb geschlossener Ortschaften höchstens fahren?"
+        choices:
+          - { text: "{{rule:speed.rural.default}}", correct: true }
+          - { text: "80 km/h", correct: false }
+          - { text: "120 km/h", correct: false }
+        explanation: "Für Pkw gilt außerorts {{rule:speed.rural.default}}, außer auf Autobahnen und Straßen mit getrennten Fahrbahnen."
+      en:
+        type: choice
+        stem: "How fast may you drive a car outside built-up areas at most?"
+        choices:
+          - { text: "{{rule:speed.rural.default}}", correct: true }
+          - { text: "80 km/h", correct: false }
+          - { text: "120 km/h", correct: false }
+        explanation: "For cars, {{rule:speed.rural.default}} applies outside built-up areas, except on motorways and roads with separate carriageways."
+  - slug: motorway-limit
+    theme: traffic
+    weight: 4
+    lesson: { slug: speed-limits, country: de }
+    texts:
+      de:
+        type: choice
+        stem: "Welche allgemeine Höchstgeschwindigkeit gilt für Pkw auf der Autobahn?"
+        choices:
+          - { text: "{{rule:speed.motorway.default}}", correct: true }
+          - { text: "{{rule:speed.motorway.recommended}}", correct: false }
+          - { text: "120 km/h", correct: false }
+        explanation: "Auf Autobahnen gilt: {{rule:speed.motorway.default}}. Verkehrszeichen können eine Grenze vorschreiben."
+      en:
+        type: choice
+        stem: "Which general speed limit applies to cars on motorways?"
+        choices:
+          - { text: "{{rule:speed.motorway.default}}", correct: true }
+          - { text: "{{rule:speed.motorway.recommended}}", correct: false }
+          - { text: "120 km/h", correct: false }
+        explanation: "On motorways: {{rule:speed.motorway.default}}. Signs may set a limit."
+  - slug: recommended-speed
+    theme: traffic
+    weight: 3
+    lesson: { slug: speed-limits, country: de }
+    texts:
+      de:
+        type: choice
+        stem: "Wie hoch ist die Autobahn-Richtgeschwindigkeit?"
+        choices:
+          - { text: "{{rule:speed.motorway.recommended}}", correct: true }
+          - { text: "100 km/h", correct: false }
+          - { text: "150 km/h", correct: false }
+        explanation: "Empfohlen wird, auch bei günstigen Bedingungen nicht schneller als {{rule:speed.motorway.recommended}} zu fahren."
+      en:
+        type: choice
+        stem: "What is the recommended motorway speed?"
+        choices:
+          - { text: "{{rule:speed.motorway.recommended}}", correct: true }
+          - { text: "100 km/h", correct: false }
+          - { text: "150 km/h", correct: false }
+        explanation: "It is recommended not to exceed {{rule:speed.motorway.recommended}}, even in good conditions."
+  - slug: recommended-not-binding
+    theme: traffic
+    weight: 3
+    relatedRules: [speed.motorway.recommended]
+    texts:
+      de:
+        type: choice
+        stem: "Ist die Richtgeschwindigkeit auf der Autobahn verpflichtend?"
+        choices:
+          - { text: "Nein, sie ist eine Empfehlung", correct: true }
+          - { text: "Ja, auf allen Autobahnen", correct: false }
+          - { text: "Ja, aber nur nachts", correct: false }
+        explanation: "Die Richtgeschwindigkeit ist eine Empfehlung, keine Höchstgeschwindigkeit."
+      en:
+        type: choice
+        stem: "Is the recommended motorway speed binding?"
+        choices:
+          - { text: "No, it is a recommendation", correct: true }
+          - { text: "Yes, on all motorways", correct: false }
+          - { text: "Yes, but only at night", correct: false }
+        explanation: "The recommended speed is advice, not a speed limit."
+  - slug: low-visibility
+    theme: traffic
+    weight: 5
+    lesson: { slug: speed-limits, country: de }
+    texts:
+      de:
+        type: choice
+        stem: "Nebel: Die Sichtweite beträgt weniger als 50 m. Wie schnell dürfen Sie höchstens fahren?"
+        choices:
+          - { text: "{{rule:speed.low_visibility}}", correct: true }
+          - { text: "80 km/h", correct: false }
+          - { text: "{{rule:speed.rural.default}}", correct: false }
+        explanation: "Bei Sichtweite unter 50 m durch Nebel, Schneefall oder Regen gilt höchstens {{rule:speed.low_visibility}}."
+      en:
+        type: choice
+        stem: "Fog: visibility is below 50 m. How fast may you drive at most?"
+        choices:
+          - { text: "{{rule:speed.low_visibility}}", correct: true }
+          - { text: "80 km/h", correct: false }
+          - { text: "{{rule:speed.rural.default}}", correct: false }
+        explanation: "When fog, snow or rain reduce visibility below 50 m, the maximum is {{rule:speed.low_visibility}}."
+  - slug: snow-chains
+    theme: vehicle
+    weight: 3
+    texts:
+      de:
+        type: choice
+        stem: "Wie schnell dürfen Sie mit Schneeketten höchstens fahren?"
+        choices:
+          - { text: "{{rule:speed.snow_chains}}", correct: true }
+          - { text: "80 km/h", correct: false }
+          - { text: "30 km/h", correct: false }
+        explanation: "Mit Schneeketten gilt auch unter günstigsten Umständen höchstens {{rule:speed.snow_chains}}."
+      en:
+        type: choice
+        stem: "How fast may you drive with snow chains at most?"
+        choices:
+          - { text: "{{rule:speed.snow_chains}}", correct: true }
+          - { text: "80 km/h", correct: false }
+          - { text: "30 km/h", correct: false }
+        explanation: "With snow chains, the maximum is {{rule:speed.snow_chains}}, even in the best conditions."
+  - slug: stop-within-sight
+    theme: road
+    weight: 5
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__3.html",
+          ref: "StVO § 3 Abs. 1 Satz 4",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Wie schnell dürfen Sie grundsätzlich fahren?"
+        choices:
+          - {
+              text: "Nur so schnell, dass ich innerhalb der übersehbaren Strecke halten kann",
+              correct: true,
+            }
+          - { text: "So schnell, wie das Fahrzeug fahren kann", correct: false }
+          - {
+              text: "Immer genau die zulässige Höchstgeschwindigkeit",
+              correct: false,
+            }
+        explanation: "Es darf nur so schnell gefahren werden, dass innerhalb der übersehbaren Strecke gehalten werden kann."
+      en:
+        type: choice
+        stem: "How fast may you drive, as a basic rule?"
+        choices:
+          - {
+              text: "Only so fast that I can stop within the distance I can see",
+              correct: true,
+            }
+          - { text: "As fast as the vehicle can go", correct: false }
+          - { text: "Always exactly at the speed limit", correct: false }
+        explanation: "You may only drive so fast that you can stop within the distance you can see."
+  - slug: narrow-road
+    theme: road
+    weight: 4
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__3.html",
+          ref: "StVO § 3 Abs. 1 Satz 5",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Die Fahrbahn ist so schmal, dass Gegenverkehr gefährdet werden könnte. Innerhalb welcher Strecke müssen Sie halten können?"
+        choices:
+          - {
+              text: "Mindestens innerhalb der Hälfte der übersehbaren Strecke",
+              correct: true,
+            }
+          - {
+              text: "Innerhalb der ganzen übersehbaren Strecke",
+              correct: false,
+            }
+          - { text: "Innerhalb von 100 m", correct: false }
+        explanation: "Auf so schmalen Fahrbahnen muss mindestens innerhalb der Hälfte der übersehbaren Strecke gehalten werden können."
+      en:
+        type: choice
+        stem: "The road is so narrow that oncoming traffic could be endangered. Within what distance must you be able to stop?"
+        choices:
+          - {
+              text: "At least within half the distance I can see",
+              correct: true,
+            }
+          - { text: "Within the whole distance I can see", correct: false }
+          - { text: "Within 100 m", correct: false }
+        explanation: "On such narrow roads, you must be able to stop within at least half the distance you can see."
+  - slug: children-elderly
+    theme: users
+    weight: 5
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__3.html",
+          ref: "StVO § 3 Abs. 2a",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Am Straßenrand stehen Kinder. Wie verhalten Sie sich?"
+        choices:
+          - {
+              text: "Geschwindigkeit verringern und bremsbereit sein",
+              correct: true,
+            }
+          - { text: "Hupen und weiterfahren", correct: false }
+          - {
+              text: "Gleich schnell weiterfahren, Kinder müssen warten",
+              correct: false,
+            }
+        explanation: "Gegenüber Kindern, hilfsbedürftigen und älteren Menschen muss eine Gefährdung ausgeschlossen sein, vor allem durch Verringern der Geschwindigkeit und Bremsbereitschaft."
+      en:
+        type: choice
+        stem: "Children are standing at the roadside. What do you do?"
+        choices:
+          - { text: "Slow down and be ready to brake", correct: true }
+          - { text: "Sound the horn and drive on", correct: false }
+          - { text: "Keep the same speed; children must wait", correct: false }
+        explanation: "Towards children, people in need of help and the elderly, any danger must be excluded, especially by slowing down and being ready to brake."
+  - slug: alcohol-limit
+    theme: driver
+    weight: 5
+    lesson: { slug: alcohol, country: de }
+    texts:
+      de:
+        type: choice
+        stem: "Ab welcher Blutalkoholkonzentration handeln Sie ordnungswidrig?"
+        choices:
+          - { text: "Ab {{rule:alcohol.blood.general}}", correct: true }
+          - { text: "Ab 0,8 ‰", correct: false }
+          - { text: "Ab 1,1 ‰", correct: false }
+        explanation: "Ordnungswidrig handelt, wer mit {{rule:alcohol.blood.general}} oder mehr im Blut ein Kraftfahrzeug führt."
+      en:
+        type: choice
+        stem: "From which blood alcohol level is driving an offence?"
+        choices:
+          - { text: "From {{rule:alcohol.blood.general}}", correct: true }
+          - { text: "From 0.8 ‰", correct: false }
+          - { text: "From 1.1 ‰", correct: false }
+        explanation: "Driving a motor vehicle with {{rule:alcohol.blood.general}} or more in the blood is an offence."
+  - slug: alcohol-novice
+    theme: driver
+    weight: 5
+    lesson: { slug: alcohol, country: de }
+    texts:
+      de:
+        type: choice
+        stem: "Sie sind in der Probezeit. Wie viel Alkohol dürfen Sie vor der Fahrt trinken?"
+        choices:
+          - {
+              text: "Keinen: Alkohol am Steuer ist {{rule:alcohol.blood.novice}}",
+              correct: true,
+            }
+          - { text: "Bis {{rule:alcohol.blood.general}}", correct: false }
+          - { text: "Ein Glas Bier", correct: false }
+        explanation: "In der Probezeit und vor dem 21. Geburtstag ist Alkohol am Steuer {{rule:alcohol.blood.novice}}."
+      en:
+        type: choice
+        stem: "You are in your probationary period. How much alcohol may you drink before driving?"
+        choices:
+          - {
+              text: "None: alcohol at the wheel is {{rule:alcohol.blood.novice}}",
+              correct: true,
+            }
+          - { text: "Up to {{rule:alcohol.blood.general}}", correct: false }
+          - { text: "One glass of beer", correct: false }
+        explanation: "During the probationary period and before the age of 21, alcohol at the wheel is {{rule:alcohol.blood.novice}}."
+  - slug: alcohol-ban-who
+    theme: driver
+    weight: 4
+    relatedRules: [alcohol.blood.novice]
+    lesson: { slug: alcohol, country: de }
+    texts:
+      de:
+        type: choice
+        stem: "Für wen gilt das Alkoholverbot am Steuer?"
+        choices:
+          - { text: "Für Fahranfänger in der Probezeit", correct: true }
+          - { text: "Für Fahrer unter 21 Jahren", correct: true }
+          - { text: "Für alle Fahrer über 65 Jahren", correct: false }
+        explanation: "Das Verbot gilt in der Probezeit und vor Vollendung des 21. Lebensjahres."
+      en:
+        type: choice
+        stem: "Who is subject to the alcohol ban at the wheel?"
+        choices:
+          - {
+              text: "Novice drivers in their probationary period",
+              correct: true,
+            }
+          - { text: "Drivers under 21", correct: true }
+          - { text: "All drivers over 65", correct: false }
+        explanation: "The ban applies during the probationary period and before the age of 21."
+  - slug: keep-right
+    theme: traffic
+    weight: 3
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__2.html",
+          ref: "StVO § 2 Abs. 1 und 2",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Wo müssen Sie auf der Fahrbahn grundsätzlich fahren?"
+        choices:
+          - { text: "Möglichst weit rechts", correct: true }
+          - { text: "In der Mitte", correct: false }
+          - { text: "Auf dem Seitenstreifen", correct: false }
+        explanation: "Es ist möglichst weit rechts zu fahren; Seitenstreifen gehören nicht zur Fahrbahn."
+      en:
+        type: choice
+        stem: "Where must you drive on the roadway, as a rule?"
+        choices:
+          - { text: "As far to the right as possible", correct: true }
+          - { text: "In the middle", correct: false }
+          - { text: "On the hard shoulder", correct: false }
+        explanation: "You must drive as far right as possible; the hard shoulder is not part of the roadway."
+  - slug: following-distance
+    theme: road
+    weight: 4
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__4.html",
+          ref: "StVO § 4 Abs. 1 Satz 1",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Wie groß muss der Abstand zum vorausfahrenden Fahrzeug in der Regel sein?"
+        choices:
+          - {
+              text: "So groß, dass ich auch bei plötzlichem Bremsen dahinter halten kann",
+              correct: true,
+            }
+          - { text: "Eine Fahrzeuglänge", correct: false }
+          - {
+              text: "So klein wie möglich, damit niemand einschert",
+              correct: false,
+            }
+        explanation: "Der Abstand muss so groß sein, dass auch bei plötzlichem Bremsen des Vorausfahrenden gehalten werden kann."
+      en:
+        type: choice
+        stem: "How large must the gap to the vehicle ahead usually be?"
+        choices:
+          - {
+              text: "Large enough to stop behind it even if it brakes suddenly",
+              correct: true,
+            }
+          - { text: "One vehicle length", correct: false }
+          - {
+              text: "As small as possible so that nobody cuts in",
+              correct: false,
+            }
+        explanation: "The gap must allow stopping even if the vehicle ahead brakes suddenly."
+  - slug: no-sudden-braking
+    theme: road
+    weight: 3
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__4.html",
+          ref: "StVO § 4 Abs. 1 Satz 2",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Dürfen Sie als Vorausfahrender stark bremsen, nur weil Ihnen jemand zu dicht folgt?"
+        choices:
+          - { text: "Nein, nicht ohne zwingenden Grund", correct: true }
+          - { text: "Ja, um ihn zu warnen", correct: false }
+          - { text: "Ja, wenn er hupt", correct: false }
+        explanation: "Wer vorausfährt, darf nicht ohne zwingenden Grund stark bremsen."
+      en:
+        type: choice
+        stem: "May you brake hard just because someone follows you too closely?"
+        choices:
+          - { text: "No, not without a compelling reason", correct: true }
+          - { text: "Yes, to warn them", correct: false }
+          - { text: "Yes, if they sound the horn", correct: false }
+        explanation: "The driver in front must not brake hard without a compelling reason."
+  - slug: overtake-left
+    theme: traffic
+    weight: 3
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__5.html",
+          ref: "StVO § 5 Abs. 1",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Auf welcher Seite wird grundsätzlich überholt?"
+        choices:
+          - { text: "Links", correct: true }
+          - { text: "Rechts", correct: false }
+          - { text: "Auf der freien Seite", correct: false }
+        explanation: "Es ist links zu überholen."
+      en:
+        type: choice
+        stem: "On which side do you normally overtake?"
+        choices:
+          - { text: "On the left", correct: true }
+          - { text: "On the right", correct: false }
+          - { text: "On whichever side is free", correct: false }
+        explanation: "Overtaking is done on the left."
+  - slug: cyclist-gap-urban
+    theme: users
+    weight: 4
+    texts:
+      de:
+        type: choice
+        stem: "Sie überholen innerorts einen Radfahrer. Welchen Seitenabstand halten Sie mindestens?"
+        choices:
+          - { text: "{{rule:overtaking.lateral.urban}}", correct: true }
+          - { text: "1 m", correct: false }
+          - { text: "50 cm", correct: false }
+        explanation: "Beim Überholen von Rad Fahrenden beträgt der Seitenabstand innerorts mindestens {{rule:overtaking.lateral.urban}}."
+      en:
+        type: choice
+        stem: "You overtake a cyclist in a built-up area. What minimum side gap do you keep?"
+        choices:
+          - { text: "{{rule:overtaking.lateral.urban}}", correct: true }
+          - { text: "1 m", correct: false }
+          - { text: "50 cm", correct: false }
+        explanation: "When overtaking cyclists in built-up areas, the side gap is at least {{rule:overtaking.lateral.urban}}."
+  - slug: cyclist-gap-rural
+    theme: users
+    weight: 4
+    texts:
+      de:
+        type: choice
+        stem: "Sie überholen außerorts einen Radfahrer. Welchen Seitenabstand halten Sie mindestens?"
+        choices:
+          - { text: "{{rule:overtaking.lateral.rural}}", correct: true }
+          - { text: "{{rule:overtaking.lateral.urban}}", correct: false }
+          - { text: "1 m", correct: false }
+        explanation: "Außerorts beträgt der Seitenabstand beim Überholen von Rad Fahrenden mindestens {{rule:overtaking.lateral.rural}}."
+      en:
+        type: choice
+        stem: "You overtake a cyclist outside built-up areas. What minimum side gap do you keep?"
+        choices:
+          - { text: "{{rule:overtaking.lateral.rural}}", correct: true }
+          - { text: "{{rule:overtaking.lateral.urban}}", correct: false }
+          - { text: "1 m", correct: false }
+        explanation: "Outside built-up areas, the side gap when overtaking cyclists is at least {{rule:overtaking.lateral.rural}}."
+  - slug: being-overtaken
+    theme: traffic
+    weight: 4
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__5.html",
+          ref: "StVO § 5 Abs. 6 Satz 1",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Sie werden überholt. Was dürfen Sie nicht?"
+        choices:
+          - { text: "Meine Geschwindigkeit erhöhen", correct: true }
+          - { text: "Weiter rechts fahren", correct: false }
+          - { text: "Gleich schnell weiterfahren", correct: false }
+        explanation: "Wer überholt wird, darf seine Geschwindigkeit nicht erhöhen."
+      en:
+        type: choice
+        stem: "You are being overtaken. What must you not do?"
+        choices:
+          - { text: "Increase my speed", correct: true }
+          - { text: "Keep further to the right", correct: false }
+          - { text: "Keep the same speed", correct: false }
+        explanation: "A driver being overtaken must not increase their speed."
+  - slug: overtaking-forbidden
+    theme: traffic
+    weight: 4
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__5.html",
+          ref: "StVO § 5 Abs. 3",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Wann ist das Überholen unzulässig?"
+        choices:
+          - { text: "Bei unklarer Verkehrslage", correct: true }
+          - { text: "Wenn es durch Zeichen 276 verboten ist", correct: true }
+          - {
+              text: "Wenn ich deutlich schneller als der Vorausfahrende fahre",
+              correct: false,
+            }
+        explanation: "Überholen ist bei unklarer Verkehrslage und bei einem Verbot durch Verkehrszeichen unzulässig."
+      en:
+        type: choice
+        stem: "When is overtaking not allowed?"
+        choices:
+          - { text: "When the traffic situation is unclear", correct: true }
+          - { text: "When sign 276 forbids it", correct: true }
+          - {
+              text: "When I am much faster than the vehicle ahead",
+              correct: false,
+            }
+        explanation: "Overtaking is not allowed when the situation is unclear or when a sign forbids it."
+  - slug: overtake-signal
+    theme: traffic
+    weight: 2
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__5.html",
+          ref: "StVO § 5 Abs. 4a",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Wie kündigen Sie das Ausscheren zum Überholen an?"
+        choices:
+          - {
+              text: "Rechtzeitig und deutlich mit dem Fahrtrichtungsanzeiger",
+              correct: true,
+            }
+          - { text: "Mit der Hupe", correct: false }
+          - { text: "Gar nicht, wenn die Straße frei ist", correct: false }
+        explanation: "Ausscheren und Wiedereinordnen sind rechtzeitig und deutlich mit dem Fahrtrichtungsanzeiger anzukündigen."
+      en:
+        type: choice
+        stem: "How do you announce pulling out to overtake?"
+        choices:
+          - {
+              text: "In good time and clearly, with the indicator",
+              correct: true,
+            }
+          - { text: "With the horn", correct: false }
+          - { text: "Not at all if the road is clear", correct: false }
+        explanation: "Pulling out and pulling back in must be announced in good time and clearly with the indicator."
+  - slug: right-before-left
+    theme: traffic
+    weight: 5
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__8.html",
+          ref: "StVO § 8 Abs. 1",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "An einer Kreuzung ohne Verkehrszeichen: Wer hat Vorfahrt?"
+        choices:
+          - { text: "Wer von rechts kommt", correct: true }
+          - { text: "Wer zuerst ankommt", correct: false }
+          - { text: "Das größere Fahrzeug", correct: false }
+        explanation: "An Kreuzungen und Einmündungen hat die Vorfahrt, wer von rechts kommt, sofern Zeichen nichts anderes regeln."
+      en:
+        type: choice
+        stem: "At a junction without signs, who has priority?"
+        choices:
+          - { text: "Whoever comes from the right", correct: true }
+          - { text: "Whoever arrives first", correct: false }
+          - { text: "The larger vehicle", correct: false }
+        explanation: "At junctions, priority goes to whoever comes from the right, unless signs say otherwise."
+  - slug: roundabout-indicator
+    theme: traffic
+    weight: 3
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__8.html",
+          ref: "StVO § 8 Abs. 1a Satz 2",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Sie fahren in einen Kreisverkehr mit Zeichen 215 unter Zeichen 205 ein. Dürfen Sie beim Einfahren blinken?"
+        choices:
+          - { text: "Nein, das ist unzulässig", correct: true }
+          - { text: "Ja, links", correct: false }
+          - { text: "Ja, das ist Pflicht", correct: false }
+        explanation: "Bei der Einfahrt in einen solchen Kreisverkehr ist die Benutzung des Fahrtrichtungsanzeigers unzulässig."
+      en:
+        type: choice
+        stem: "You enter a roundabout signed with sign 215 below sign 205. May you indicate when entering?"
+        choices:
+          - { text: "No, it is not allowed", correct: true }
+          - { text: "Yes, left", correct: false }
+          - { text: "Yes, it is compulsory", correct: false }
+        explanation: "Using the indicator when entering such a roundabout is not allowed."
+  - slug: roundabout-priority
+    theme: traffic
+    weight: 4
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__8.html",
+          ref: "StVO § 8 Abs. 1a Satz 1",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Kreisverkehr mit Zeichen 215 unter Zeichen 205: Wer hat Vorfahrt?"
+        choices:
+          - { text: "Der Verkehr auf der Kreisfahrbahn", correct: true }
+          - { text: "Wer in den Kreisverkehr einfährt", correct: false }
+          - { text: "Wer von rechts kommt", correct: false }
+        explanation: "In diesem Fall hat der Verkehr auf der Kreisfahrbahn Vorfahrt."
+      en:
+        type: choice
+        stem: "Roundabout with sign 215 below sign 205: who has priority?"
+        choices:
+          - { text: "Traffic on the roundabout", correct: true }
+          - { text: "Traffic entering the roundabout", correct: false }
+          - { text: "Whoever comes from the right", correct: false }
+        explanation: "In this case, traffic on the roundabout has priority."
+  - slug: turn-signal
+    theme: traffic
+    weight: 2
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__9.html",
+          ref: "StVO § 9 Abs. 1 Satz 1",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Wie kündigen Sie das Abbiegen an?"
+        choices:
+          - {
+              text: "Rechtzeitig und deutlich mit dem Fahrtrichtungsanzeiger",
+              correct: true,
+            }
+          - { text: "Erst während des Abbiegens", correct: false }
+          - {
+              text: "Nur, wenn andere Fahrzeuge in der Nähe sind",
+              correct: false,
+            }
+        explanation: "Wer abbiegen will, muss dies rechtzeitig und deutlich mit dem Fahrtrichtungsanzeiger ankündigen."
+      en:
+        type: choice
+        stem: "How do you announce a turn?"
+        choices:
+          - {
+              text: "In good time and clearly, with the indicator",
+              correct: true,
+            }
+          - { text: "Only while turning", correct: false }
+          - { text: "Only when other vehicles are around", correct: false }
+        explanation: "A driver who wants to turn must announce it in good time and clearly with the indicator."
+  - slug: turning-cyclists
+    theme: users
+    weight: 5
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__9.html",
+          ref: "StVO § 9 Abs. 3 Satz 1",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Sie biegen rechts ab. Neben Ihnen fährt ein Radfahrer geradeaus. Was tun Sie?"
+        choices:
+          - { text: "Ich lasse ihn durchfahren", correct: true }
+          - { text: "Ich biege zuerst ab, ich bin schneller", correct: false }
+          - { text: "Ich hupe, damit er bremst", correct: false }
+        explanation: "Wer abbiegt, muss Fahrräder auch dann durchfahren lassen, wenn sie auf oder neben der Fahrbahn in gleicher Richtung fahren."
+      en:
+        type: choice
+        stem: "You turn right. A cyclist next to you rides straight on. What do you do?"
+        choices:
+          - { text: "I let them go through", correct: true }
+          - { text: "I turn first, I am faster", correct: false }
+          - { text: "I sound the horn so they brake", correct: false }
+        explanation: "A turning driver must let cyclists through, even when they ride on or next to the road in the same direction."
+  - slug: turning-pedestrians
+    theme: users
+    weight: 4
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__9.html",
+          ref: "StVO § 9 Abs. 3 Satz 3",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Beim Abbiegen überqueren Fußgänger die Straße, in die Sie einbiegen. Was gilt?"
+        choices:
+          - {
+              text: "Besondere Rücksicht nehmen und wenn nötig warten",
+              correct: true,
+            }
+          - { text: "Fußgänger müssen warten", correct: false }
+          - { text: "Langsam zwischen ihnen durchfahren", correct: false }
+        explanation: "Auf zu Fuß Gehende ist besondere Rücksicht zu nehmen; wenn nötig, ist zu warten."
+      en:
+        type: choice
+        stem: "While you turn, pedestrians are crossing the road you are turning into. What applies?"
+        choices:
+          - { text: "Take special care and wait if necessary", correct: true }
+          - { text: "Pedestrians must wait", correct: false }
+          - { text: "Drive slowly between them", correct: false }
+        explanation: "Special care must be taken towards pedestrians; if necessary, you must wait."
+  - slug: left-turn-oncoming
+    theme: traffic
+    weight: 4
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__9.html",
+          ref: "StVO § 9 Abs. 4 Satz 1",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Sie biegen links ab. Ein entgegenkommendes Fahrzeug biegt rechts ab. Wer fährt zuerst?"
+        choices:
+          - {
+              text: "Das entgegenkommende Fahrzeug, das rechts abbiegt",
+              correct: true,
+            }
+          - { text: "Ich, weil ich zuerst geblinkt habe", correct: false }
+          - { text: "Wer schneller ist", correct: false }
+        explanation: "Wer links abbiegen will, muss entgegenkommende Rechtsabbieger durchfahren lassen."
+      en:
+        type: choice
+        stem: "You turn left. An oncoming vehicle turns right. Who goes first?"
+        choices:
+          - { text: "The oncoming vehicle turning right", correct: true }
+          - { text: "Me, because I indicated first", correct: false }
+          - { text: "Whoever is faster", correct: false }
+        explanation: "A driver turning left must let oncoming right-turning vehicles through."
+  - slug: seatbelt
+    theme: vehicle
+    weight: 3
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__21a.html",
+          ref: "StVO § 21a Abs. 1",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Wann müssen vorgeschriebene Sicherheitsgurte angelegt sein?"
+        choices:
+          - { text: "Während der Fahrt", correct: true }
+          - { text: "Nur auf der Autobahn", correct: false }
+          - { text: "Nur außerorts", correct: false }
+        explanation: "Vorgeschriebene Sicherheitsgurte müssen während der Fahrt angelegt sein, mit wenigen Ausnahmen."
+      en:
+        type: choice
+        stem: "When must compulsory seat belts be worn?"
+        choices:
+          - { text: "While driving", correct: true }
+          - { text: "On motorways only", correct: false }
+          - { text: "Outside built-up areas only", correct: false }
+        explanation: "Compulsory seat belts must be worn while driving, with few exceptions."
+  - slug: seatbelt-exception
+    theme: vehicle
+    weight: 2
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__21a.html",
+          ref: "StVO § 21a Abs. 1 Satz 2 Nr. 3",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Wann gilt die Gurtpflicht nicht?"
+        choices:
+          - {
+              text: "Bei Fahrten mit Schrittgeschwindigkeit, etwa beim Rückwärtsfahren oder auf Parkplätzen",
+              correct: true,
+            }
+          - { text: "Auf kurzen Strecken innerorts", correct: false }
+          - { text: "Wenn das Fahrzeug Airbags hat", correct: false }
+        explanation: "Ausgenommen sind unter anderem Fahrten mit Schrittgeschwindigkeit wie Rückwärtsfahren und Fahrten auf Parkplätzen."
+      en:
+        type: choice
+        stem: "When does the seat belt obligation not apply?"
+        choices:
+          - {
+              text: "When driving at walking pace, such as reversing or in car parks",
+              correct: true,
+            }
+          - { text: "On short trips in town", correct: false }
+          - { text: "When the vehicle has airbags", correct: false }
+        explanation: "Exceptions include driving at walking pace, such as reversing and driving in car parks."
+  - slug: phone-held
+    theme: driver
+    weight: 4
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__23.html",
+          ref: "StVO § 23 Abs. 1a",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Dürfen Sie während der Fahrt ein Mobiltelefon in die Hand nehmen?"
+        choices:
+          - { text: "Nein", correct: true }
+          - { text: "Ja, für kurze Gespräche", correct: false }
+          - { text: "Ja, innerorts", correct: false }
+        explanation: "Ein elektronisches Gerät darf nur benutzt werden, wenn es dafür weder aufgenommen noch gehalten wird."
+      en:
+        type: choice
+        stem: "May you pick up a mobile phone while driving?"
+        choices:
+          - { text: "No", correct: true }
+          - { text: "Yes, for short calls", correct: false }
+          - { text: "Yes, in built-up areas", correct: false }
+        explanation: "An electronic device may only be used if it is neither picked up nor held."
+  - slug: phone-engine-off
+    theme: driver
+    weight: 4
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__23.html",
+          ref: "StVO § 23 Abs. 1b Nr. 1",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Wann dürfen Sie das Mobiltelefon in der Hand halten?"
+        choices:
+          - {
+              text: "Im stehenden Fahrzeug mit vollständig ausgeschaltetem Motor",
+              correct: true,
+            }
+          - { text: "An einer roten Ampel mit laufendem Motor", correct: false }
+          - { text: "Im Stau", correct: false }
+        explanation: "Die Ausnahme gilt für ein stehendes Kraftfahrzeug nur, wenn der Motor vollständig ausgeschaltet ist."
+      en:
+        type: choice
+        stem: "When may you hold the mobile phone in your hand?"
+        choices:
+          - {
+              text: "In a stationary vehicle with the engine completely switched off",
+              correct: true,
+            }
+          - { text: "At a red light with the engine running", correct: false }
+          - { text: "In a traffic jam", correct: false }
+        explanation: "The exception applies to a stationary motor vehicle only when the engine is completely switched off."
+  - slug: zebra-crossing
+    theme: users
+    weight: 5
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__26.html",
+          ref: "StVO § 26 Abs. 1",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Ein Fußgänger will erkennbar über einen Fußgängerüberweg gehen. Was tun Sie?"
+        choices:
+          - {
+              text: "Ich ermögliche ihm das Überqueren und warte, wenn nötig",
+              correct: true,
+            }
+          - { text: "Ich fahre zügig vorbei, bevor er losgeht", correct: false }
+          - { text: "Ich hupe, damit er wartet", correct: false }
+        explanation: "An Fußgängerüberwegen ist zu Fuß Gehenden das Überqueren zu ermöglichen; heranfahren nur mit mäßiger Geschwindigkeit, wenn nötig warten."
+      en:
+        type: choice
+        stem: "A pedestrian clearly wants to use a zebra crossing. What do you do?"
+        choices:
+          - { text: "I let them cross and wait if necessary", correct: true }
+          - { text: "I drive past quickly before they start", correct: false }
+          - { text: "I sound the horn so they wait", correct: false }
+        explanation: "At zebra crossings, pedestrians must be allowed to cross; approach at moderate speed and wait if necessary."
+  - slug: zebra-no-overtaking
+    theme: users
+    weight: 4
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__26.html",
+          ref: "StVO § 26 Abs. 3",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Dürfen Sie an einem Fußgängerüberweg überholen?"
+        choices:
+          - { text: "Nein", correct: true }
+          - { text: "Ja, wenn kein Fußgänger zu sehen ist", correct: false }
+          - { text: "Ja, außerorts", correct: false }
+        explanation: "An Überwegen darf nicht überholt werden."
+      en:
+        type: choice
+        stem: "May you overtake at a zebra crossing?"
+        choices:
+          - { text: "No", correct: true }
+          - { text: "Yes, if no pedestrian is in sight", correct: false }
+          - { text: "Yes, outside built-up areas", correct: false }
+        explanation: "Overtaking is not allowed at zebra crossings."
+  - slug: zebra-traffic-jam
+    theme: users
+    weight: 3
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__26.html",
+          ref: "StVO § 26 Abs. 2",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Der Verkehr stockt. Dürfen Sie auf einen Fußgängerüberweg fahren?"
+        choices:
+          - { text: "Nein, wenn ich auf ihm warten müsste", correct: true }
+          - { text: "Ja, immer", correct: false }
+          - {
+              text: "Ja, wenn ich die Warnblinkanlage einschalte",
+              correct: false,
+            }
+        explanation: "Stockt der Verkehr, darf nicht auf den Überweg gefahren werden, wenn auf ihm gewartet werden müsste."
+      en:
+        type: choice
+        stem: "Traffic is at a standstill. May you drive onto a zebra crossing?"
+        choices:
+          - { text: "No, if I would have to wait on it", correct: true }
+          - { text: "Yes, always", correct: false }
+          - { text: "Yes, if I switch on the hazard lights", correct: false }
+        explanation: "In stopped traffic, do not drive onto the crossing if you would have to wait on it."
+  - slug: blue-light
+    theme: users
+    weight: 4
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__38.html",
+          ref: "StVO § 38 Abs. 1",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Ein Fahrzeug nähert sich mit blauem Blinklicht und Einsatzhorn. Was ordnet das an?"
+        choices:
+          - {
+              text: "Alle übrigen Verkehrsteilnehmer haben sofort freie Bahn zu schaffen",
+              correct: true,
+            }
+          - { text: "Nur langsamer fahren", correct: false }
+          - { text: "Es ist nur ein Hinweis ohne Pflicht", correct: false }
+        explanation: "Blaues Blinklicht zusammen mit dem Einsatzhorn ordnet an, sofort freie Bahn zu schaffen."
+      en:
+        type: choice
+        stem: "A vehicle approaches with a blue flashing light and siren. What does it require?"
+        choices:
+          - {
+              text: "All other road users must clear the way immediately",
+              correct: true,
+            }
+          - { text: "Just drive more slowly", correct: false }
+          - {
+              text: "It is only information, with no obligation",
+              correct: false,
+            }
+        explanation: "A blue flashing light together with the siren requires clearing the way immediately."
+  - slug: yellow-light
+    theme: users
+    weight: 3
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/__38.html",
+          ref: "StVO § 38 Abs. 3 Satz 1",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Wovor warnt gelbes Blinklicht?"
+        choices:
+          - { text: "Vor Gefahren", correct: true }
+          - { text: "Vor einer Polizeikontrolle", correct: false }
+          - { text: "Vor dem Ende der Autobahn", correct: false }
+        explanation: "Gelbes Blinklicht warnt vor Gefahren, zum Beispiel vor Arbeitsstellen oder langsamen Fahrzeugen."
+      en:
+        type: choice
+        stem: "What does a yellow flashing light warn of?"
+        choices:
+          - { text: "Dangers", correct: true }
+          - { text: "A police check", correct: false }
+          - { text: "The end of the motorway", correct: false }
+        explanation: "A yellow flashing light warns of dangers, for example roadworks or slow vehicles."
+  - slug: sign-206
+    theme: traffic
+    weight: 4
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/anlage_2.html",
+          ref: "StVO Anlage 2, Zeichen 206 « Halt. Vorfahrt gewähren. »",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Was verlangt Zeichen 206?"
+        choices:
+          - { text: "Anhalten und Vorfahrt gewähren", correct: true }
+          - {
+              text: "Nur Vorfahrt gewähren, Anhalten ist freiwillig",
+              correct: false,
+            }
+          - { text: "Parkverbot", correct: false }
+        explanation: "Zeichen 206 bedeutet: Halt. Vorfahrt gewähren."
+      en:
+        type: choice
+        stem: "What does sign 206 require?"
+        choices:
+          - { text: "Stop and give way", correct: true }
+          - { text: "Only give way; stopping is optional", correct: false }
+          - { text: "No parking", correct: false }
+        explanation: "Sign 206 means: Stop. Give way."
+  - slug: sign-276
+    theme: traffic
+    weight: 3
+    sources:
+      - {
+          url: "https://www.gesetze-im-internet.de/stvo_2013/anlage_2.html",
+          ref: "StVO Anlage 2, Zeichen 276 « Überholverbot für Kraftfahrzeuge aller Art »",
+        }
+    texts:
+      de:
+        type: choice
+        stem: "Was bedeutet Zeichen 276?"
+        choices:
+          - {
+              text: "Überholverbot für Kraftfahrzeuge aller Art",
+              correct: true,
+            }
+          - { text: "Überholverbot nur für Lkw", correct: false }
+          - { text: "Ende aller Streckenverbote", correct: false }
+        explanation: "Zeichen 276 verbietet Kraftfahrzeugen aller Art das Überholen."
+      en:
+        type: choice
+        stem: "What does sign 276 mean?"
+        choices:
+          - {
+              text: "No overtaking for motor vehicles of all kinds",
+              correct: true,
+            }
+          - { text: "No overtaking for lorries only", correct: false }
+          - { text: "End of all restrictions", correct: false }
+        explanation: "Sign 276 forbids overtaking for motor vehicles of all kinds."

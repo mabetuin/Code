@@ -5,6 +5,8 @@ import {
   SIGN_COLOURS,
   SIGN_SHAPES,
 } from "@/domains/contenus/domain/sign-search";
+import { THEMES } from "@/domains/contenus/domain/themes";
+import { examFormatSchema } from "@/domains/examens/domain/format";
 import { routing } from "@/i18n/routing";
 
 /**
@@ -48,14 +50,50 @@ export const countryRulesFile = z.object({
   ),
 });
 
+const slug = z.string().regex(/^[a-z0-9-]+$/);
+const theme = z.enum(THEMES);
+
 export const contentFile = z.object({
   kind: z.enum(["lesson", "travel_sheet"]),
-  slug: z.string().regex(/^[a-z0-9-]+$/),
+  slug,
   country: country.nullable(),
   sourceLocale: locale,
   position: z.number().int().default(0),
+  theme: theme.optional(),
   texts: z.partialRecord(locale, z.unknown()),
 });
+
+export const questionsFile = z.object({
+  country: country.nullable(),
+  sourceLocale: locale,
+  questions: z.array(
+    z.object({
+      slug,
+      theme,
+      weight: z.number().int().min(2).max(5),
+      /** Lesson to read after a wrong answer, in the same country or the common core. */
+      lesson: z.object({ slug, country: country.nullable() }).optional(),
+      /** Rules the question depends on without citing them (e.g. its wrong choices). */
+      relatedRules: z.array(ruleKey).default([]),
+      sources: z
+        .array(z.object({ url: https, ref: z.string().min(1) }))
+        .default([]),
+      texts: z.partialRecord(locale, z.unknown()),
+    }),
+  ),
+});
+
+export const examFormatsFile = z.array(
+  z.object({
+    country,
+    validFrom: isoDate.nullable(),
+    validTo: isoDate.nullable().default(null),
+    sourceUrl: https,
+    sourceRef: z.string().min(1),
+    sourceConsultedAt: isoDate,
+    format: examFormatSchema,
+  }),
+);
 
 export const signsFile = z.array(
   z.object({

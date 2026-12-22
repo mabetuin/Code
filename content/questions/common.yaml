@@ -1,0 +1,516 @@
+# Tronc commun : 24 questions originales, 3 par chapitre, sans aucune règle nationale.
+# « weight » (2 à 5) sert aux barèmes à points (Allemagne) : valeurs attribuées par Claude.
+# Statut : brouillon rédigé par Claude, à relire par un expert. Traduction anglaise à relire.
+country: null
+sourceLocale: fr
+questions:
+  # --- 1. Principes de circulation, signalisation et priorités
+  - slug: stop-sign
+    theme: traffic
+    weight: 5
+    texts:
+      fr:
+        type: choice
+        stem: Un panneau octogonal rouge porte le mot STOP. Que devez-vous faire ?
+        choices:
+          - {
+              text: "Marquer l'arrêt complet, puis céder le passage",
+              correct: true,
+            }
+          - {
+              text: Ralentir et passer si la route semble libre,
+              correct: false,
+            }
+          - { text: Céder le passage seulement aux piétons, correct: false }
+        explanation: "Ce panneau impose un arrêt complet à la ligne, même si la route paraît libre, puis de céder le passage."
+      en:
+        type: choice
+        stem: A red octagonal sign shows the word STOP. What must you do?
+        choices:
+          - { text: "Come to a complete stop, then give way", correct: true }
+          - {
+              text: Slow down and go on if the road looks clear,
+              correct: false,
+            }
+          - { text: Give way to pedestrians only, correct: false }
+        explanation: This sign requires a complete stop at the line, even if the road looks clear, and then giving way.
+  - slug: give-way-sign
+    theme: traffic
+    weight: 4
+    texts:
+      fr:
+        type: choice
+        stem: Un panneau triangulaire, pointe en bas, bordé de rouge, vous demande de…
+        choices:
+          - {
+              text: céder le passage aux véhicules de la route que vous abordez,
+              correct: true,
+            }
+          - { text: vous arrêter dans tous les cas, correct: false }
+          - { text: accélérer pour vous insérer, correct: false }
+        explanation: "Il faut céder le passage, en vous arrêtant seulement si c'est nécessaire."
+      en:
+        type: choice
+        stem: A triangular sign pointing down, with a red border, asks you to…
+        choices:
+          - {
+              text: give way to traffic on the road you are entering,
+              correct: true,
+            }
+          - { text: stop in every case, correct: false }
+          - { text: speed up to merge, correct: false }
+        explanation: You must give way, stopping only if necessary.
+  - slug: limits-differ
+    theme: traffic
+    weight: 3
+    texts:
+      fr:
+        type: true_false
+        statement: Les limitations de vitesse générales sont les mêmes dans tous les pays de l'Union européenne.
+        isTrue: false
+        explanation: Chaque État fixe ses propres vitesses maximales. Renseignez-vous avant de conduire dans un autre pays.
+      en:
+        type: true_false
+        statement: General speed limits are the same in every country of the European Union.
+        isTrue: false
+        explanation: Each country sets its own maximum speeds. Check them before driving in another country.
+
+  # --- 2. Le conducteur
+  - slug: fatigue-signs
+    theme: driver
+    weight: 4
+    lesson: { slug: fatigue, country: null }
+    texts:
+      fr:
+        type: choice
+        stem: Quels signes annoncent la fatigue au volant ?
+        choices:
+          - { text: Des bâillements répétés, correct: true }
+          - { text: Des paupières lourdes, correct: true }
+          - { text: Une envie de rouler plus vite, correct: false }
+        explanation: "Bâillements et paupières lourdes sont des signes de fatigue. Il faut s'arrêter pour se reposer."
+      en:
+        type: choice
+        stem: Which signs show fatigue at the wheel?
+        choices:
+          - { text: Repeated yawning, correct: true }
+          - { text: Heavy eyelids, correct: true }
+          - { text: Wanting to drive faster, correct: false }
+        explanation: Yawning and heavy eyelids are signs of fatigue. You need to stop and rest.
+  - slug: fatigue-action
+    theme: driver
+    weight: 5
+    lesson: { slug: fatigue, country: null }
+    texts:
+      fr:
+        type: choice
+        stem: Que faire dès les premiers signes de somnolence ?
+        choices:
+          - {
+              text: "M'arrêter dans un endroit sûr et me reposer",
+              correct: true,
+            }
+          - { text: Ouvrir la fenêtre et continuer, correct: false }
+          - { text: Monter le volume de la musique, correct: false }
+        explanation: "Seul le repos fait disparaître la somnolence. Air frais et musique ne la masquent que quelques minutes."
+      en:
+        type: choice
+        stem: What should you do at the first signs of drowsiness?
+        choices:
+          - { text: Stop in a safe place and rest, correct: true }
+          - { text: Open the window and carry on, correct: false }
+          - { text: Turn up the music, correct: false }
+        explanation: Only rest removes drowsiness. Fresh air and music only hide it for a few minutes.
+  - slug: medicines
+    theme: driver
+    weight: 3
+    lesson: { slug: fatigue, country: null }
+    texts:
+      fr:
+        type: true_false
+        statement: Certains médicaments peuvent rendre somnolent et gêner la conduite.
+        isTrue: true
+        explanation: Lisez la notice et demandez conseil à votre médecin ou à votre pharmacien avant de conduire.
+      en:
+        type: true_false
+        statement: Some medicines can cause drowsiness and impair driving.
+        isTrue: true
+        explanation: Read the leaflet and ask your doctor or pharmacist before driving.
+
+  # --- 3. La route
+  - slug: distance-per-second
+    theme: road
+    weight: 3
+    lesson: { slug: reaction-distance, country: null }
+    texts:
+      fr:
+        type: choice
+        stem: À 90 km/h, quelle distance une voiture parcourt-elle en une seconde ?
+        choices:
+          - { text: 25 mètres, correct: true }
+          - { text: 9 mètres, correct: false }
+          - { text: 90 mètres, correct: false }
+        explanation: 90 km/h divisé par 3,6 donne 25 mètres par seconde.
+      en:
+        type: choice
+        stem: At 90 km/h, how far does a car travel in one second?
+        choices:
+          - { text: 25 metres, correct: true }
+          - { text: 9 metres, correct: false }
+          - { text: 90 metres, correct: false }
+        explanation: 90 km/h divided by 3.6 gives 25 metres per second.
+  - slug: wet-braking
+    theme: road
+    weight: 4
+    lesson: { slug: reaction-distance, country: null }
+    texts:
+      fr:
+        type: choice
+        stem: Sur une route mouillée, la distance de freinage…
+        choices:
+          - { text: "s'allonge", correct: true }
+          - { text: reste la même, correct: false }
+          - { text: diminue, correct: false }
+        explanation: "L'adhérence baisse sur route mouillée : il faut plus de distance pour s'arrêter."
+      en:
+        type: choice
+        stem: On a wet road, the braking distance…
+        choices:
+          - { text: gets longer, correct: true }
+          - { text: stays the same, correct: false }
+          - { text: gets shorter, correct: false }
+        explanation: "Grip is lower on a wet road: you need more distance to stop."
+  - slug: reaction-speed
+    theme: road
+    weight: 3
+    lesson: { slug: reaction-distance, country: null }
+    texts:
+      fr:
+        type: true_false
+        statement: La distance parcourue pendant le temps de réaction augmente avec la vitesse.
+        isTrue: true
+        explanation: "Plus vous roulez vite, plus la voiture avance avant même que vous ne commenciez à freiner."
+      en:
+        type: true_false
+        statement: The distance covered during reaction time increases with speed.
+        isTrue: true
+        explanation: The faster you drive, the further the car travels before you even start braking.
+
+  # --- 4. Les autres usagers
+  - slug: shoulder-check
+    theme: users
+    weight: 5
+    lesson: { slug: blind-spots, country: null }
+    texts:
+      fr:
+        type: choice
+        stem: Avant de changer de voie, que faites-vous ?
+        choices:
+          - {
+              text: Je regarde mes rétroviseurs puis je tourne la tête du côté où je vais,
+              correct: true,
+            }
+          - {
+              text: Je regarde seulement le rétroviseur intérieur,
+              correct: false,
+            }
+          - { text: Je klaxonne avant de déboîter, correct: false }
+        explanation: "Le coup d'œil par-dessus l'épaule montre ce que les rétroviseurs ne montrent pas : l'angle mort."
+      en:
+        type: choice
+        stem: Before changing lanes, what do you do?
+        choices:
+          - {
+              text: "I check my mirrors, then turn my head towards the side I am going to",
+              correct: true,
+            }
+          - { text: I only check the interior mirror, correct: false }
+          - { text: I sound the horn before pulling out, correct: false }
+        explanation: "The glance over the shoulder shows what the mirrors do not: the blind spot."
+  - slug: lorry-mirrors
+    theme: users
+    weight: 4
+    lesson: { slug: blind-spots, country: null }
+    texts:
+      fr:
+        type: choice
+        stem: Vous ne voyez pas les rétroviseurs du conducteur du camion qui vous précède. Qu'en déduisez-vous ?
+        choices:
+          - { text: Il ne me voit probablement pas, correct: true }
+          - { text: Il me voit forcément, correct: false }
+          - { text: Je suis à la bonne distance, correct: false }
+        explanation: "Si vous ne voyez pas ses rétroviseurs, vous êtes sans doute dans son angle mort."
+      en:
+        type: choice
+        stem: You cannot see the mirrors of the lorry driver in front of you. What does it tell you?
+        choices:
+          - { text: The driver probably cannot see me, correct: true }
+          - { text: The driver can certainly see me, correct: false }
+          - { text: I am at the right distance, correct: false }
+        explanation: If you cannot see the driver's mirrors, you are probably in the blind spot.
+  - slug: lorry-blind-spot
+    theme: users
+    weight: 3
+    lesson: { slug: blind-spots, country: null }
+    texts:
+      fr:
+        type: true_false
+        statement: "L'angle mort d'un poids lourd est plus grand que celui d'une voiture."
+        isTrue: true
+        explanation: "Ne restez pas à côté d'un poids lourd, surtout quand il tourne."
+      en:
+        type: true_false
+        statement: A lorry's blind spot is larger than a car's.
+        isTrue: true
+        explanation: Do not stay alongside a lorry, especially when it is turning.
+
+  # --- 5. Accident et premiers secours
+  - slug: emergency-number
+    theme: accident
+    weight: 4
+    texts:
+      fr:
+        type: choice
+        stem: "Quel numéro d'appel d'urgence fonctionne dans tous les pays de l'Union européenne ?"
+        choices:
+          - { text: "112", correct: true }
+          - { text: "911", correct: false }
+          - { text: "118", correct: false }
+        explanation: "Le 112 est le numéro d'urgence européen, joignable gratuitement partout dans l'Union."
+      en:
+        type: choice
+        stem: Which emergency number works in every country of the European Union?
+        choices:
+          - { text: "112", correct: true }
+          - { text: "911", correct: false }
+          - { text: "118", correct: false }
+        explanation: 112 is the European emergency number, free to call everywhere in the Union.
+  - slug: protect-first
+    theme: accident
+    weight: 5
+    texts:
+      fr:
+        type: choice
+        stem: Vous arrivez le premier sur un accident. Que faites-vous d'abord ?
+        choices:
+          - {
+              text: Je protège les lieux pour éviter un nouvel accident,
+              correct: true,
+            }
+          - { text: Je déplace les blessés, correct: false }
+          - { text: Je donne à boire aux blessés, correct: false }
+        explanation: "Protéger d'abord, alerter ensuite, puis secourir. Ne déplacez un blessé qu'en cas de danger immédiat."
+      en:
+        type: choice
+        stem: You are the first to arrive at a crash. What do you do first?
+        choices:
+          - {
+              text: I make the scene safe to prevent another crash,
+              correct: true,
+            }
+          - { text: I move the injured, correct: false }
+          - { text: I give the injured something to drink, correct: false }
+        explanation: Protect first, then alert, then help. Only move an injured person if there is immediate danger.
+  - slug: helmet
+    theme: accident
+    weight: 4
+    texts:
+      fr:
+        type: true_false
+        statement: Il faut retirer le casque d'un motard blessé dès que l'on arrive sur les lieux.
+        isTrue: false
+        explanation: "Retirer le casque peut aggraver une blessure. Laissez-le, sauf si la personne ne respire pas et que les secours vous guident."
+      en:
+        type: true_false
+        statement: You should remove an injured motorcyclist's helmet as soon as you arrive.
+        isTrue: false
+        explanation: Removing the helmet can worsen an injury. Leave it on unless the person is not breathing and the emergency services guide you.
+
+  # --- 6. Le véhicule
+  - slug: tyre-pressure
+    theme: vehicle
+    weight: 3
+    texts:
+      fr:
+        type: choice
+        stem: Des pneus pas assez gonflés…
+        choices:
+          - {
+              text: réduisent l'adhérence et augmentent la consommation,
+              correct: true,
+            }
+          - { text: améliorent le freinage, correct: false }
+          - { text: "n'ont aucun effet", correct: false }
+        explanation: "Vérifiez la pression à froid, régulièrement, selon les indications du constructeur."
+      en:
+        type: choice
+        stem: Under-inflated tyres…
+        choices:
+          - { text: reduce grip and increase fuel consumption, correct: true }
+          - { text: improve braking, correct: false }
+          - { text: have no effect, correct: false }
+        explanation: Check the pressure when cold, regularly, as the manufacturer advises.
+  - slug: red-warning-light
+    theme: vehicle
+    weight: 4
+    texts:
+      fr:
+        type: choice
+        stem: Un voyant rouge s'allume au tableau de bord pendant que vous roulez. Que faites-vous ?
+        choices:
+          - {
+              text: Je m'arrête dès que possible en sécurité et je consulte la notice,
+              correct: true,
+            }
+          - { text: Je l'ignore jusqu'à destination, correct: false }
+          - {
+              text: J'accélère pour arriver plus vite au garage,
+              correct: false,
+            }
+        explanation: Un voyant rouge signale en général un problème important. Arrêtez-vous en sécurité.
+      en:
+        type: choice
+        stem: A red warning light comes on while you are driving. What do you do?
+        choices:
+          - {
+              text: I stop as soon as it is safe and check the manual,
+              correct: true,
+            }
+          - { text: I ignore it until I arrive, correct: false }
+          - { text: I speed up to reach the garage sooner, correct: false }
+        explanation: A red light usually signals a serious problem. Stop safely.
+  - slug: rear-seatbelt
+    theme: vehicle
+    weight: 3
+    texts:
+      fr:
+        type: true_false
+        statement: La ceinture de sécurité protège aussi les passagers assis à l'arrière.
+        isTrue: true
+        explanation: "En cas de choc, un passager arrière non attaché peut être projeté et blesser les autres."
+      en:
+        type: true_false
+        statement: The seat belt also protects passengers sitting in the back.
+        isTrue: true
+        explanation: In a crash, an unbelted rear passenger can be thrown forward and injure others.
+
+  # --- 7. Environnement
+  - slug: eco-driving
+    theme: environment
+    weight: 2
+    texts:
+      fr:
+        type: choice
+        stem: Quelle façon de conduire réduit la consommation ?
+        choices:
+          - { text: Anticiper et rouler avec souplesse, correct: true }
+          - { text: Accélérer fort puis freiner tard, correct: false }
+          - { text: Rouler moteur en surrégime, correct: false }
+        explanation: "Anticiper évite les freinages et les relances inutiles, qui consomment de l'énergie."
+      en:
+        type: choice
+        stem: Which way of driving reduces consumption?
+        choices:
+          - { text: Anticipating and driving smoothly, correct: true }
+          - { text: Accelerating hard and braking late, correct: false }
+          - { text: Over-revving the engine, correct: false }
+        explanation: Anticipating avoids needless braking and accelerating, which use energy.
+  - slug: ev-range
+    theme: environment
+    weight: 2
+    texts:
+      fr:
+        type: choice
+        stem: "Avec une voiture électrique, qu'est-ce qui aide à conserver l'autonomie ?"
+        choices:
+          - {
+              text: Une conduite souple qui profite du freinage régénératif,
+              correct: true,
+            }
+          - { text: Des accélérations fréquentes, correct: false }
+          - { text: Rouler toujours le plus vite possible, correct: false }
+        explanation: "Le freinage régénératif récupère une partie de l'énergie quand la voiture ralentit."
+      en:
+        type: choice
+        stem: With an electric car, what helps preserve the range?
+        choices:
+          - {
+              text: Smooth driving that makes use of regenerative braking,
+              correct: true,
+            }
+          - { text: Frequent hard acceleration, correct: false }
+          - { text: Always driving as fast as possible, correct: false }
+        explanation: Regenerative braking recovers part of the energy when the car slows down.
+  - slug: idling
+    theme: environment
+    weight: 2
+    texts:
+      fr:
+        type: true_false
+        statement: Laisser longtemps tourner le moteur à l'arrêt pollue sans être utile.
+        isTrue: true
+        explanation: "À l'arrêt prolongé, coupez le moteur quand c'est possible et sans danger."
+      en:
+        type: true_false
+        statement: Leaving the engine running for a long time while stopped pollutes for no benefit.
+        isTrue: true
+        explanation: During a long stop, switch the engine off when it is possible and safe.
+
+  # --- 8. Aides à la conduite et conduite automatisée
+  - slug: adas-responsibility
+    theme: assistance
+    weight: 4
+    texts:
+      fr:
+        type: choice
+        stem: Avec un régulateur de vitesse adaptatif, qui reste responsable de la conduite ?
+        choices:
+          - { text: Le conducteur, correct: true }
+          - { text: Le constructeur, correct: false }
+          - { text: Le système, correct: false }
+        explanation: Les aides à la conduite assistent le conducteur ; elles ne le remplacent pas.
+      en:
+        type: choice
+        stem: With adaptive cruise control, who remains responsible for driving?
+        choices:
+          - { text: The driver, correct: true }
+          - { text: The manufacturer, correct: false }
+          - { text: The system, correct: false }
+        explanation: Driver assistance systems help the driver; they do not replace them.
+  - slug: take-over
+    theme: assistance
+    weight: 5
+    texts:
+      fr:
+        type: choice
+        stem: Le système d'aide au maintien dans la voie vous demande de reprendre le volant. Que faites-vous ?
+        choices:
+          - { text: Je reprends immédiatement le contrôle, correct: true }
+          - { text: "J'attends que le système se réactive", correct: false }
+          - {
+              text: Je lâche le volant pour voir ce qui se passe,
+              correct: false,
+            }
+        explanation: Une demande de reprise en main signifie que le système ne peut plus assurer sa fonction.
+      en:
+        type: choice
+        stem: The lane-keeping system asks you to take back the wheel. What do you do?
+        choices:
+          - { text: I take back control immediately, correct: true }
+          - { text: I wait for the system to switch back on, correct: false }
+          - { text: I let go of the wheel to see what happens, correct: false }
+        explanation: A take-over request means the system can no longer perform its function.
+  - slug: adas-limits
+    theme: assistance
+    weight: 3
+    texts:
+      fr:
+        type: true_false
+        statement: Les aides à la conduite fonctionnent parfaitement par forte pluie ou sous la neige.
+        isTrue: false
+        explanation: "Pluie, neige, brouillard ou capteurs sales peuvent les rendre moins fiables, voire inactives."
+      en:
+        type: true_false
+        statement: Driver assistance systems work perfectly in heavy rain or snow.
+        isTrue: false
+        explanation: Rain, snow, fog or dirty sensors can make them less reliable, or switch them off.

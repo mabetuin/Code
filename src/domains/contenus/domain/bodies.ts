@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { AnswerKey } from "@/domains/entrainement/domain/answers";
 import { extractRuleKeys } from "@/domains/regles/domain/placeholders";
 
 const text = z.string().trim().min(1);
@@ -37,22 +38,47 @@ export const signBodySchema = z.object({
   keywords: z.array(text),
 });
 
+/** One to four right answers among two to four choices (FR, DE, ES), or true/false (IT). */
+export const questionBodySchema = z.discriminatedUnion("type", [
+  z.object({
+    type: z.literal("choice"),
+    stem: text,
+    choices: z
+      .array(z.object({ text, correct: z.boolean() }))
+      .min(2)
+      .max(4)
+      .refine((c) => c.some((x) => x.correct), {
+        message: "au moins une bonne réponse",
+      }),
+    explanation: text,
+  }),
+  z.object({
+    type: z.literal("true_false"),
+    statement: text,
+    isTrue: z.boolean(),
+    explanation: text,
+  }),
+]);
+
 export type LessonBody = z.infer<typeof lessonBodySchema>;
 export type TravelSheetBody = z.infer<typeof travelSheetBodySchema>;
 export type SignBody = z.infer<typeof signBodySchema>;
+export type QuestionBody = z.infer<typeof questionBodySchema>;
 
-export type ContentKind = "lesson" | "travel_sheet" | "sign";
+export type ContentKind = "lesson" | "travel_sheet" | "sign" | "question";
 
 type BodyOf = {
   lesson: LessonBody;
   travel_sheet: TravelSheetBody;
   sign: SignBody;
+  question: QuestionBody;
 };
 
 const schemas = {
   lesson: lessonBodySchema,
   travel_sheet: travelSheetBodySchema,
   sign: signBodySchema,
+  question: questionBodySchema,
 } as const;
 
 export function parseBody<K extends ContentKind>(
@@ -80,6 +106,12 @@ export function textsOf(kind: ContentKind, body: unknown): string[] {
     const b = parseBody("travel_sheet", body);
     return [b.title, b.intro, ...b.tips, b.authority.name];
   }
+  if (kind === "question") {
+    const b = parseBody("question", body);
+    return b.type === "choice"
+      ? [b.stem, ...b.choices.map((c) => c.text), b.explanation]
+      : [b.statement, b.explanation];
+  }
   const b = parseBody("sign", body);
   return [b.name, b.meaning, ...b.keywords];
 }
@@ -100,4 +132,25 @@ export function sameRuleRefs(
   const a = ruleKeysOf(kind, source).sort();
   const b = ruleKeysOf(kind, translation).sort();
   return a.length === b.length && a.every((key, i) => key === b[i]);
+}
+
+/** What makes an answer right, identical in every language of a question. */
+export function answerKeyOf(body: QuestionBody): AnswerKey {
+  return body.type === "choice"
+    ? {
+        type: "choice",
+        correct: body.choices.flatMap((c, i) => (c.correct ? [i] : [])),
+      }
+    : { type: "true_false", isTrue: body.isTrue };
+}
+
+/** A translation must keep the same answers as its source. */
+export function sameAnswerKey(
+  source: QuestionBody,
+  translation: QuestionBody,
+): boolean {
+  return (
+    JSON.stringify(answerKeyOf(source)) ===
+    JSON.stringify(answerKeyOf(translation))
+  );
 }

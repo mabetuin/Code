@@ -114,3 +114,171 @@
     es: Tasa máxima de alcohol en sangre, conductores noveles
     it: Tasso alcolemico massimo nel sangue, neopatentati
     nl: Maximaal alcoholgehalte in het bloed, beginnende bestuurders
+- key: speed.novice.motorway
+  labels:
+    fr: Vitesse maximale sur autoroute, jeunes conducteurs
+    en: Maximum speed on motorways, novice drivers
+    de: Höchstgeschwindigkeit auf Autobahnen, Fahranfänger
+    es: Velocidad máxima en autopista, conductores noveles
+    it: Velocità massima in autostrada, neopatentati
+    nl: Maximumsnelheid op autosnelwegen, beginnende bestuurders
+- key: speed.novice.divided
+  labels:
+    fr: Vitesse maximale sur route à chaussées séparées, jeunes conducteurs
+    en: Maximum speed on dual carriageways, novice drivers
+    de: Höchstgeschwindigkeit auf Straßen mit getrennten Fahrbahnen, Fahranfänger
+    es: Velocidad máxima en carreteras de calzadas separadas, conductores noveles
+    it: Velocità massima su strade a carreggiate separate, neopatentati
+    nl: Maximumsnelheid op wegen met gescheiden rijbanen, beginnende bestuurders
+- key: speed.snow_chains
+  labels:
+    fr: Vitesse maximale avec des chaînes à neige
+    en: Maximum speed with snow chains
+    de: Höchstgeschwindigkeit mit Schneeketten
+    es: Velocidad máxima con cadenas para nieve
+    it: Velocità massima con catene da neve
+    nl: Maximumsnelheid met sneeuwkettingen
+- key: overtaking.lateral.urban
+  labels:
+    fr: Écart latéral minimal pour dépasser un piéton ou un cycliste, en agglomération
+    en: Minimum side gap when overtaking a pedestrian or cyclist, in built-up areas
+    de: Mindestseitenabstand beim Überholen von zu Fuß Gehenden oder Rad Fahrenden, innerorts
+    es: Separación lateral mínima al adelantar a un peatón o ciclista, en poblado
+    it: Distanza laterale minima per sorpassare un pedone o un ciclista, nei centri abitati
+    nl: Minimale zijafstand bij het inhalen van een voetganger of fietser, binnen de bebouwde kom
+- key: overtaking.lateral.rural
+  labels:
+    fr: Écart latéral minimal pour dépasser un piéton ou un cycliste, hors agglomération
+    en: Minimum side gap when overtaking a pedestrian or cyclist, outside built-up areas
+    de: Mindestseitenabstand beim Überholen von zu Fuß Gehenden oder Rad Fahrenden, außerorts
+    es: Separación lateral mínima al adelantar a un peatón o ciclista, fuera de poblado
+    it: Distanza laterale minima per sorpassare un pedone o un ciclista, fuori dai centri abitati
+    nl: Minimale zijafstand bij het inhalen van een voetganger of fietser, buiten de bebouwde kom
+- key: equipment.triangle_distance
+  labels:
+    fr: Distance minimale entre le triangle de présignalisation et le véhicule immobilisé
+    en: Minimum distance between the warning triangle and the stopped vehicle
+    de: Mindestabstand zwischen Warndreieck und liegengebliebenem Fahrzeug
+    es: Distancia mínima entre el triángulo de preseñalización y el vehículo detenido
+    it: Distanza minima tra il triangolo e il veicolo fermo
+    nl: Minimale afstand tussen de gevarendriehoek en het stilstaande voertuig
+- key: child_seat.height_limit
+  labels:
+    fr: Taille en dessous de laquelle un enfant doit utiliser un dispositif de retenue adapté
+    en: Height below which a child must use a suitable child restraint
+    de: Körpergröße, unter der ein Kind ein geeignetes Kinderrückhaltesystem nutzen muss
+    es: Estatura por debajo de la cual un niño debe usar un sistema de retención adecuado
+    it: Statura al di sotto della quale un bambino deve usare un sistema di ritenuta adatto
+    nl: Lengte waaronder een kind een geschikt kinderbeveiligingssysteem moet gebruiken
+- key: licence.points.max
+  labels:
+    fr: Capital maximal de points du permis
+    en: Maximum number of points on the licence
+    de: Höchstzahl der Punkte auf dem Führerschein
+    es: Saldo máximo de puntos del permiso
+    it: Punteggio massimo della patente
+    nl: Maximaal aantal punten op het rijbewijs
+- key: licence.probation.initial_points
+  labels:
+    fr: Capital de points au début du permis probatoire
+    en: Points at the start of the probationary licence
+    de: Punktestand zu Beginn der Probezeit
+    es: Puntos al inicio del permiso en periodo de prueba
+    it: Punti all'inizio del periodo di prova
+    nl: Punten aan het begin van de proeftijd
+- key: points.alcohol
+  labels:
+    fr: Points retirés pour conduite sous l'influence de l'alcool
+    en: Points deducted for drink-driving
+    de: Punktabzug für Fahren unter Alkoholeinfluss
+    es: Puntos retirados por conducir bajo los efectos del alcohol
+    it: Punti decurtati per guida sotto l'effetto dell'alcol
+    nl: Puntenaftrek voor rijden onder invloed van alcohol
+- key: points.seatbelt
+  labels:
+    fr: Points retirés au conducteur qui ne porte pas sa ceinture
+    en: Points deducted from a driver not wearing a seat belt
+    de: Punktabzug für Fahren ohne Sicherheitsgurt
+    es: Puntos retirados al conductor sin cinturón de seguridad
+    it: Punti decurtati al conducente senza cintura di sicurezza
+    nl: Puntenaftrek voor rijden zonder autogordel
+- key: points.phone
+  labels:
+    fr: Points retirés pour un téléphone tenu en main en conduisant
+    en: Points deducted for holding a phone while driving
+    de: Punktabzug für ein in der Hand gehaltenes Telefon beim Fahren
+    es: Puntos retirados por sujetar el teléfono al conducir
+    it: Punti decurtati per il telefono tenuto in mano alla guida
+    nl: Puntenaftrek voor het vasthouden van een telefoon tijdens het rijden
+- key: points.safe_distance
+  labels:
+    fr: Points retirés pour non-respect des distances de sécurité
+    en: Points deducted for not keeping a safe distance
+    de: Punktabzug für zu geringen Sicherheitsabstand
+    es: Puntos retirados por no respetar la distancia de seguridad
+    it: Punti decurtati per il mancato rispetto della distanza di sicurezza
+    nl: Puntenaftrek voor te weinig afstand houden
+- key: points.red_light
+  labels:
+    fr: Points retirés pour ne pas s'être arrêté au feu rouge
+    en: Points deducted for running a red light
+    de: Punktabzug für Missachten einer roten Ampel
+    es: Puntos retirados por no detenerse en un semáforo en rojo
+    it: Punti decurtati per non essersi fermati al semaforo rosso
+    nl: Puntenaftrek voor door rood rijden
+- key: points.stop
+  labels:
+    fr: Points retirés pour non-respect de l'arrêt au stop
+    en: Points deducted for not stopping at a stop sign
+    de: Punktabzug für Nichtanhalten am Stoppschild
+    es: Puntos retirados por no detenerse en un stop
+    it: Punti decurtati per non essersi fermati allo stop
+    nl: Puntenaftrek voor niet stoppen bij een stopbord
+- key: points.priority
+  labels:
+    fr: Points retirés pour refus de priorité
+    en: Points deducted for failing to give way
+    de: Punktabzug für Missachten der Vorfahrt
+    es: Puntos retirados por no ceder la prioridad
+    it: Punti decurtati per mancata precedenza
+    nl: Puntenaftrek voor geen voorrang verlenen
+- key: points.pedestrian
+  labels:
+    fr: Points retirés pour ne pas avoir cédé le passage à un piéton qui traverse
+    en: Points deducted for not giving way to a crossing pedestrian
+    de: Punktabzug für Nichtgewähren des Vorrangs eines querenden Fußgängers
+    es: Puntos retirados por no ceder el paso a un peatón que cruza
+    it: Punti decurtati per non aver dato precedenza a un pedone che attraversa
+    nl: Puntenaftrek voor geen voorrang verlenen aan een overstekende voetganger
+- key: points.no_entry
+  labels:
+    fr: Points retirés pour circulation en sens interdit
+    en: Points deducted for driving the wrong way into a no-entry road
+    de: Punktabzug für Einfahren trotz Einfahrverbot
+    es: Puntos retirados por circular en sentido prohibido
+    it: Punti decurtati per circolazione contromano in senso vietato
+    nl: Puntenaftrek voor inrijden tegen het verbod in
+- key: points.solid_line
+  labels:
+    fr: Points retirés pour franchissement d'une ligne continue
+    en: Points deducted for crossing a solid line
+    de: Punktabzug für Überfahren einer durchgezogenen Linie
+    es: Puntos retirados por cruzar una línea continua
+    it: Punti decurtati per attraversamento della linea continua
+    nl: Puntenaftrek voor het overschrijden van een doorgetrokken streep
+- key: points.hard_shoulder
+  labels:
+    fr: Points retirés pour circulation sur la bande d'arrêt d'urgence
+    en: Points deducted for driving on the hard shoulder
+    de: Punktabzug für Befahren des Standstreifens
+    es: Puntos retirados por circular por el arcén de emergencia
+    it: Punti decurtati per circolazione sulla corsia di emergenza
+    nl: Puntenaftrek voor rijden over de vluchtstrook
+- key: points.no_signal
+  labels:
+    fr: Points retirés pour changement de direction sans avertissement
+    en: Points deducted for changing direction without signalling
+    de: Punktabzug für Richtungsänderung ohne Anzeige
+    es: Puntos retirados por cambiar de dirección sin señalizar
+    it: Punti decurtati per cambio di direzione senza segnalazione
+    nl: Puntenaftrek voor van richting veranderen zonder richting aan te geven

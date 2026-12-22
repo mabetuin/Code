@@ -6,8 +6,10 @@ import type { z } from "zod";
 import {
   parseBody,
   ruleKeysOf,
+  sameAnswerKey,
   sameRuleRefs,
   type ContentKind,
+  type QuestionBody,
 } from "@/domains/contenus/domain/bodies";
 import {
   contentHash,
@@ -17,6 +19,8 @@ import type { Database } from "./client";
 import {
   contentFile,
   countryRulesFile,
+  examFormatsFile,
+  questionsFile,
   ruleDefinitionsFile,
   signsFile,
 } from "./content-files";
@@ -24,6 +28,8 @@ import {
   contentItems,
   contentRuleRefs,
   contentVersions,
+  examFormats,
+  questions,
   ruleDefinitions,
   ruleVersions,
   rules,
@@ -36,6 +42,8 @@ type Counts = {
   rules: number;
   contents: number;
   signs: number;
+  questions: number;
+  examFormats: number;
   newVersions: number;
 };
 
@@ -65,23 +73,31 @@ async function upsertTexts(
     slug: string;
     sourceLocale: string;
     position: number;
+    theme?: string | null;
   },
   texts: Partial<Record<string, unknown>>,
   author: string,
   file: string,
 ): Promise<{ itemId: string; created: number; ruleKeys: string[] }> {
+  const where = `${file} (${item.slug})`;
   const source = texts[item.sourceLocale];
   if (source === undefined)
-    throw new Error(`${file} : texte source ${item.sourceLocale} absent`);
+    throw new Error(`${where} : texte source ${item.sourceLocale} absent`);
   const sourceBody = parseBody(item.kind, source);
   for (const [locale, body] of Object.entries(texts)) {
     const parsed = parseBody(item.kind, body);
+    if (locale === item.sourceLocale) continue;
+    if (!sameRuleRefs(item.kind, sourceBody, parsed)) {
+      throw new Error(
+        `${where} : la traduction ${locale} ne cite pas les mêmes règles que la source`,
+      );
+    }
     if (
-      locale !== item.sourceLocale &&
-      !sameRuleRefs(item.kind, sourceBody, parsed)
+      item.kind === "question" &&
+      !sameAnswerKey(sourceBody as QuestionBody, parsed as QuestionBody)
     ) {
       throw new Error(
-        `${file} : la traduction ${locale} ne cite pas les mêmes règles que la source`,
+        `${where} : la traduction ${locale} n'a pas les mêmes bonnes réponses que la source`,
       );
     }
   }
@@ -94,6 +110,7 @@ async function upsertTexts(
       set: {
         position: item.position,
         sourceLocale: item.sourceLocale,
+        theme: item.theme ?? null,
         updatedAt: sql`now()`,
       },
     })
@@ -168,6 +185,8 @@ export async function seedContent(
     rules: 0,
     contents: 0,
     signs: 0,
+    questions: 0,
+    examFormats: 0,
     newVersions: 0,
   };
 
@@ -234,6 +253,7 @@ export async function seedContent(
           slug: data.slug,
           sourceLocale: data.sourceLocale,
           position: data.position,
+          theme: data.theme ?? null,
         },
         data.texts,
         `seed:${path.relative(dir, file)}`,
@@ -243,6 +263,78 @@ export async function seedContent(
       counts.contents += 1;
       counts.newVersions += created;
     }
+  }
+
+  for (const file of await yamlFiles(path.join(dir, "questions"))) {
+    const data = await readYaml(file, questionsFile);
+    for (const [position, q] of data.questions.entries()) {
+      const { itemId, created, ruleKeys } = await upsertTexts(
+        db,
+        {
+          kind: "question",
+          countryCode: data.country,
+          slug: q.slug,
+          sourceLocale: data.sourceLocale,
+          position,
+          theme: q.theme,
+        },
+        q.texts,
+        `seed:${path.relative(dir, file)}`,
+        file,
+      );
+      const cited = [...new Set([...ruleKeys, ...q.relatedRules])];
+      // Non-negotiable rule 1: a national question rests on a rule or an official text.
+      if (data.country && cited.length === 0 && q.sources.length === 0) {
+        throw new Error(
+          `${file} (${q.slug}) : question nationale sans règle ni source`,
+        );
+      }
+      if (
+        q.lesson &&
+        q.lesson.country !== null &&
+        q.lesson.country !== data.country
+      ) {
+        throw new Error(`${file} (${q.slug}) : leçon d'un autre pays`);
+      }
+      await linkRules(db, itemId, data.country, cited, `${file} (${q.slug})`);
+      const meta = {
+        weight: q.weight,
+        lessonSlug: q.lesson?.slug ?? null,
+        lessonCountryCode: q.lesson?.country ?? null,
+        sources: q.sources,
+      };
+      await db
+        .insert(questions)
+        .values({ itemId, ...meta })
+        .onConflictDoUpdate({ target: questions.itemId, set: meta });
+      counts.questions += 1;
+      counts.newVersions += created;
+    }
+  }
+
+  for (const entry of await readYaml(
+    path.join(dir, "exam-formats.yaml"),
+    examFormatsFile,
+  )) {
+    const [existing] = await db
+      .select({ id: examFormats.id })
+      .from(examFormats)
+      .where(eq(examFormats.countryCode, entry.country))
+      .limit(1);
+    if (!existing) {
+      await db.insert(examFormats).values({
+        countryCode: entry.country,
+        config: entry.format,
+        sourceUrl: entry.sourceUrl,
+        sourceRef: entry.sourceRef,
+        sourceConsultedAt: entry.sourceConsultedAt,
+        validFrom: entry.validFrom,
+        validTo: entry.validTo,
+        status: "draft",
+        author: "seed:exam-formats.yaml",
+      });
+    }
+    counts.examFormats += 1;
   }
 
   const signsPath = path.join(dir, "signs.yaml");

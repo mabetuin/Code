@@ -5,6 +5,7 @@ slug: blind-spots
 country: null
 sourceLocale: fr
 position: 1
+theme: users
 texts:
   fr:
     title: Les angles morts

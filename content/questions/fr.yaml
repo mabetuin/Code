@@ -1,0 +1,947 @@
+# France : 40 questions originales. Chaque question cite une règle ({{rule:clé}} ou relatedRules)
+# ou une fiche officielle (sources). Statut : brouillon, à relire par un expert français.
+country: fr
+sourceLocale: fr
+questions:
+  - slug: motorway-limit
+    theme: traffic
+    weight: 3
+    lesson: { slug: speed-limits, country: fr }
+    texts:
+      fr:
+        type: choice
+        stem: "Sur autoroute, par temps sec, quelle est la vitesse maximale pour une voiture ?"
+        choices:
+          - { text: "{{rule:speed.motorway.default}}", correct: true }
+          - { text: "{{rule:speed.motorway.wet}}", correct: false }
+          - { text: "150 km/h", correct: false }
+        explanation: "Par temps sec, la limite générale sur autoroute est de {{rule:speed.motorway.default}}."
+      en:
+        type: choice
+        stem: "On a motorway, in dry weather, what is the maximum speed for a car?"
+        choices:
+          - { text: "{{rule:speed.motorway.default}}", correct: true }
+          - { text: "{{rule:speed.motorway.wet}}", correct: false }
+          - { text: "150 km/h", correct: false }
+        explanation: "In dry weather, the general motorway limit is {{rule:speed.motorway.default}}."
+  - slug: motorway-rain
+    theme: traffic
+    weight: 4
+    lesson: { slug: speed-limits, country: fr }
+    texts:
+      fr:
+        type: choice
+        stem: "Il pleut. Quelle est la vitesse maximale sur autoroute ?"
+        choices:
+          - { text: "{{rule:speed.motorway.wet}}", correct: true }
+          - { text: "{{rule:speed.motorway.default}}", correct: false }
+          - { text: "90 km/h", correct: false }
+        explanation: "Par temps de pluie ou d'autres précipitations, la limite sur autoroute descend à {{rule:speed.motorway.wet}}."
+      en:
+        type: choice
+        stem: "It is raining. What is the maximum speed on a motorway?"
+        choices:
+          - { text: "{{rule:speed.motorway.wet}}", correct: true }
+          - { text: "{{rule:speed.motorway.default}}", correct: false }
+          - { text: "90 km/h", correct: false }
+        explanation: "In rain or other precipitation, the motorway limit drops to {{rule:speed.motorway.wet}}."
+  - slug: urban-limit
+    theme: traffic
+    weight: 4
+    lesson: { slug: speed-limits, country: fr }
+    texts:
+      fr:
+        type: choice
+        stem: "En agglomération, sauf panneau contraire, quelle est la vitesse maximale ?"
+        choices:
+          - { text: "{{rule:speed.urban.default}}", correct: true }
+          - { text: "30 km/h", correct: false }
+          - { text: "70 km/h", correct: false }
+        explanation: "La règle générale en agglomération est de {{rule:speed.urban.default}} ; des panneaux peuvent fixer moins."
+      en:
+        type: choice
+        stem: "In a built-up area, unless signs say otherwise, what is the maximum speed?"
+        choices:
+          - { text: "{{rule:speed.urban.default}}", correct: true }
+          - { text: "30 km/h", correct: false }
+          - { text: "70 km/h", correct: false }
+        explanation: "The general rule in built-up areas is {{rule:speed.urban.default}}; signs may set less."
+  - slug: two-way-road
+    theme: traffic
+    weight: 4
+    lesson: { slug: speed-limits, country: fr }
+    texts:
+      fr:
+        type: choice
+        stem: "Sur une route à double sens sans séparateur central, quelle est en général la vitesse maximale ?"
+        choices:
+          - { text: "{{rule:speed.rural.default}}", correct: true }
+          - { text: "100 km/h", correct: false }
+          - { text: "70 km/h", correct: false }
+        explanation: "La règle générale est de {{rule:speed.rural.default}}. L'autorité locale peut la relever sur certaines sections, avec des panneaux."
+      en:
+        type: choice
+        stem: "On a two-way road without a central separator, what is the usual maximum speed?"
+        choices:
+          - { text: "{{rule:speed.rural.default}}", correct: true }
+          - { text: "100 km/h", correct: false }
+          - { text: "70 km/h", correct: false }
+        explanation: "The general rule is {{rule:speed.rural.default}}. The local authority may raise it on some sections, with signs."
+  - slug: divided-road
+    theme: traffic
+    weight: 3
+    lesson: { slug: speed-limits, country: fr }
+    texts:
+      fr:
+        type: choice
+        stem: "Sur une route à deux chaussées séparées par un terre-plein central, quelle est la vitesse maximale ?"
+        choices:
+          - { text: "{{rule:speed.rural.divided}}", correct: true }
+          - { text: "{{rule:speed.motorway.default}}", correct: false }
+          - { text: "90 km/h", correct: false }
+        explanation: "Sur ce type de route, la limite est de {{rule:speed.rural.divided}}."
+      en:
+        type: choice
+        stem: "On a road with two carriageways separated by a central reservation, what is the maximum speed?"
+        choices:
+          - { text: "{{rule:speed.rural.divided}}", correct: true }
+          - { text: "{{rule:speed.motorway.default}}", correct: false }
+          - { text: "90 km/h", correct: false }
+        explanation: "On this type of road, the limit is {{rule:speed.rural.divided}}."
+  - slug: low-visibility
+    theme: traffic
+    weight: 5
+    lesson: { slug: speed-limits, country: fr }
+    texts:
+      fr:
+        type: choice
+        stem: "Le brouillard réduit la visibilité à moins de 50 mètres. Quelle est la vitesse maximale, quelle que soit la route ?"
+        choices:
+          - { text: "{{rule:speed.low_visibility}}", correct: true }
+          - { text: "{{rule:speed.rural.default}}", correct: false }
+          - { text: "70 km/h", correct: false }
+        explanation: "Sous 50 mètres de visibilité, la limite est de {{rule:speed.low_visibility}} partout, autoroute comprise."
+      en:
+        type: choice
+        stem: "Fog reduces visibility below 50 metres. What is the maximum speed, whatever the road?"
+        choices:
+          - { text: "{{rule:speed.low_visibility}}", correct: true }
+          - { text: "{{rule:speed.rural.default}}", correct: false }
+          - { text: "70 km/h", correct: false }
+        explanation: "Below 50 metres of visibility, the limit is {{rule:speed.low_visibility}} everywhere, motorways included."
+  - slug: novice-motorway
+    theme: driver
+    weight: 4
+    texts:
+      fr:
+        type: choice
+        stem: "Avec un permis probatoire, quelle est votre vitesse maximale sur autoroute (temps sec) ?"
+        choices:
+          - { text: "{{rule:speed.novice.motorway}}", correct: true }
+          - { text: "{{rule:speed.motorway.default}}", correct: false }
+          - { text: "90 km/h", correct: false }
+        explanation: "Les jeunes conducteurs sont limités à {{rule:speed.novice.motorway}} sur autoroute."
+      en:
+        type: choice
+        stem: "With a probationary licence, what is your maximum speed on a motorway (dry weather)?"
+        choices:
+          - { text: "{{rule:speed.novice.motorway}}", correct: true }
+          - { text: "{{rule:speed.motorway.default}}", correct: false }
+          - { text: "90 km/h", correct: false }
+        explanation: "Novice drivers are limited to {{rule:speed.novice.motorway}} on motorways."
+  - slug: novice-divided
+    theme: driver
+    weight: 3
+    texts:
+      fr:
+        type: choice
+        stem: "Avec un permis probatoire, quelle est votre vitesse maximale sur une route à chaussées séparées ?"
+        choices:
+          - { text: "{{rule:speed.novice.divided}}", correct: true }
+          - { text: "{{rule:speed.rural.divided}}", correct: false }
+          - { text: "120 km/h", correct: false }
+        explanation: "Les jeunes conducteurs sont limités à {{rule:speed.novice.divided}} sur ces routes."
+      en:
+        type: choice
+        stem: "With a probationary licence, what is your maximum speed on a dual carriageway?"
+        choices:
+          - { text: "{{rule:speed.novice.divided}}", correct: true }
+          - { text: "{{rule:speed.rural.divided}}", correct: false }
+          - { text: "120 km/h", correct: false }
+        explanation: "Novice drivers are limited to {{rule:speed.novice.divided}} on these roads."
+  - slug: who-lowers-limit
+    theme: traffic
+    weight: 3
+    relatedRules: [speed.urban.default]
+    sources:
+      - {
+          url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F19460",
+          ref: "Service-public.gouv.fr, fiche F19460 : « L'autorité locale chargée de la circulation peut réduire ces vitesses »",
+        }
+    texts:
+      fr:
+        type: choice
+        stem: "Qui peut fixer une vitesse maximale plus basse que la règle générale ?"
+        choices:
+          - {
+              text: "L'autorité locale chargée de la circulation, par des panneaux",
+              correct: true,
+            }
+          - {
+              text: "Personne : les vitesses sont les mêmes partout",
+              correct: false,
+            }
+          - { text: "Chaque conducteur, selon son expérience", correct: false }
+        explanation: "L'autorité locale chargée de la circulation peut réduire les vitesses ; les panneaux l'indiquent."
+      en:
+        type: choice
+        stem: "Who can set a lower maximum speed than the general rule?"
+        choices:
+          - { text: "The local traffic authority, with signs", correct: true }
+          - { text: "Nobody: speeds are the same everywhere", correct: false }
+          - { text: "Each driver, depending on experience", correct: false }
+        explanation: "The local traffic authority can lower speeds; signs show it."
+  - slug: rural-raised
+    theme: traffic
+    weight: 3
+    relatedRules: [speed.rural.default]
+    texts:
+      fr:
+        type: choice
+        stem: "Sur une route à double sens, la limite peut-elle être plus élevée que {{rule:speed.rural.default}} ?"
+        choices:
+          - {
+              text: "Oui, si l'autorité locale l'a décidé et que des panneaux l'indiquent",
+              correct: true,
+            }
+          - { text: "Non, jamais", correct: false }
+          - { text: "Oui, partout, la nuit", correct: false }
+        explanation: "L'autorité locale peut relever la limite sur les sections qui dépendent d'elle ; suivez les panneaux."
+      en:
+        type: choice
+        stem: "On a two-way road, can the limit be higher than {{rule:speed.rural.default}}?"
+        choices:
+          - {
+              text: "Yes, if the local authority decided so and signs show it",
+              correct: true,
+            }
+          - { text: "No, never", correct: false }
+          - { text: "Yes, everywhere, at night", correct: false }
+        explanation: "The local authority may raise the limit on the sections it manages; follow the signs."
+  - slug: alcohol-limit
+    theme: driver
+    weight: 5
+    lesson: { slug: alcohol, country: fr }
+    texts:
+      fr:
+        type: choice
+        stem: "À partir de quel taux d'alcool dans le sang est-il interdit de conduire (règle générale) ?"
+        choices:
+          - { text: "{{rule:alcohol.blood.general}}", correct: true }
+          - { text: "{{rule:alcohol.blood.novice}}", correct: false }
+          - { text: "0,8 g/L", correct: false }
+        explanation: "Il est interdit de conduire avec {{rule:alcohol.blood.general}} ou plus dans le sang."
+      en:
+        type: choice
+        stem: "From which blood alcohol level is driving prohibited (general rule)?"
+        choices:
+          - { text: "{{rule:alcohol.blood.general}}", correct: true }
+          - { text: "{{rule:alcohol.blood.novice}}", correct: false }
+          - { text: "0.8 g/L", correct: false }
+        explanation: "Driving with {{rule:alcohol.blood.general}} or more in the blood is prohibited."
+  - slug: alcohol-novice
+    theme: driver
+    weight: 5
+    lesson: { slug: alcohol, country: fr }
+    texts:
+      fr:
+        type: choice
+        stem: "Avec un permis probatoire, à partir de quel taux d'alcool est-il interdit de conduire ?"
+        choices:
+          - { text: "{{rule:alcohol.blood.novice}}", correct: true }
+          - { text: "{{rule:alcohol.blood.general}}", correct: false }
+          - { text: "0,4 g/L", correct: false }
+        explanation: "La limite est de {{rule:alcohol.blood.novice}} pour les jeunes conducteurs."
+      en:
+        type: choice
+        stem: "With a probationary licence, from which alcohol level is driving prohibited?"
+        choices:
+          - { text: "{{rule:alcohol.blood.novice}}", correct: true }
+          - { text: "{{rule:alcohol.blood.general}}", correct: false }
+          - { text: "0.4 g/L", correct: false }
+        explanation: "The limit is {{rule:alcohol.blood.novice}} for novice drivers."
+  - slug: alcohol-novice-who
+    theme: driver
+    weight: 4
+    lesson: { slug: alcohol, country: fr }
+    texts:
+      fr:
+        type: choice
+        stem: "Qui doit respecter la limite de {{rule:alcohol.blood.novice}} ?"
+        choices:
+          - { text: "Les titulaires d'un permis probatoire", correct: true }
+          - { text: "Les élèves en conduite accompagnée", correct: true }
+          - { text: "Tous les conducteurs de plus de 60 ans", correct: false }
+        explanation: "Cette limite vaut pour le permis probatoire et la conduite accompagnée."
+      en:
+        type: choice
+        stem: "Who must respect the {{rule:alcohol.blood.novice}} limit?"
+        choices:
+          - { text: "Holders of a probationary licence", correct: true }
+          - { text: "Learners in accompanied driving", correct: true }
+          - { text: "All drivers over 60", correct: false }
+        explanation: "This limit applies to probationary licences and accompanied driving."
+  - slug: points-alcohol
+    theme: driver
+    weight: 4
+    lesson: { slug: alcohol, country: fr }
+    texts:
+      fr:
+        type: choice
+        stem: "Combien de points retire la conduite sous l'influence de l'alcool ?"
+        choices:
+          - { text: "{{rule:points.alcohol}} points", correct: true }
+          - { text: "2 points", correct: false }
+          - { text: "1 point", correct: false }
+        explanation: "La conduite sous l'influence de l'alcool entraîne le retrait de {{rule:points.alcohol}} points."
+      en:
+        type: choice
+        stem: "How many points does drink-driving cost?"
+        choices:
+          - { text: "{{rule:points.alcohol}} points", correct: true }
+          - { text: "2 points", correct: false }
+          - { text: "1 point", correct: false }
+        explanation: "Drink-driving leads to the loss of {{rule:points.alcohol}} points."
+  - slug: probation-points
+    theme: driver
+    weight: 3
+    texts:
+      fr:
+        type: choice
+        stem: "Combien de points compte le permis au début de la période probatoire ?"
+        choices:
+          - {
+              text: "{{rule:licence.probation.initial_points}} points",
+              correct: true,
+            }
+          - { text: "{{rule:licence.points.max}} points", correct: false }
+          - { text: "3 points", correct: false }
+        explanation: "Le capital initial est de {{rule:licence.probation.initial_points}} points ; il augmente ensuite sans infraction."
+      en:
+        type: choice
+        stem: "How many points does the licence hold at the start of the probationary period?"
+        choices:
+          - {
+              text: "{{rule:licence.probation.initial_points}} points",
+              correct: true,
+            }
+          - { text: "{{rule:licence.points.max}} points", correct: false }
+          - { text: "3 points", correct: false }
+        explanation: "The initial balance is {{rule:licence.probation.initial_points}} points; it then grows without offences."
+  - slug: max-points
+    theme: driver
+    weight: 2
+    texts:
+      fr:
+        type: choice
+        stem: "Sans infraction, jusqu'à combien de points le capital du permis peut-il monter ?"
+        choices:
+          - { text: "{{rule:licence.points.max}} points", correct: true }
+          - {
+              text: "{{rule:licence.probation.initial_points}} points",
+              correct: false,
+            }
+          - { text: "20 points", correct: false }
+        explanation: "Le capital augmente progressivement jusqu'à {{rule:licence.points.max}} points."
+      en:
+        type: choice
+        stem: "Without offences, up to how many points can the licence balance grow?"
+        choices:
+          - { text: "{{rule:licence.points.max}} points", correct: true }
+          - {
+              text: "{{rule:licence.probation.initial_points}} points",
+              correct: false,
+            }
+          - { text: "20 points", correct: false }
+        explanation: "The balance grows gradually up to {{rule:licence.points.max}} points."
+  - slug: probation-definition
+    theme: driver
+    weight: 2
+    sources:
+      - {
+          url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2881",
+          ref: "Service-public.gouv.fr, fiche F2881 : permis probatoire obtenu pour la première fois ou après une invalidation ou une annulation judiciaire",
+        }
+    texts:
+      fr:
+        type: choice
+        stem: "Quand votre permis est-il un permis probatoire ?"
+        choices:
+          - {
+              text: "Quand je l'obtiens pour la première fois, ou après une invalidation ou une annulation",
+              correct: true,
+            }
+          - { text: "Seulement si j'ai moins de 25 ans", correct: false }
+          - { text: "Seulement pour conduire hors de France", correct: false }
+        explanation: "Le permis est probatoire après une première obtention, ou après une invalidation ou une annulation judiciaire."
+      en:
+        type: choice
+        stem: "When is your licence a probationary licence?"
+        choices:
+          - {
+              text: "When I get it for the first time, or after it was invalidated or cancelled",
+              correct: true,
+            }
+          - { text: "Only if I am under 25", correct: false }
+          - { text: "Only for driving outside France", correct: false }
+        explanation: "The licence is probationary after a first issue, or after an invalidation or a court cancellation."
+  - slug: phone-held
+    theme: driver
+    weight: 4
+    relatedRules: [points.phone]
+    texts:
+      fr:
+        type: choice
+        stem: "Tenir son téléphone en main en conduisant est…"
+        choices:
+          - {
+              text: "une infraction qui coûte {{rule:points.phone}} points",
+              correct: true,
+            }
+          - { text: "autorisé pour un appel court", correct: false }
+          - { text: "autorisé en agglomération", correct: false }
+        explanation: "L'usage d'un téléphone tenu en main en conduisant entraîne le retrait de {{rule:points.phone}} points."
+      en:
+        type: choice
+        stem: "Holding your phone while driving is…"
+        choices:
+          - {
+              text: "an offence costing {{rule:points.phone}} points",
+              correct: true,
+            }
+          - { text: "allowed for a short call", correct: false }
+          - { text: "allowed in built-up areas", correct: false }
+        explanation: "Using a hand-held phone while driving leads to the loss of {{rule:points.phone}} points."
+  - slug: earpiece
+    theme: driver
+    weight: 3
+    relatedRules: [points.phone]
+    sources:
+      - {
+          url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F31551",
+          ref: "Service-public.gouv.fr, fiche F31551 : « port à l'oreille d'un dispositif émettant du son (oreillette, casque, écouteur) »",
+        }
+    texts:
+      fr:
+        type: choice
+        stem: "Porter des écouteurs ou une oreillette en conduisant…"
+        choices:
+          - {
+              text: "est sanctionné comme le téléphone tenu en main",
+              correct: true,
+            }
+          - { text: "est toujours autorisé", correct: false }
+          - { text: "est autorisé si le volume est bas", correct: false }
+        explanation: "Le port à l'oreille d'un dispositif émettant du son figure avec le téléphone tenu en main : {{rule:points.phone}} points."
+      en:
+        type: choice
+        stem: "Wearing earphones or an earpiece while driving…"
+        choices:
+          - { text: "is penalised like a hand-held phone", correct: true }
+          - { text: "is always allowed", correct: false }
+          - { text: "is allowed if the volume is low", correct: false }
+        explanation: "Wearing a sound device on the ear is listed with the hand-held phone: {{rule:points.phone}} points."
+  - slug: seatbelt-points
+    theme: vehicle
+    weight: 4
+    texts:
+      fr:
+        type: choice
+        stem: "Le conducteur qui ne porte pas sa ceinture risque le retrait de combien de points ?"
+        choices:
+          - { text: "{{rule:points.seatbelt}} points", correct: true }
+          - { text: "1 point", correct: false }
+          - { text: "{{rule:points.alcohol}} points", correct: false }
+        explanation: "Le port de la ceinture est obligatoire ; le conducteur non attaché risque {{rule:points.seatbelt}} points."
+      en:
+        type: choice
+        stem: "A driver not wearing a seat belt risks losing how many points?"
+        choices:
+          - { text: "{{rule:points.seatbelt}} points", correct: true }
+          - { text: "1 point", correct: false }
+          - { text: "{{rule:points.alcohol}} points", correct: false }
+        explanation: "Wearing a seat belt is compulsory; an unbelted driver risks {{rule:points.seatbelt}} points."
+  - slug: seatbelt-compulsory
+    theme: vehicle
+    weight: 3
+    relatedRules: [points.seatbelt]
+    texts:
+      fr:
+        type: choice
+        stem: "Le port de la ceinture de sécurité est…"
+        choices:
+          - {
+              text: "obligatoire, sauf exceptions médicales ou professionnelles",
+              correct: true,
+            }
+          - { text: "facultatif sur les petits trajets", correct: false }
+          - { text: "obligatoire seulement sur autoroute", correct: false }
+        explanation: "La ceinture est obligatoire. Des exceptions existent pour des raisons médicales ou professionnelles."
+      en:
+        type: choice
+        stem: "Wearing a seat belt is…"
+        choices:
+          - {
+              text: "compulsory, except for medical or professional reasons",
+              correct: true,
+            }
+          - { text: "optional on short trips", correct: false }
+          - { text: "compulsory on motorways only", correct: false }
+        explanation: "The seat belt is compulsory. Exceptions exist for medical or professional reasons."
+  - slug: red-light
+    theme: traffic
+    weight: 4
+    texts:
+      fr:
+        type: choice
+        stem: "Ne pas s'arrêter à un feu rouge coûte combien de points ?"
+        choices:
+          - { text: "{{rule:points.red_light}} points", correct: true }
+          - { text: "1 point", correct: false }
+          - { text: "2 points", correct: false }
+        explanation: "C'est une contravention de 4e classe : {{rule:points.red_light}} points."
+      en:
+        type: choice
+        stem: "How many points does running a red light cost?"
+        choices:
+          - { text: "{{rule:points.red_light}} points", correct: true }
+          - { text: "1 point", correct: false }
+          - { text: "2 points", correct: false }
+        explanation: "It is a 4th-class offence: {{rule:points.red_light}} points."
+  - slug: stop-points
+    theme: traffic
+    weight: 4
+    texts:
+      fr:
+        type: choice
+        stem: "Ne pas marquer l'arrêt au stop coûte combien de points ?"
+        choices:
+          - { text: "{{rule:points.stop}} points", correct: true }
+          - { text: "1 point", correct: false }
+          - { text: "2 points", correct: false }
+        explanation: "Le non-respect de l'arrêt au stop entraîne le retrait de {{rule:points.stop}} points."
+      en:
+        type: choice
+        stem: "How many points does failing to stop at a stop sign cost?"
+        choices:
+          - { text: "{{rule:points.stop}} points", correct: true }
+          - { text: "1 point", correct: false }
+          - { text: "2 points", correct: false }
+        explanation: "Failing to stop at a stop sign leads to the loss of {{rule:points.stop}} points."
+  - slug: priority-points
+    theme: traffic
+    weight: 4
+    texts:
+      fr:
+        type: choice
+        stem: "Un refus de priorité coûte combien de points ?"
+        choices:
+          - { text: "{{rule:points.priority}} points", correct: true }
+          - { text: "1 point", correct: false }
+          - { text: "2 points", correct: false }
+        explanation: "Le refus de priorité entraîne le retrait de {{rule:points.priority}} points."
+      en:
+        type: choice
+        stem: "How many points does failing to give way cost?"
+        choices:
+          - { text: "{{rule:points.priority}} points", correct: true }
+          - { text: "1 point", correct: false }
+          - { text: "2 points", correct: false }
+        explanation: "Failing to give way leads to the loss of {{rule:points.priority}} points."
+  - slug: pedestrian-points
+    theme: users
+    weight: 5
+    texts:
+      fr:
+        type: choice
+        stem: "Un piéton s'engage pour traverser et vous ne lui cédez pas le passage. Combien de points perdez-vous ?"
+        choices:
+          - { text: "{{rule:points.pedestrian}} points", correct: true }
+          - { text: "2 points", correct: false }
+          - { text: "1 point", correct: false }
+        explanation: "Ne pas céder le passage à un piéton qui traverse coûte {{rule:points.pedestrian}} points."
+      en:
+        type: choice
+        stem: "A pedestrian starts crossing and you do not give way. How many points do you lose?"
+        choices:
+          - { text: "{{rule:points.pedestrian}} points", correct: true }
+          - { text: "2 points", correct: false }
+          - { text: "1 point", correct: false }
+        explanation: "Not giving way to a crossing pedestrian costs {{rule:points.pedestrian}} points."
+  - slug: no-entry-points
+    theme: traffic
+    weight: 4
+    texts:
+      fr:
+        type: choice
+        stem: "Circuler en sens interdit coûte combien de points ?"
+        choices:
+          - { text: "{{rule:points.no_entry}} points", correct: true }
+          - { text: "1 point", correct: false }
+          - { text: "2 points", correct: false }
+        explanation: "Circuler en sens interdit entraîne le retrait de {{rule:points.no_entry}} points."
+      en:
+        type: choice
+        stem: "How many points does driving the wrong way into a no-entry road cost?"
+        choices:
+          - { text: "{{rule:points.no_entry}} points", correct: true }
+          - { text: "1 point", correct: false }
+          - { text: "2 points", correct: false }
+        explanation: "Driving into a no-entry road leads to the loss of {{rule:points.no_entry}} points."
+  - slug: solid-line
+    theme: traffic
+    weight: 3
+    texts:
+      fr:
+        type: choice
+        stem: "Franchir une ligne continue coûte combien de points ?"
+        choices:
+          - { text: "{{rule:points.solid_line}} points", correct: true }
+          - { text: "{{rule:points.alcohol}} points", correct: false }
+          - { text: "Aucun point", correct: false }
+        explanation: "Le franchissement d'une ligne continue entraîne le retrait de {{rule:points.solid_line}} points."
+      en:
+        type: choice
+        stem: "How many points does crossing a solid line cost?"
+        choices:
+          - { text: "{{rule:points.solid_line}} points", correct: true }
+          - { text: "{{rule:points.alcohol}} points", correct: false }
+          - { text: "No points", correct: false }
+        explanation: "Crossing a solid line leads to the loss of {{rule:points.solid_line}} points."
+  - slug: hard-shoulder
+    theme: traffic
+    weight: 3
+    texts:
+      fr:
+        type: choice
+        stem: "Rouler sur la bande d'arrêt d'urgence pour dépasser une file coûte combien de points ?"
+        choices:
+          - { text: "{{rule:points.hard_shoulder}} points", correct: true }
+          - { text: "Aucun point", correct: false }
+          - { text: "1 point", correct: false }
+        explanation: "La circulation sur la bande d'arrêt d'urgence entraîne le retrait de {{rule:points.hard_shoulder}} points."
+      en:
+        type: choice
+        stem: "How many points does driving on the hard shoulder to pass a queue cost?"
+        choices:
+          - { text: "{{rule:points.hard_shoulder}} points", correct: true }
+          - { text: "No points", correct: false }
+          - { text: "1 point", correct: false }
+        explanation: "Driving on the hard shoulder leads to the loss of {{rule:points.hard_shoulder}} points."
+  - slug: safe-distance
+    theme: road
+    weight: 4
+    texts:
+      fr:
+        type: choice
+        stem: "Ne pas respecter les distances de sécurité avec le véhicule qui précède coûte…"
+        choices:
+          - { text: "{{rule:points.safe_distance}} points", correct: true }
+          - { text: "Aucun point : c'est un simple conseil", correct: false }
+          - { text: "1 point", correct: false }
+        explanation: "Le non-respect des distances de sécurité est une contravention : {{rule:points.safe_distance}} points."
+      en:
+        type: choice
+        stem: "Not keeping a safe distance from the vehicle ahead costs…"
+        choices:
+          - { text: "{{rule:points.safe_distance}} points", correct: true }
+          - { text: "No points: it is just advice", correct: false }
+          - { text: "1 point", correct: false }
+        explanation: "Not keeping a safe distance is an offence: {{rule:points.safe_distance}} points."
+  - slug: no-signal
+    theme: traffic
+    weight: 3
+    texts:
+      fr:
+        type: choice
+        stem: "Changer de direction sans avertir (sans clignotant) coûte combien de points ?"
+        choices:
+          - { text: "{{rule:points.no_signal}} points", correct: true }
+          - { text: "Aucun point", correct: false }
+          - { text: "{{rule:points.alcohol}} points", correct: false }
+        explanation: "Un changement de direction sans avertissement préalable entraîne le retrait de {{rule:points.no_signal}} points."
+      en:
+        type: choice
+        stem: "How many points does changing direction without signalling cost?"
+        choices:
+          - { text: "{{rule:points.no_signal}} points", correct: true }
+          - { text: "No points", correct: false }
+          - { text: "{{rule:points.alcohol}} points", correct: false }
+        explanation: "Changing direction without signalling leads to the loss of {{rule:points.no_signal}} points."
+  - slug: vest-triangle
+    theme: vehicle
+    weight: 4
+    sources:
+      - {
+          url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F19459",
+          ref: "Service-public.gouv.fr, fiche F19459 (vérifiée le 2 novembre 2026) : gilet de haute visibilité et triangle de présignalisation obligatoires",
+        }
+    texts:
+      fr:
+        type: choice
+        stem: "Quels équipements devez-vous avoir dans votre voiture ?"
+        choices:
+          - { text: "Un gilet de haute visibilité", correct: true }
+          - { text: "Un triangle de présignalisation", correct: true }
+          - { text: "Un extincteur", correct: false }
+        explanation: "Le gilet de haute visibilité et le triangle de présignalisation sont obligatoires à bord."
+      en:
+        type: choice
+        stem: "Which equipment must you carry in your car?"
+        choices:
+          - { text: "A high-visibility vest", correct: true }
+          - { text: "A warning triangle", correct: true }
+          - { text: "A fire extinguisher", correct: false }
+        explanation: "The high-visibility vest and the warning triangle are compulsory on board."
+  - slug: triangle-distance
+    theme: accident
+    weight: 4
+    texts:
+      fr:
+        type: choice
+        stem: "Votre voiture est immobilisée dans un virage. À quelle distance placez-vous le triangle ?"
+        choices:
+          - {
+              text: "À {{rule:equipment.triangle_distance}} ou plus de la voiture",
+              correct: true,
+            }
+          - { text: "Juste derrière la voiture", correct: false }
+          - { text: "À 5 m", correct: false }
+        explanation: "Le triangle se place à {{rule:equipment.triangle_distance}} ou plus, et vous allumez les feux de détresse."
+      en:
+        type: choice
+        stem: "Your car is stopped on a bend. How far away do you place the triangle?"
+        choices:
+          - {
+              text: "{{rule:equipment.triangle_distance}} or more from the car",
+              correct: true,
+            }
+          - { text: "Right behind the car", correct: false }
+          - { text: "5 m away", correct: false }
+        explanation: "The triangle goes {{rule:equipment.triangle_distance}} or more away, and you switch on the hazard lights."
+  - slug: triangle-when
+    theme: accident
+    weight: 3
+    sources:
+      - {
+          url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F19459",
+          ref: "Service-public.gouv.fr, fiche F19459 : triangle utilisé lorsque l'immobilisation est un danger pour la circulation",
+        }
+    texts:
+      fr:
+        type: choice
+        stem: "Quand devez-vous utiliser le triangle de présignalisation ?"
+        choices:
+          - {
+              text: "Quand l'arrêt de la voiture est un danger pour la circulation",
+              correct: true,
+            }
+          - { text: "À chaque arrêt, même sur un parking", correct: false }
+          - { text: "Seulement la nuit", correct: false }
+        explanation: "Par exemple près d'une intersection, dans un virage, en haut d'une côte ou quand la visibilité est insuffisante."
+      en:
+        type: choice
+        stem: "When must you use the warning triangle?"
+        choices:
+          - {
+              text: "When the stopped car is a danger to traffic",
+              correct: true,
+            }
+          - { text: "At every stop, even in a car park", correct: false }
+          - { text: "Only at night", correct: false }
+        explanation: "For example near a junction, on a bend, at the top of a hill or when visibility is poor."
+  - slug: vest-wear
+    theme: accident
+    weight: 3
+    sources:
+      - {
+          url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F19459",
+          ref: "Service-public.gouv.fr, fiche F19459 : revêtir le gilet en quittant le véhicule immobilisé sur la chaussée ou ses abords",
+        }
+    texts:
+      fr:
+        type: choice
+        stem: "Après un arrêt d'urgence, vous sortez de la voiture sur la chaussée. Que faites-vous ?"
+        choices:
+          - { text: "Je mets le gilet de haute visibilité", correct: true }
+          - { text: "Rien de particulier", correct: false }
+          - { text: "Je mets le gilet seulement sur autoroute", correct: false }
+        explanation: "Le gilet se porte dès que vous quittez la voiture immobilisée sur la chaussée ou ses abords."
+      en:
+        type: choice
+        stem: "After an emergency stop, you get out of the car on the roadway. What do you do?"
+        choices:
+          - { text: "I put on the high-visibility vest", correct: true }
+          - { text: "Nothing in particular", correct: false }
+          - { text: "I wear the vest on motorways only", correct: false }
+        explanation: "The vest must be worn as soon as you leave the stopped car on the roadway or its edges."
+  - slug: hazard-lights
+    theme: accident
+    weight: 3
+    sources:
+      - {
+          url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F19459",
+          ref: "Service-public.gouv.fr, fiche F19459 : placer le triangle et allumer les feux de détresse",
+        }
+    texts:
+      fr:
+        type: choice
+        stem: "En plus du triangle, comment signalez-vous la voiture immobilisée ?"
+        choices:
+          - { text: "J'allume les feux de détresse", correct: true }
+          - { text: "J'allume les feux de route", correct: false }
+          - { text: "Je klaxonne régulièrement", correct: false }
+        explanation: "Triangle placé et feux de détresse allumés signalent la voiture aux autres conducteurs."
+      en:
+        type: choice
+        stem: "Besides the triangle, how do you signal the stopped car?"
+        choices:
+          - { text: "I switch on the hazard warning lights", correct: true }
+          - { text: "I switch on the high beams", correct: false }
+          - { text: "I sound the horn regularly", correct: false }
+        explanation: "A placed triangle and hazard lights signal the car to other drivers."
+  - slug: triangle-danger
+    theme: accident
+    weight: 2
+    sources:
+      - {
+          url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F19459",
+          ref: "Service-public.gouv.fr, fiche F19459 : pas d'obligation de poser le triangle si cela peut mettre votre vie en danger",
+        }
+    texts:
+      fr:
+        type: choice
+        stem: "Poser le triangle mettrait votre vie en danger. Devez-vous le poser quand même ?"
+        choices:
+          - { text: "Non, vous n'y êtes pas obligé", correct: true }
+          - { text: "Oui, toujours", correct: false }
+          - { text: "Oui, sauf de jour", correct: false }
+        explanation: "Vous n'êtes pas obligé de poser le triangle si cela peut mettre votre vie en danger."
+      en:
+        type: choice
+        stem: "Placing the triangle would put your life at risk. Must you still place it?"
+        choices:
+          - { text: "No, you are not required to", correct: true }
+          - { text: "Yes, always", correct: false }
+          - { text: "Yes, except in daylight", correct: false }
+        explanation: "You are not required to place the triangle if it could endanger your life."
+  - slug: vest-storage
+    theme: vehicle
+    weight: 2
+    sources:
+      - {
+          url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F19459",
+          ref: "Service-public.gouv.fr, fiche F19459 : gilet marqué CE, rangé à portée de main",
+        }
+    texts:
+      fr:
+        type: choice
+        stem: "Où rangez-vous le gilet de haute visibilité ?"
+        choices:
+          - { text: "À portée de main, dans l'habitacle", correct: true }
+          - { text: "Au fond du coffre, sous les bagages", correct: false }
+          - { text: "Chez vous", correct: false }
+        explanation: "Le gilet porte le marquage CE et doit être rangé à portée de main."
+      en:
+        type: choice
+        stem: "Where do you keep the high-visibility vest?"
+        choices:
+          - {
+              text: "Within reach, in the passenger compartment",
+              correct: true,
+            }
+          - {
+              text: "At the bottom of the boot, under the luggage",
+              correct: false,
+            }
+          - { text: "At home", correct: false }
+        explanation: "The vest bears the CE marking and must be kept within reach."
+  - slug: motorway-fog
+    theme: traffic
+    weight: 4
+    lesson: { slug: speed-limits, country: fr }
+    texts:
+      fr:
+        type: choice
+        stem: "Sur autoroute, la visibilité tombe sous 50 mètres. Quelle est la vitesse maximale ?"
+        choices:
+          - { text: "{{rule:speed.low_visibility}}", correct: true }
+          - { text: "{{rule:speed.motorway.wet}}", correct: false }
+          - { text: "80 km/h", correct: false }
+        explanation: "Sous 50 mètres de visibilité, la limite est de {{rule:speed.low_visibility}}, même sur autoroute."
+      en:
+        type: choice
+        stem: "On a motorway, visibility drops below 50 metres. What is the maximum speed?"
+        choices:
+          - { text: "{{rule:speed.low_visibility}}", correct: true }
+          - { text: "{{rule:speed.motorway.wet}}", correct: false }
+          - { text: "80 km/h", correct: false }
+        explanation: "Below 50 metres of visibility, the limit is {{rule:speed.low_visibility}}, even on motorways."
+  - slug: urban-rain
+    theme: traffic
+    weight: 3
+    lesson: { slug: speed-limits, country: fr }
+    sources:
+      - {
+          url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F19460",
+          ref: "Service-public.gouv.fr, fiche F19460 : par temps de pluie, la limite en agglomération reste la même",
+        }
+    texts:
+      fr:
+        type: choice
+        stem: "Il pleut. Quelle est la vitesse maximale en agglomération ?"
+        choices:
+          - {
+              text: "Elle reste de {{rule:speed.urban.default}}",
+              correct: true,
+            }
+          - { text: "Elle baisse à 30 km/h", correct: false }
+          - { text: "Elle baisse à 40 km/h", correct: false }
+        explanation: "La pluie ne change pas la limite en agglomération : {{rule:speed.urban.default}}. Adaptez toutefois votre vitesse."
+      en:
+        type: choice
+        stem: "It is raining. What is the maximum speed in a built-up area?"
+        choices:
+          - { text: "It stays at {{rule:speed.urban.default}}", correct: true }
+          - { text: "It drops to 30 km/h", correct: false }
+          - { text: "It drops to 40 km/h", correct: false }
+        explanation: "Rain does not change the urban limit: {{rule:speed.urban.default}}. Still adapt your speed."
+  - slug: rural-rain
+    theme: traffic
+    weight: 3
+    lesson: { slug: speed-limits, country: fr }
+    sources:
+      - {
+          url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F19460",
+          ref: "Service-public.gouv.fr, fiche F19460 : par temps de pluie, la limite sur route à double sens reste la même",
+        }
+    texts:
+      fr:
+        type: choice
+        stem: "Il pleut. Quelle est la vitesse maximale sur une route à double sens sans séparateur central ?"
+        choices:
+          - {
+              text: "Elle reste de {{rule:speed.rural.default}}",
+              correct: true,
+            }
+          - { text: "Elle baisse à 70 km/h", correct: false }
+          - { text: "Elle baisse à 60 km/h", correct: false }
+        explanation: "Sur ces routes, la limite reste de {{rule:speed.rural.default}} sous la pluie. Adaptez toutefois votre vitesse."
+      en:
+        type: choice
+        stem: "It is raining. What is the maximum speed on a two-way road without a central separator?"
+        choices:
+          - { text: "It stays at {{rule:speed.rural.default}}", correct: true }
+          - { text: "It drops to 70 km/h", correct: false }
+          - { text: "It drops to 60 km/h", correct: false }
+        explanation: "On these roads the limit stays at {{rule:speed.rural.default}} in rain. Still adapt your speed."

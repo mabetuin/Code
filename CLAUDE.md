@@ -22,6 +22,7 @@ Plateforme européenne d'apprentissage du code de la route. Besoin : `docs/cahie
 - `src/design/` : jetons (variables CSS dans `src/app/globals.css`), thèmes, composants communs.
 - `src/env.ts` : seul point de lecture de l'environnement (Zod). Ne jamais lire `process.env` ailleurs.
 - `content/` : contenu de démonstration en YAML, validé par `src/db/content-files.ts` et chargé par `make seed`. Une règle = clé + versions datées sourcées (`content/rules/<pays>.yaml`). Un texte cite une règle par `{{rule:clé}}`, jamais par sa valeur ; le chargeur refuse une clé inconnue, une règle nationale dans le tronc commun et une traduction qui ne cite pas les mêmes règles.
+- Questions : `content/questions/<pays>.yaml`. Une question nationale cite une règle (`{{rule:clé}}` ou `relatedRules`) ou une source officielle, sinon le chargement échoue. Formats d'examen : `content/exam-formats.yaml`, moteur pur dans `src/domains/examens/domain/`.
 - Sources ouvertes : `docs/SOURCES.md`. Légifrance et wetten.overheid.nl bloquent les robots : ne pas contourner.
 - Tests d'intégration sur la base `<nom>_test`, recréée à chaque passage (`tests/integration/global-setup.ts`).
 

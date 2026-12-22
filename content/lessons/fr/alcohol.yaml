@@ -5,6 +5,7 @@ slug: alcohol
 country: fr
 sourceLocale: fr
 position: 2
+theme: driver
 texts:
   fr:
     title: L'alcool au volant en France

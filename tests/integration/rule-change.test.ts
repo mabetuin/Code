@@ -69,13 +69,22 @@ describe("phase 2 exit condition: a dated rule change updates the linked content
       author: "test",
     });
 
-    // Every content citing the rule is listed.
+    // Every content citing the rule is listed: lesson, travel sheet and the
+    // questions that use the value (as answer or as wrong choice).
     expect(
       result.affected.map((a) => `${a.kind}:${a.countryCode}/${a.slug}`),
-    ).toEqual(["lesson:fr/speed-limits", "travel_sheet:fr/travel"]);
+    ).toEqual([
+      "lesson:fr/speed-limits",
+      "travel_sheet:fr/travel",
+      "question:fr/divided-road",
+      "question:fr/motorway-limit",
+      "question:fr/motorway-rain",
+      "question:fr/novice-motorway",
+    ]);
 
-    // Their English translations go back to "to review"; the French source does not.
-    expect(result.translationsSentToReview).toBe(2);
+    // Their English translations (one per content) go back to "to review";
+    // the French sources do not.
+    expect(result.translationsSentToReview).toBe(6);
     const lessonId = await findItemId(db, "lesson", "fr", "speed-limits");
     const versions = await db
       .select()

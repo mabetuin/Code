@@ -90,6 +90,7 @@ export const contentKind = pgEnum("content_kind", [
   "lesson",
   "travel_sheet",
   "sign",
+  "question",
 ]);
 
 export const contentScope = pgEnum("content_scope", ["common", "country"]);
@@ -113,6 +114,8 @@ export const contentItems = pgTable(
     slug: varchar({ length: 120 }).notNull(),
     sourceLocale: varchar({ length: 5 }).notNull(),
     position: integer().notNull().default(0),
+    /** Chapter of the common core (lessons and questions). */
+    theme: varchar({ length: 20 }),
     ...timestamps,
   },
   (t) => [unique().on(t.kind, t.countryCode, t.slug).nullsNotDistinct()],
@@ -182,4 +185,43 @@ export const signCountries = pgTable(
     sourceRef: text().notNull(),
   },
   (t) => [primaryKey({ columns: [t.signItemId, t.countryCode] })],
+);
+
+// ---------------------------------------------------------------- Questions and exams (F02, F04, F05)
+
+export type QuestionSource = { url: string; ref: string };
+
+/** Language-independent facts about a question; its texts are content versions. */
+export const questions = pgTable("questions", {
+  itemId: uuid()
+    .primaryKey()
+    .references(() => contentItems.id),
+  /** Weight in points (2 to 5), used by penalty formats such as Germany's. */
+  weight: integer().notNull(),
+  /** Lesson to read after a wrong answer: national (same country) or common core. */
+  lessonSlug: varchar({ length: 120 }),
+  lessonCountryCode: varchar({ length: 2 }),
+  /** Official texts backing a national question that cites no rule. */
+  sources: jsonb().$type<QuestionSource[]>().notNull().default([]),
+});
+
+/** A country's exam format, dated and sourced like a rule (F05). */
+export const examFormats = pgTable(
+  "exam_formats",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    countryCode: varchar({ length: 2 })
+      .notNull()
+      .references(() => countries.code),
+    config: jsonb().notNull(),
+    sourceUrl: text().notNull(),
+    sourceRef: text().notNull(),
+    sourceConsultedAt: date({ mode: "string" }).notNull(),
+    validFrom: date({ mode: "string" }),
+    validTo: date({ mode: "string" }),
+    status: ruleStatus().notNull().default("draft"),
+    author: varchar({ length: 120 }).notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.countryCode)],
 );

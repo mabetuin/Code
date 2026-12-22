@@ -1,0 +1,564 @@
+# Pays-Bas : 26 questions originales (avec le tronc commun : 50 pour l'examen).
+# Sources : RVV 1990 et Wegenverkeerswet 1994 (dépôt officiel KOOP), rijkswaterstaat.nl.
+# Statut : brouillon, à relire par un expert néerlandais.
+country: nl
+sourceLocale: nl
+questions:
+  - slug: urban-limit
+    theme: traffic
+    weight: 3
+    texts:
+      nl:
+        type: true_false
+        statement: "Binnen de bebouwde kom is de maximumsnelheid voor motorvoertuigen {{rule:speed.urban.default}}."
+        isTrue: true
+        explanation: "Binnen de bebouwde kom geldt voor motorvoertuigen {{rule:speed.urban.default}}, tenzij borden iets anders aangeven."
+      en:
+        type: true_false
+        statement: "In built-up areas, the maximum speed for motor vehicles is {{rule:speed.urban.default}}."
+        isTrue: true
+        explanation: "In built-up areas, {{rule:speed.urban.default}} applies to motor vehicles, unless signs say otherwise."
+  - slug: rural-limit
+    theme: traffic
+    weight: 4
+    texts:
+      nl:
+        type: choice
+        stem: "Wat is buiten de bebouwde kom de maximumsnelheid op een gewone weg (geen autoweg of autosnelweg)?"
+        choices:
+          - { text: "{{rule:speed.rural.default}}", correct: true }
+          - { text: "{{rule:speed.expressway}}", correct: false }
+          - { text: "60 km/h", correct: false }
+        explanation: "Op andere wegen buiten de bebouwde kom geldt {{rule:speed.rural.default}}."
+      en:
+        type: choice
+        stem: "Outside built-up areas, what is the maximum speed on an ordinary road (not an expressway or motorway)?"
+        choices:
+          - { text: "{{rule:speed.rural.default}}", correct: true }
+          - { text: "{{rule:speed.expressway}}", correct: false }
+          - { text: "60 km/h", correct: false }
+        explanation: "On other roads outside built-up areas, {{rule:speed.rural.default}} applies."
+  - slug: expressway
+    theme: traffic
+    weight: 4
+    texts:
+      nl:
+        type: choice
+        stem: "Wat is de maximumsnelheid op een autoweg?"
+        choices:
+          - { text: "{{rule:speed.expressway}}", correct: true }
+          - { text: "{{rule:speed.rural.default}}", correct: false }
+          - { text: "{{rule:speed.motorway.default}}", correct: false }
+        explanation: "Op autowegen geldt {{rule:speed.expressway}}."
+      en:
+        type: choice
+        stem: "What is the maximum speed on an expressway (autoweg)?"
+        choices:
+          - { text: "{{rule:speed.expressway}}", correct: true }
+          - { text: "{{rule:speed.rural.default}}", correct: false }
+          - { text: "{{rule:speed.motorway.default}}", correct: false }
+        explanation: "On expressways, {{rule:speed.expressway}} applies."
+  - slug: motorway-standard
+    theme: traffic
+    weight: 4
+    texts:
+      nl:
+        type: choice
+        stem: "Wat is de wettelijke standaardmaximumsnelheid op een autosnelweg?"
+        choices:
+          - { text: "{{rule:speed.motorway.default}}", correct: true }
+          - { text: "{{rule:speed.expressway}}", correct: false }
+          - { text: "140 km/h", correct: false }
+        explanation: "De standaard is {{rule:speed.motorway.default}}; borden geven vaak een lagere snelheid aan."
+      en:
+        type: choice
+        stem: "What is the standard legal maximum speed on a motorway?"
+        choices:
+          - { text: "{{rule:speed.motorway.default}}", correct: true }
+          - { text: "{{rule:speed.expressway}}", correct: false }
+          - { text: "140 km/h", correct: false }
+        explanation: "The standard is {{rule:speed.motorway.default}}; signs often show a lower speed."
+  - slug: motorway-daytime
+    theme: traffic
+    weight: 3
+    relatedRules: [speed.motorway.default]
+    sources:
+      - {
+          url: "https://www.rijkswaterstaat.nl/wegen/wetten-regels-en-vergunningen/verkeerswetten/maximumsnelheid",
+          ref: "Rijkswaterstaat, pagina Maximumsnelheid",
+        }
+    texts:
+      nl:
+        type: true_false
+        statement: "Op het grootste deel van de snelwegen geldt overdag een lagere maximumsnelheid dan de standaard, aangegeven met borden."
+        isTrue: true
+        explanation: "Volgens Rijkswaterstaat geldt op de meeste snelwegen tussen 06.00 en 19.00 uur een lagere snelheid. Let op de borden."
+      en:
+        type: true_false
+        statement: "On most motorways, a lower daytime limit than the standard applies, shown by signs."
+        isTrue: true
+        explanation: "According to Rijkswaterstaat, most motorways have a lower limit between 06:00 and 19:00. Watch the signs."
+  - slug: alcohol-general
+    theme: driver
+    weight: 5
+    texts:
+      nl:
+        type: choice
+        stem: "Met hoeveel alcohol in het bloed mag een ervaren bestuurder niet meer rijden?"
+        choices:
+          - { text: "Meer dan {{rule:alcohol.blood.general}}", correct: true }
+          - { text: "Meer dan {{rule:alcohol.blood.novice}}", correct: false }
+          - { text: "Meer dan 0,8 mg/ml", correct: false }
+        explanation: "Het is verboden te rijden met meer dan {{rule:alcohol.blood.general}} alcohol in het bloed."
+      en:
+        type: choice
+        stem: "With how much alcohol in the blood may an experienced driver no longer drive?"
+        choices:
+          - { text: "More than {{rule:alcohol.blood.general}}", correct: true }
+          - { text: "More than {{rule:alcohol.blood.novice}}", correct: false }
+          - { text: "More than 0.8 mg/ml", correct: false }
+        explanation: "Driving with more than {{rule:alcohol.blood.general}} of alcohol in the blood is prohibited."
+  - slug: alcohol-novice
+    theme: driver
+    weight: 5
+    texts:
+      nl:
+        type: choice
+        stem: "U bent beginnend bestuurder. Met hoeveel alcohol in het bloed mag u niet meer rijden?"
+        choices:
+          - { text: "Meer dan {{rule:alcohol.blood.novice}}", correct: true }
+          - { text: "Meer dan {{rule:alcohol.blood.general}}", correct: false }
+          - { text: "Meer dan 0,4 mg/ml", correct: false }
+        explanation: "Voor beginnende bestuurders is de grens {{rule:alcohol.blood.novice}}."
+      en:
+        type: choice
+        stem: "You are a novice driver. With how much alcohol in the blood may you no longer drive?"
+        choices:
+          - { text: "More than {{rule:alcohol.blood.novice}}", correct: true }
+          - { text: "More than {{rule:alcohol.blood.general}}", correct: false }
+          - { text: "More than 0.4 mg/ml", correct: false }
+        explanation: "For novice drivers the limit is {{rule:alcohol.blood.novice}}."
+  - slug: novice-same-limit
+    theme: driver
+    weight: 4
+    relatedRules: [alcohol.blood.novice, alcohol.blood.general]
+    texts:
+      nl:
+        type: true_false
+        statement: "Een beginnend bestuurder mag met evenveel alcohol rijden als een ervaren bestuurder."
+        isTrue: false
+        explanation: "Voor beginnende bestuurders geldt een lagere grens: {{rule:alcohol.blood.novice}}."
+      en:
+        type: true_false
+        statement: "A novice driver may drive with as much alcohol as an experienced driver."
+        isTrue: false
+        explanation: "Novice drivers have a lower limit: {{rule:alcohol.blood.novice}}."
+  - slug: keep-right
+    theme: traffic
+    weight: 3
+    sources:
+      - {
+          url: "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml",
+          ref: "RVV 1990, artikel 3, eerste lid",
+        }
+    texts:
+      nl:
+        type: choice
+        stem: "Waar moet u op de weg rijden?"
+        choices:
+          - { text: "Zoveel mogelijk rechts", correct: true }
+          - { text: "In het midden", correct: false }
+          - { text: "Waar het rustigst is", correct: false }
+        explanation: "Bestuurders zijn verplicht zoveel mogelijk rechts te houden."
+      en:
+        type: choice
+        stem: "Where must you drive on the road?"
+        choices:
+          - { text: "As far right as possible", correct: true }
+          - { text: "In the middle", correct: false }
+          - { text: "Wherever it is quietest", correct: false }
+        explanation: "Drivers must keep as far right as possible."
+  - slug: overtake-left
+    theme: traffic
+    weight: 3
+    sources:
+      - {
+          url: "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml",
+          ref: "RVV 1990, artikel 11, eerste lid",
+        }
+    texts:
+      nl:
+        type: true_false
+        statement: "Inhalen gebeurt links."
+        isTrue: true
+        explanation: "Inhalen geschiedt links, met enkele uitzonderingen."
+      en:
+        type: true_false
+        statement: "Overtaking is done on the left."
+        isTrue: true
+        explanation: "Overtaking is done on the left, with a few exceptions."
+  - slug: overtake-right-left-turner
+    theme: traffic
+    weight: 3
+    sources:
+      - {
+          url: "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml",
+          ref: "RVV 1990, artikel 11, tweede lid",
+        }
+    texts:
+      nl:
+        type: true_false
+        statement: "Een bestuurder die links heeft voorgesorteerd en aangeeft links af te slaan, haalt u rechts in."
+        isTrue: true
+        explanation: "Bestuurders die links voorgesorteerd hebben en links willen afslaan, worden rechts ingehaald."
+      en:
+        type: true_false
+        statement: "A driver who has moved to the left lane and signals a left turn is overtaken on the right."
+        isTrue: true
+        explanation: "Drivers positioned to the left and turning left are overtaken on the right."
+  - slug: priority-right
+    theme: traffic
+    weight: 5
+    sources:
+      - {
+          url: "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml",
+          ref: "RVV 1990, artikel 15, eerste lid",
+        }
+    texts:
+      nl:
+        type: choice
+        stem: "Op een kruispunt zonder borden of verkeerslichten: aan wie verleent u voorrang?"
+        choices:
+          - { text: "Aan bestuurders die van rechts komen", correct: true }
+          - { text: "Aan bestuurders die van links komen", correct: false }
+          - { text: "Aan wie het eerst aankomt", correct: false }
+        explanation: "Op kruispunten verlenen bestuurders voorrang aan van rechts komende bestuurders."
+      en:
+        type: choice
+        stem: "At a junction without signs or traffic lights, to whom do you give way?"
+        choices:
+          - { text: "To drivers coming from the right", correct: true }
+          - { text: "To drivers coming from the left", correct: false }
+          - { text: "To whoever arrives first", correct: false }
+        explanation: "At junctions, drivers give way to drivers coming from the right."
+  - slug: unpaved-road
+    theme: traffic
+    weight: 3
+    sources:
+      - {
+          url: "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml",
+          ref: "RVV 1990, artikel 15, tweede lid, onderdeel a",
+        }
+    texts:
+      nl:
+        type: true_false
+        statement: "Op een onverharde weg verleent u voorrang aan bestuurders op een verharde weg."
+        isTrue: true
+        explanation: "Dit is een uitzondering op de regel van voorrang van rechts."
+      en:
+        type: true_false
+        statement: "On an unpaved road, you give way to drivers on a paved road."
+        isTrue: true
+        explanation: "This is an exception to the priority-to-the-right rule."
+  - slug: tram-priority
+    theme: users
+    weight: 4
+    sources:
+      - {
+          url: "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml",
+          ref: "RVV 1990, artikel 15, tweede lid, onderdeel b",
+        }
+    texts:
+      nl:
+        type: true_false
+        statement: "U verleent voorrang aan een tram."
+        isTrue: true
+        explanation: "Bestuurders verlenen voorrang aan bestuurders van een tram."
+      en:
+        type: true_false
+        statement: "You give way to a tram."
+        isTrue: true
+        explanation: "Drivers give way to tram drivers."
+  - slug: left-turn-oncoming
+    theme: traffic
+    weight: 4
+    sources:
+      - {
+          url: "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml",
+          ref: "RVV 1990, artikel 18, tweede lid",
+        }
+    texts:
+      nl:
+        type: choice
+        stem: "U slaat links af. Een tegenligger slaat op hetzelfde kruispunt rechts af. Wie gaat voor?"
+        choices:
+          - { text: "De tegenligger die rechts afslaat", correct: true }
+          - { text: "Ik, omdat ik al op het kruispunt sta", correct: false }
+          - { text: "Wie het snelst rijdt", correct: false }
+        explanation: "Wie links afslaat, laat tegemoetkomende bestuurders die rechts afslaan voorgaan."
+      en:
+        type: choice
+        stem: "You turn left. An oncoming driver turns right at the same junction. Who goes first?"
+        choices:
+          - { text: "The oncoming driver turning right", correct: true }
+          - { text: "Me, because I am already on the junction", correct: false }
+          - { text: "Whoever is faster", correct: false }
+        explanation: "A driver turning left lets oncoming drivers turning right go first."
+  - slug: stop-within-sight
+    theme: road
+    weight: 5
+    sources:
+      - {
+          url: "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml",
+          ref: "RVV 1990, artikel 19",
+        }
+    texts:
+      nl:
+        type: choice
+        stem: "Hoe snel mag u in elk geval rijden?"
+        choices:
+          - {
+              text: "Zo dat ik kan stoppen binnen de afstand die ik kan overzien en die vrij is",
+              correct: true,
+            }
+          - { text: "Altijd precies de maximumsnelheid", correct: false }
+          - { text: "Zo snel als het verkeer om mij heen", correct: false }
+        explanation: "De bestuurder moet zijn voertuig tot stilstand kunnen brengen binnen de afstand die hij kan overzien en die vrij is."
+      en:
+        type: choice
+        stem: "How fast may you drive, in any case?"
+        choices:
+          - {
+              text: "So that I can stop within the distance I can see and that is clear",
+              correct: true,
+            }
+          - { text: "Always exactly at the speed limit", correct: false }
+          - { text: "As fast as the traffic around me", correct: false }
+        explanation: "Drivers must be able to stop within the distance they can see and that is clear."
+  - slug: zebra-crossing
+    theme: users
+    weight: 5
+    sources:
+      - {
+          url: "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml",
+          ref: "RVV 1990, artikel 49, tweede lid",
+        }
+    texts:
+      nl:
+        type: choice
+        stem: "Een voetganger staat kennelijk op het punt om op een zebrapad over te steken. Wat doet u?"
+        choices:
+          - { text: "Ik laat hem voorgaan", correct: true }
+          - {
+              text: "Ik rijd door, hij is nog niet op de rijbaan",
+              correct: false,
+            }
+          - { text: "Ik geef een lichtsignaal en rijd door", correct: false }
+        explanation: "Voetgangers die op een voetgangersoversteekplaats oversteken of op het punt staan dat te doen, laat u voorgaan."
+      en:
+        type: choice
+        stem: "A pedestrian is clearly about to cross at a zebra crossing. What do you do?"
+        choices:
+          - { text: "I let them go first", correct: true }
+          - { text: "I drive on; they are not yet on the road", correct: false }
+          - { text: "I flash my lights and drive on", correct: false }
+        explanation: "You let pedestrians go first when they cross at a zebra crossing or are about to."
+  - slug: blind-pedestrian
+    theme: users
+    weight: 4
+    sources:
+      - {
+          url: "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml",
+          ref: "RVV 1990, artikel 49, eerste lid",
+        }
+    texts:
+      nl:
+        type: true_false
+        statement: "U moet een blinde met een witte stok met rode ringen voor laten gaan."
+        isTrue: true
+        explanation: "Bestuurders moeten blinden met een witte stok met rode ringen en anderen die zich moeilijk voortbewegen voor laten gaan."
+      en:
+        type: true_false
+        statement: "You must let a blind person with a white cane with red rings go first."
+        isTrue: true
+        explanation: "Drivers must let blind people with a red-ringed white cane, and others who move with difficulty, go first."
+  - slug: rear-seatbelt
+    theme: vehicle
+    weight: 3
+    sources:
+      - {
+          url: "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml",
+          ref: "RVV 1990, artikel 59, eerste lid",
+        }
+    texts:
+      nl:
+        type: true_false
+        statement: "Ook passagiers achterin moeten de autogordel gebruiken als die er is."
+        isTrue: true
+        explanation: "Bestuurders en hun passagiers maken gebruik van de voor hen beschikbare autogordel."
+      en:
+        type: true_false
+        statement: "Rear passengers must also use the seat belt if there is one."
+        isTrue: true
+        explanation: "Drivers and their passengers use the seat belt available to them."
+  - slug: child-seat
+    theme: vehicle
+    weight: 4
+    texts:
+      nl:
+        type: choice
+        stem: "Een passagier is jonger dan 18 jaar en kleiner dan {{rule:child_seat.height_limit}}. Wat gebruikt hij?"
+        choices:
+          - {
+              text: "Een geschikt kinderbeveiligingssysteem met keurmerk",
+              correct: true,
+            }
+          - { text: "Alleen de gewone autogordel", correct: false }
+          - { text: "Niets, als de rit kort is", correct: false }
+        explanation: "Passagiers jonger dan 18 jaar en kleiner dan {{rule:child_seat.height_limit}} gebruiken een geschikt kinderbeveiligingssysteem met keurmerk."
+      en:
+        type: choice
+        stem: "A passenger is under 18 and shorter than {{rule:child_seat.height_limit}}. What must they use?"
+        choices:
+          - { text: "A suitable, approved child restraint", correct: true }
+          - { text: "Only the ordinary seat belt", correct: false }
+          - { text: "Nothing, if the trip is short", correct: false }
+        explanation: "Passengers under 18 and shorter than {{rule:child_seat.height_limit}} use a suitable, approved child restraint."
+  - slug: phone-held
+    theme: driver
+    weight: 4
+    sources:
+      - {
+          url: "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml",
+          ref: "RVV 1990, artikel 61a",
+        }
+    texts:
+      nl:
+        type: true_false
+        statement: "Tijdens het rijden mag u een mobiele telefoon vasthouden als u maar kort belt."
+        isTrue: false
+        explanation: "Het is verboden tijdens het rijden een mobiel elektronisch apparaat vast te houden."
+      en:
+        type: true_false
+        statement: "While driving, you may hold a mobile phone as long as the call is short."
+        isTrue: false
+        explanation: "Holding a mobile electronic device while driving is prohibited."
+  - slug: devices
+    theme: driver
+    weight: 3
+    sources:
+      - {
+          url: "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml",
+          ref: "RVV 1990, artikel 61a",
+        }
+    texts:
+      nl:
+        type: choice
+        stem: "Welke apparaten mag u tijdens het rijden niet vasthouden?"
+        choices:
+          - { text: "Een mobiele telefoon", correct: true }
+          - { text: "Een tabletcomputer", correct: true }
+          - { text: "Geen enkel: vasthouden mag altijd", correct: false }
+        explanation: "Onder een mobiel elektronisch apparaat vallen in elk geval een mobiele telefoon, een tablet en een mediaspeler."
+      en:
+        type: choice
+        stem: "Which devices may you not hold while driving?"
+        choices:
+          - { text: "A mobile phone", correct: true }
+          - { text: "A tablet computer", correct: true }
+          - { text: "None: holding is always allowed", correct: false }
+        explanation: "Mobile electronic devices include at least a mobile phone, a tablet and a media player."
+  - slug: sign-b7
+    theme: traffic
+    weight: 5
+    sources:
+      - {
+          url: "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml",
+          ref: "RVV 1990, bijlage 1, B7",
+        }
+    texts:
+      nl:
+        type: choice
+        stem: "Wat betekent bord B7?"
+        choices:
+          - {
+              text: "Stop; verleen voorrang aan bestuurders op de kruisende weg",
+              correct: true,
+            }
+          - { text: "Parkeerverbod", correct: false }
+          - { text: "Einde voorrangsweg", correct: false }
+        explanation: "Bord B7 betekent: stop en verleen voorrang aan bestuurders op de kruisende weg."
+      en:
+        type: choice
+        stem: "What does sign B7 mean?"
+        choices:
+          - {
+              text: "Stop; give way to drivers on the crossing road",
+              correct: true,
+            }
+          - { text: "No parking", correct: false }
+          - { text: "End of priority road", correct: false }
+        explanation: "Sign B7 means: stop and give way to drivers on the crossing road."
+  - slug: sign-b6
+    theme: traffic
+    weight: 4
+    sources:
+      - {
+          url: "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml",
+          ref: "RVV 1990, bijlage 1, B6",
+        }
+    texts:
+      nl:
+        type: true_false
+        statement: "Bord B6 betekent: verleen voorrang aan bestuurders op de kruisende weg."
+        isTrue: true
+        explanation: "B6 is het bord voorrang verlenen (haaientanden horen er vaak bij)."
+      en:
+        type: true_false
+        statement: "Sign B6 means: give way to drivers on the crossing road."
+        isTrue: true
+        explanation: "B6 is the give-way sign."
+  - slug: sign-d1
+    theme: traffic
+    weight: 3
+    sources:
+      - {
+          url: "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml",
+          ref: "RVV 1990, bijlage 1, D1",
+        }
+    texts:
+      nl:
+        type: choice
+        stem: "Wat betekent bord D1?"
+        choices:
+          - { text: "Rotonde; verplichte rijrichting", correct: true }
+          - { text: "Keerpunt", correct: false }
+          - { text: "Einde rotonde", correct: false }
+        explanation: "Bord D1 geeft een rotonde aan met een verplichte rijrichting."
+      en:
+        type: choice
+        stem: "What does sign D1 mean?"
+        choices:
+          - { text: "Roundabout; mandatory direction", correct: true }
+          - { text: "Turning point", correct: false }
+          - { text: "End of roundabout", correct: false }
+        explanation: "Sign D1 shows a roundabout with a mandatory direction."
+  - slug: sign-f1
+    theme: traffic
+    weight: 3
+    sources:
+      - {
+          url: "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0004825/2026-07-01_0/xml/BWBR0004825_2026-07-01_0.xml",
+          ref: "RVV 1990, bijlage 1, F1",
+        }
+    texts:
+      nl:
+        type: true_false
+        statement: "Bord F1 verbiedt motorvoertuigen om elkaar onderling in te halen."
+        isTrue: true
+        explanation: "F1 is het inhaalverbod voor motorvoertuigen."
+      en:
+        type: true_false
+        statement: "Sign F1 forbids motor vehicles to overtake each other."
+        isTrue: true
+        explanation: "F1 is the no-overtaking sign for motor vehicles."

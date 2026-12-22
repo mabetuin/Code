@@ -5,6 +5,7 @@ slug: fatigue
 country: null
 sourceLocale: fr
 position: 2
+theme: driver
 texts:
   fr:
     title: Fatigue et vigilance

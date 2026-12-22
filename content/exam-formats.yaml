@@ -1,0 +1,56 @@
+# Formats d'examen théorique, permis B (F05). Chaque format est daté et sourcé.
+# Durée vide = aucune source officielle ouverte ne la donne : affichée « à confirmer ».
+# Les pondérations allemandes de 2 à 5 points sont fixées par le catalogue officiel pour ses
+# propres questions ; celles des questions de démonstration sont attribuées par Claude.
+# Statut : brouillon, à faire valider par l'autorité de chaque pays (docs/A_VALIDER.md).
+- country: fr
+  validFrom: null
+  sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F33694
+  sourceRef: "Service-public.gouv.fr, fiche F33694 (vérifiée le 27 avril 2026) : 40 questions à choix multiples, 35 réponses justes ou plus ; Code de la route art. R221-3-1 à R221-3-3"
+  sourceConsultedAt: "2026-12-22"
+  format:
+    questionCount: 40
+    questionTypes: [choice]
+    durationMinutes: null
+    pass: { type: min_correct, min: 35 }
+- country: de
+  validFrom: null
+  sourceUrl: https://www.gesetze-im-internet.de/fev_2010/anlage_7.html
+  sourceRef: "Fahrerlaubnis-Verordnung (FeV), Anlage 7, Nr. 1.2.2 und 1.2.3 (Ersterwerb Klasse B: 30 Fragen, 110 Punkte, 10 Fehlerpunkte, es sei denn zwei Fragen mit Wertigkeit 5 falsch)"
+  sourceConsultedAt: "2026-12-22"
+  format:
+    questionCount: 30
+    questionTypes: [choice]
+    durationMinutes: null
+    totalPoints: 110
+    pass: { type: max_penalty, max: 10, failIfWrong: { weight: 5, count: 2 } }
+- country: es
+  validFrom: null
+  sourceUrl: https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481
+  sourceRef: "Reglamento General de Conductores (RD 818/2009), anexo VI, B) 1 a 3: prueba común de 30 a 50 preguntas, 1 minuto por pregunta, errores no superiores al 10 % (entero inmediato superior)"
+  sourceConsultedAt: "2026-12-22"
+  format:
+    questionCount: 30
+    questionTypes: [choice]
+    durationMinutes: 30
+    pass: { type: max_error_percent, percent: 10 }
+- country: it
+  validFrom: null
+  sourceUrl: https://www.regione.fvg.it/rafvg/cms/RAFVG/infrastrutture-lavori-pubblici/motorizzazione-civile/FOGLIA20/
+  sourceRef: "Regione Friuli Venezia Giulia, Motorizzazione civile: esame di 30 domande a risposta vero o falso, al massimo 3 errori, durata 20 minuti"
+  sourceConsultedAt: "2026-12-22"
+  format:
+    questionCount: 30
+    questionTypes: [true_false]
+    durationMinutes: 20
+    pass: { type: max_errors, max: 3 }
+- country: nl
+  validFrom: "2025-04-07"
+  sourceUrl: https://www.cbr.nl/nl/over-het-cbr/over/laatste-nieuws/nieuws/vernieuwd-theorie-examen-b-rijbewijs-vanaf-7-april
+  sourceRef: 'CBR, "Vernieuwd theorie-examen B-rijbewijs vanaf 7 april": 50 vragen in één geheel, geslaagd met minstens 44 goed binnen 30 minuten'
+  sourceConsultedAt: "2026-12-22"
+  format:
+    questionCount: 50
+    questionTypes: [choice, true_false]
+    durationMinutes: 30
+    pass: { type: min_correct, min: 44 }

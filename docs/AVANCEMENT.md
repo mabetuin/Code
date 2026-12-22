@@ -4,14 +4,37 @@
 | -------------------------- | -------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | 0. Cadrage                 | Validée                                | 2026-12-21 | Voir `CADRAGE.md` (§7 : décisions Q1 à Q6) et `DECISIONS.md`                                                                                   |
 | 1. Socle                   | Validée                                | 2026-12-21 | `make up` affiche l'accueil dans les six langues ; CI verte sur GitHub                                                                         |
-| 2. Règles et contenus      | **Terminée, en attente de validation** | 2026-12-22 | Condition de fin atteinte : un changement de règle daté modifie les contenus liés (`tests/integration/rule-change.test.ts`). Détail ci-dessous |
-| 3. Entraînement et examens | Non commencée                          |            |                                                                                                                                                |
+| 2. Règles et contenus      | Validée                                | 2026-12-22 | Un changement de règle daté modifie les contenus liés ; CI verte                                                                               |
+| 3. Entraînement et examens | **Terminée, en attente de validation** | 2026-12-22 | Condition de fin atteinte : les cinq barèmes passent leurs tests aux limites (`src/domains/examens/domain/scoring.test.ts`). Détail ci-dessous |
 | 4. Simulation et jeu       | Non commencée                          |            |                                                                                                                                                |
 | 5. Comptes et hors ligne   | Non commencée                          |            |                                                                                                                                                |
 | 6. Back-office             | Non commencée                          |            |                                                                                                                                                |
 | 7. Publicité               | Non commencée                          |            |                                                                                                                                                |
 | 8. Exploitation            | Non commencée                          |            |                                                                                                                                                |
 | 9. Recette                 | Non commencée                          |            |                                                                                                                                                |
+
+## Phase 3 – Entraînement et examens
+
+### Ce qui marche (vérifié)
+
+- **Barèmes (condition de fin)** : un moteur pur couvre les trois logiques du cahier, testé sur les cinq formats réels lus dans `content/exam-formats.yaml`, à leurs limites exactes : France 35/34 justes, Pays-Bas 44/43, Espagne et Italie 3/4 erreurs (avec l'arrondi espagnol : 3 erreurs sur 30, 4 sur 35, 5 sur 50), Allemagne 10/11 points et échec à 10 points quand ce sont deux questions à 5 points. Couverture de `examens` ≥ 80 %.
+- **Formats d'examen datés et sourcés** : France (F33694), Allemagne (FeV Anlage 7), Espagne (Reglamento General de Conductores), Italie (Région Frioul-Vénétie Julienne), Pays-Bas (CBR, format du 7 avril 2025). Durées de la France et de l'Allemagne introuvables dans les sources ouvertes : « durée à confirmer », sans minuterie.
+- **F05** Examen blanc conforme : nombre de questions, types (vrai/faux en Italie), barème, minuterie quand la durée est sourcée, confirmation avant de terminer, résultat avec ses motifs, corrections. Assemblage vérifié pour les cinq pays, Allemagne à 110 points exactement. Aucun élément de jeu ni publicité (testé).
+- **F04** Entraînement par thème (les huit chapitres) : correction immédiate, explication, lien vers la leçon.
+- **F06** Révision espacée des erreurs (Leitner, 1/3/7/14 jours), sans compte : stockée dans le navigateur.
+- **F02** Test de positionnement de 20 questions réparties sur les thèmes, parcours proposé avec sa règle (80 %).
+- **Questions de démonstration** : 166 questions originales (24 tronc commun, 40 France, 40 Allemagne, 14 Espagne, 22 Italie, 26 Pays-Bas). Chaque question nationale s'appuie sur une règle citée par sa clé ou sur un texte officiel ; le chargeur refuse sinon. 21 nouvelles règles sourcées (56 au total), pour qu'aucune question ne recopie une valeur.
+- `make check` : 140 tests, sans avertissement. `make e2e` : 90 tests, dont 15 écrans × 2 largeurs × 2 thèmes, plus l'examen en cours, le rapport d'examen et la correction, sans violation axe-core.
+
+### Ce qui manque ou reste partiel
+
+- **Durées de l'examen** en France et en Allemagne : non sourcées, donc pas de minuterie.
+- **Pondérations allemandes** de 2 à 5 points attribuées par Claude, pas celles du catalogue officiel (droits).
+- **Notation** des questions à plusieurs réponses : tout ou rien, faute de source sur une notation partielle (D37).
+- **Questions du tronc commun** en français et en anglais seulement : en néerlandais, allemand, espagnol ou italien, elles s'affichent en anglais, avec une mention.
+- **Progression** (révision, positionnement) gardée dans le navigateur uniquement, jusqu'aux comptes de la phase 5. Les résultats d'examen ne sont pas conservés.
+- **Questions avec images ou vidéos** : aucune pour l'instant (les situations animées viendront avec la simulation, phase 4).
+- Les formats d'examen, comme les règles, ne sont chargés qu'une fois : une base de développement déjà chargée garde l'ancienne ponctuation de quelques références de source (corrigée dans le fichier, visible après `docker compose down -v`, qui efface les données locales).
 
 ## Phase 2 – Règles et contenus
 

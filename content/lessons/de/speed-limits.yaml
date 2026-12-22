@@ -5,6 +5,7 @@ slug: speed-limits
 country: de
 sourceLocale: de
 position: 1
+theme: traffic
 texts:
   de:
     title: Geschwindigkeit in Deutschland

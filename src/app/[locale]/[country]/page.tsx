@@ -35,6 +35,18 @@ export default async function CountryPage({
   const endonym = countryEndonym(country);
 
   const more = [
+    {
+      href: `/${country}/practice`,
+      label: t("practice"),
+      hint: t("practiceHint"),
+    },
+    { href: `/${country}/exam`, label: t("exam"), hint: t("examHint") },
+    {
+      href: `/${country}/placement`,
+      label: t("placement"),
+      hint: t("placementHint"),
+    },
+    { href: `/${country}/review`, label: t("review"), hint: t("reviewHint") },
     { href: `/${country}/travel`, label: t("travel"), hint: t("travelHint") },
     {
       href: `/compare?a=${country}`,

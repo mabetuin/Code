@@ -1,0 +1,372 @@
+# Italie : 22 affirmations vrai/faux originales (avec les 8 du tronc commun : 30 pour l'examen).
+# Statut : brouillon, à relire par un expert italien.
+country: it
+sourceLocale: it
+questions:
+  - slug: urban-limit
+    theme: traffic
+    weight: 3
+    texts:
+      it:
+        type: true_false
+        statement: "Nei centri abitati il limite generale di velocità è {{rule:speed.urban.default}}."
+        isTrue: true
+        explanation: "Il limite nei centri abitati è {{rule:speed.urban.default}}, salvo segnali che lo modifichino."
+      en:
+        type: true_false
+        statement: "In built-up areas, the general speed limit is {{rule:speed.urban.default}}."
+        isTrue: true
+        explanation: "The limit in built-up areas is {{rule:speed.urban.default}}, unless signs change it."
+  - slug: urban-raised
+    theme: traffic
+    weight: 3
+    relatedRules: [speed.urban.default]
+    texts:
+      it:
+        type: true_false
+        statement: "Su strade urbane adatte il limite può essere elevato, ma solo con appositi segnali."
+        isTrue: true
+        explanation: "Il limite urbano può essere elevato su strade adatte, previa installazione degli appositi segnali."
+      en:
+        type: true_false
+        statement: "On suitable urban roads the limit can be raised, but only with specific signs."
+        isTrue: true
+        explanation: "The urban limit may be raised on suitable roads, once the specific signs are installed."
+  - slug: secondary-road
+    theme: traffic
+    weight: 3
+    texts:
+      it:
+        type: true_false
+        statement: "Sulle strade extraurbane secondarie il limite è {{rule:speed.rural.default}}."
+        isTrue: true
+        explanation: "Per le strade extraurbane secondarie e locali il limite è {{rule:speed.rural.default}}."
+      en:
+        type: true_false
+        statement: "On secondary extra-urban roads the limit is {{rule:speed.rural.default}}."
+        isTrue: true
+        explanation: "On secondary and local extra-urban roads the limit is {{rule:speed.rural.default}}."
+  - slug: main-road
+    theme: traffic
+    weight: 3
+    texts:
+      it:
+        type: true_false
+        statement: "Sulle strade extraurbane principali il limite è {{rule:speed.rural.main_road}}."
+        isTrue: true
+        explanation: "Il limite sulle strade extraurbane principali è {{rule:speed.rural.main_road}}."
+      en:
+        type: true_false
+        statement: "On main extra-urban roads the limit is {{rule:speed.rural.main_road}}."
+        isTrue: true
+        explanation: "The limit on main extra-urban roads is {{rule:speed.rural.main_road}}."
+  - slug: motorway-limit
+    theme: traffic
+    weight: 3
+    texts:
+      it:
+        type: true_false
+        statement: "In autostrada il limite generale è {{rule:speed.motorway.default}}."
+        isTrue: true
+        explanation: "Il limite generale in autostrada è {{rule:speed.motorway.default}}."
+      en:
+        type: true_false
+        statement: "On motorways the general limit is {{rule:speed.motorway.default}}."
+        isTrue: true
+        explanation: "The general motorway limit is {{rule:speed.motorway.default}}."
+  - slug: motorway-rain
+    theme: traffic
+    weight: 4
+    texts:
+      it:
+        type: true_false
+        statement: "In caso di precipitazioni, in autostrada il limite è {{rule:speed.motorway.wet}}."
+        isTrue: true
+        explanation: "Con precipitazioni atmosferiche di qualsiasi natura il limite in autostrada è {{rule:speed.motorway.wet}}."
+      en:
+        type: true_false
+        statement: "In rain or other precipitation, the motorway limit is {{rule:speed.motorway.wet}}."
+        isTrue: true
+        explanation: "With precipitation of any kind, the motorway limit is {{rule:speed.motorway.wet}}."
+  - slug: motorway-any-weather
+    theme: traffic
+    weight: 4
+    relatedRules: [speed.motorway.default, speed.motorway.wet]
+    texts:
+      it:
+        type: true_false
+        statement: "In autostrada il limite è sempre lo stesso, qualunque sia il tempo."
+        isTrue: false
+        explanation: "Con precipitazioni il limite scende a {{rule:speed.motorway.wet}}."
+      en:
+        type: true_false
+        statement: "On motorways the limit is always the same, whatever the weather."
+        isTrue: false
+        explanation: "With precipitation the limit drops to {{rule:speed.motorway.wet}}."
+  - slug: alcohol-limit
+    theme: driver
+    weight: 5
+    texts:
+      it:
+        type: true_false
+        statement: "Oltre un tasso alcolemico di {{rule:alcohol.blood.general}} il conducente è considerato in stato di ebbrezza."
+        isTrue: true
+        explanation: "Superato {{rule:alcohol.blood.general}}, si applicano le sanzioni per guida in stato di ebbrezza."
+      en:
+        type: true_false
+        statement: "Above a blood alcohol level of {{rule:alcohol.blood.general}}, the driver is considered intoxicated."
+        isTrue: true
+        explanation: "Above {{rule:alcohol.blood.general}}, the penalties for drink-driving apply."
+  - slug: novice-one-glass
+    theme: driver
+    weight: 5
+    relatedRules: [alcohol.blood.novice]
+    texts:
+      it:
+        type: true_false
+        statement: "Un neopatentato da meno di tre anni può guidare dopo aver bevuto un solo bicchiere di vino."
+        isTrue: false
+        explanation: "Nei primi tre anni dalla patente B è vietato guidare dopo aver assunto bevande alcoliche."
+      en:
+        type: true_false
+        statement: "A driver with a licence less than three years old may drive after a single glass of wine."
+        isTrue: false
+        explanation: "During the first three years of the B licence, driving after drinking alcohol is prohibited."
+  - slug: under-21
+    theme: driver
+    weight: 4
+    texts:
+      it:
+        type: true_false
+        statement: "Per i conducenti con meno di 21 anni guidare dopo aver bevuto alcol è {{rule:alcohol.blood.novice}}."
+        isTrue: true
+        explanation: "Il divieto vale per i conducenti di età inferiore a ventuno anni."
+      en:
+        type: true_false
+        statement: "For drivers under 21, driving after drinking alcohol is {{rule:alcohol.blood.novice}}."
+        isTrue: true
+        explanation: "The ban applies to drivers under twenty-one."
+  - slug: novice-three-years
+    theme: driver
+    weight: 3
+    relatedRules: [alcohol.blood.novice]
+    texts:
+      it:
+        type: true_false
+        statement: "Il divieto di bere alcol prima di guidare vale nei primi tre anni dal conseguimento della patente B."
+        isTrue: true
+        explanation: "L'articolo 186-bis vieta di guidare dopo aver bevuto nei primi tre anni di patente B."
+      en:
+        type: true_false
+        statement: "The ban on drinking before driving applies during the first three years after obtaining the B licence."
+        isTrue: true
+        explanation: "Article 186-bis prohibits driving after drinking during the first three years of the B licence."
+  - slug: stop-line
+    theme: traffic
+    weight: 5
+    sources:
+      - {
+          url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1992-12-16;495~art107",
+          ref: "Regolamento del Codice della strada, art. 107, comma 1",
+        }
+    texts:
+      it:
+        type: true_false
+        statement: "Il segnale FERMARSI E DARE PRECEDENZA obbliga a fermarsi in corrispondenza della striscia di arresto."
+        isTrue: true
+        explanation: "Bisogna fermarsi alla striscia di arresto e dare la precedenza prima di inoltrarsi nell'incrocio."
+      en:
+        type: true_false
+        statement: "The STOP AND GIVE WAY sign requires stopping at the stop line."
+        isTrue: true
+        explanation: "You must stop at the stop line and give way before entering the junction."
+  - slug: stop-slow-down
+    theme: traffic
+    weight: 5
+    sources:
+      - {
+          url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1992-12-16;495~art107",
+          ref: "Regolamento del Codice della strada, art. 107, comma 1",
+        }
+    texts:
+      it:
+        type: true_false
+        statement: "Al segnale FERMARSI E DARE PRECEDENZA basta rallentare se la strada sembra libera."
+        isTrue: false
+        explanation: "Il segnale impone di fermarsi sempre alla striscia di arresto."
+      en:
+        type: true_false
+        statement: "At the STOP AND GIVE WAY sign, slowing down is enough if the road looks clear."
+        isTrue: false
+        explanation: "The sign always requires stopping at the stop line."
+  - slug: give-way
+    theme: traffic
+    weight: 4
+    sources:
+      - {
+          url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1992-12-16;495~art106",
+          ref: "Regolamento del Codice della strada, art. 106, comma 1",
+        }
+    texts:
+      it:
+        type: true_false
+        statement: "Il segnale DARE PRECEDENZA obbliga a dare la precedenza ai veicoli che circolano nei due sensi sulla strada in cui ci si immette."
+        isTrue: true
+        explanation: "Il segnale si usa sul ramo che non gode del diritto di precedenza."
+      en:
+        type: true_false
+        statement: "The GIVE WAY sign requires giving way to vehicles travelling in both directions on the road you are entering."
+        isTrue: true
+        explanation: "The sign is placed on the branch without priority."
+  - slug: no-entry
+    theme: traffic
+    weight: 3
+    sources:
+      - {
+          url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1992-12-16;495~art116",
+          ref: "Regolamento del Codice della strada, art. 116, lettera b)",
+        }
+    texts:
+      it:
+        type: true_false
+        statement: "Il segnale SENSO VIETATO indica che non si può entrare in quel senso di marcia."
+        isTrue: true
+        explanation: "Il segnale SENSO VIETATO (fig. II.47) fa parte dei segnali di divieto."
+      en:
+        type: true_false
+        statement: "The NO ENTRY sign means you may not enter in that direction."
+        isTrue: true
+        explanation: "The NO ENTRY sign (fig. II.47) is one of the prohibition signs."
+  - slug: no-overtaking
+    theme: traffic
+    weight: 3
+    sources:
+      - {
+          url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1992-12-16;495~art116",
+          ref: "Regolamento del Codice della strada, art. 116, lettera c)",
+        }
+    texts:
+      it:
+        type: true_false
+        statement: "Il segnale DIVIETO DI SORPASSO vieta di sorpassare i veicoli a motore, eccetto i ciclomotori e i motocicli."
+        isTrue: true
+        explanation: "Il divieto riguarda i veicoli a motore, con l'eccezione di ciclomotori e motocicli."
+      en:
+        type: true_false
+        statement: "The NO OVERTAKING sign forbids overtaking motor vehicles, except mopeds and motorcycles."
+        isTrue: true
+        explanation: "The ban covers motor vehicles, except mopeds and motorcycles."
+  - slug: no-overtaking-mopeds
+    theme: traffic
+    weight: 3
+    sources:
+      - {
+          url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1992-12-16;495~art116",
+          ref: "Regolamento del Codice della strada, art. 116, lettera c)",
+        }
+    texts:
+      it:
+        type: true_false
+        statement: "Il segnale DIVIETO DI SORPASSO vieta anche di sorpassare i ciclomotori."
+        isTrue: false
+        explanation: "Ciclomotori e motocicli sono esclusi dal divieto."
+      en:
+        type: true_false
+        statement: "The NO OVERTAKING sign also forbids overtaking mopeds."
+        isTrue: false
+        explanation: "Mopeds and motorcycles are excluded from the ban."
+  - slug: speed-sign
+    theme: traffic
+    weight: 3
+    sources:
+      - {
+          url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1992-12-16;495~art116",
+          ref: "Regolamento del Codice della strada, art. 116, lettera e)",
+        }
+    texts:
+      it:
+        type: true_false
+        statement: "Il segnale LIMITE MASSIMO DI VELOCITÀ indica la velocità massima in chilometri orari sul tratto di strada interessato."
+        isTrue: true
+        explanation: "Restano valide le regole di comportamento dell'articolo 142 e i limiti inferiori per alcune categorie di veicoli."
+      en:
+        type: true_false
+        statement: "The MAXIMUM SPEED sign shows the maximum speed in kilometres per hour on that stretch of road."
+        isTrue: true
+        explanation: "The rules of article 142 and lower limits for some vehicle categories still apply."
+  - slug: roundabout
+    theme: traffic
+    weight: 3
+    sources:
+      - {
+          url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1992-12-16;495~art122",
+          ref: "Regolamento del Codice della strada, art. 122, comma 6",
+        }
+    texts:
+      it:
+        type: true_false
+        statement: "Il segnale di ROTATORIA obbliga a circolare secondo il verso indicato dalle frecce."
+        isTrue: true
+        explanation: "Si colloca sulla soglia dell'area in cui si svolge la circolazione rotatoria."
+      en:
+        type: true_false
+        statement: "The ROUNDABOUT sign requires driving in the direction shown by the arrows."
+        isTrue: true
+        explanation: "It is placed at the entrance of the roundabout area."
+  - slug: roundabout-warning
+    theme: traffic
+    weight: 2
+    sources:
+      - {
+          url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1992-12-16;495~art122",
+          ref: "Regolamento del Codice della strada, art. 122, comma 6",
+        }
+    texts:
+      it:
+        type: true_false
+        statement: "Sulle strade extraurbane il segnale di ROTATORIA è sempre preceduto da un segnale di preavviso."
+        isTrue: true
+        explanation: "Sulle strade extraurbane lo precede il segnale PREAVVISO DI CIRCOLAZIONE ROTATORIA (fig. II.27)."
+      en:
+        type: true_false
+        statement: "On extra-urban roads, the ROUNDABOUT sign is always preceded by an advance warning sign."
+        isTrue: true
+        explanation: "On extra-urban roads it is preceded by the ROUNDABOUT AHEAD sign (fig. II.27)."
+  - slug: horn-ban
+    theme: environment
+    weight: 2
+    sources:
+      - {
+          url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1992-12-16;495~art116",
+          ref: "Regolamento del Codice della strada, art. 116, lettera f)",
+        }
+    texts:
+      it:
+        type: true_false
+        statement: "Il segnale DIVIETO DI SEGNALAZIONI ACUSTICHE vieta il clacson anche in caso di pericolo immediato."
+        isTrue: false
+        explanation: "Il divieto vale salvo in caso di pericolo immediato."
+      en:
+        type: true_false
+        statement: "The NO HORN sign forbids using the horn even in immediate danger."
+        isTrue: false
+        explanation: "The ban applies except in case of immediate danger."
+  - slug: minimum-distance
+    theme: road
+    weight: 3
+    sources:
+      - {
+          url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1992-12-16;495~art116",
+          ref: "Regolamento del Codice della strada, art. 116, lettera d)",
+        }
+    texts:
+      it:
+        type: true_false
+        statement: "Il segnale DISTANZIAMENTO MINIMO OBBLIGATORIO vieta di seguire il veicolo che precede a una distanza inferiore a quella indicata sul segnale."
+        isTrue: true
+        explanation: "La distanza minima, in metri, è indicata sul segnale."
+      en:
+        type: true_false
+        statement: "The MINIMUM DISTANCE sign forbids following the vehicle ahead closer than the distance shown on it."
+        isTrue: true
+        explanation: "The minimum distance, in metres, is shown on the sign."

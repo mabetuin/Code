@@ -80,3 +80,139 @@ rules:
         note:
           fr: Permis probatoire, conduite accompagnée ou permis limité aux véhicules avec éthylotest anti-démarrage. Interdit à partir de ce taux, soit 0,10 mg par litre d'air expiré.
           en: Probationary licence, accompanied driving, or licence limited to vehicles with an alcohol interlock. Prohibited from this level, i.e. 0.10 mg per litre of exhaled air.
+  - key: speed.novice.motorway
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 110 }
+        sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F19460
+        sourceRef: "Service-public.gouv.fr, fiche F19460 (vérifiée le 29 décembre 2025), colonne « Jeune conducteur (permis probatoire) », ligne « Autoroute »"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: speed.novice.divided
+    unit: km/h
+    versions:
+      - value: { kind: number, value: 100 }
+        sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F19460
+        sourceRef: "Service-public.gouv.fr, fiche F19460 (vérifiée le 29 décembre 2025), colonne « Jeune conducteur », ligne « Route à 2 chaussées séparées par 1 terre-plein central »"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: equipment.triangle_distance
+    unit: m
+    versions:
+      - value: { kind: number, value: 30 }
+        sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F19459
+        sourceRef: "Service-public.gouv.fr, fiche F19459 « Équipements obligatoires en voiture » (vérifiée le 2 novembre 2026), d'après le Code de la route art. R416-17 à R416-20 : triangle à 30 mètres ou plus"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: licence.points.max
+    unit: null
+    versions:
+      - value: { kind: number, value: 12 }
+        sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F31551
+        sourceRef: "Service-public.gouv.fr, fiche F31551 « Barème des points retirés par infraction » (vérifiée le 27 février 2026), définition du permis probatoire : le capital augmente jusqu'à 12 points"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: licence.probation.initial_points
+    unit: null
+    versions:
+      - value: { kind: number, value: 6 }
+        sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F31551
+        sourceRef: "Service-public.gouv.fr, fiche F31551 « Barème des points retirés par infraction » (vérifiée le 27 février 2026), définition du permis probatoire : capital initial de 6 points"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: points.alcohol
+    unit: null
+    versions:
+      - value: { kind: number, value: 6 }
+        sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F31551
+        sourceRef: "Service-public.gouv.fr, fiche F31551 « Barème des points retirés par infraction » (vérifiée le 27 février 2026), ligne « conduite sous influence de l'alcool »"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: points.seatbelt
+    unit: null
+    versions:
+      - value: { kind: number, value: 3 }
+        sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F31551
+        sourceRef: "Service-public.gouv.fr, fiche F31551 « Barème des points retirés par infraction » (vérifiée le 27 février 2026), ligne « port de la ceinture de sécurité »"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: points.phone
+    unit: null
+    versions:
+      - value: { kind: number, value: 3 }
+        sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F31551
+        sourceRef: "Service-public.gouv.fr, fiche F31551 « Barème des points retirés par infraction » (vérifiée le 27 février 2026), ligne « usage d'un téléphone tenu en main en conduisant »"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: points.safe_distance
+    unit: null
+    versions:
+      - value: { kind: number, value: 3 }
+        sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F31551
+        sourceRef: "Service-public.gouv.fr, fiche F31551 « Barème des points retirés par infraction » (vérifiée le 27 février 2026), ligne « non-respect des distances de sécurité »"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: points.red_light
+    unit: null
+    versions:
+      - value: { kind: number, value: 4 }
+        sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F31551
+        sourceRef: "Service-public.gouv.fr, fiche F31551 « Barème des points retirés par infraction » (vérifiée le 27 février 2026), ligne « ne pas s'arrêter à un feu rouge »"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: points.stop
+    unit: null
+    versions:
+      - value: { kind: number, value: 4 }
+        sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F31551
+        sourceRef: "Service-public.gouv.fr, fiche F31551 « Barème des points retirés par infraction » (vérifiée le 27 février 2026), ligne « non-respect de l'arrêt au stop »"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: points.priority
+    unit: null
+    versions:
+      - value: { kind: number, value: 4 }
+        sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F31551
+        sourceRef: "Service-public.gouv.fr, fiche F31551 « Barème des points retirés par infraction » (vérifiée le 27 février 2026), ligne « refus de priorité »"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: points.pedestrian
+    unit: null
+    versions:
+      - value: { kind: number, value: 6 }
+        sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F31551
+        sourceRef: "Service-public.gouv.fr, fiche F31551 « Barème des points retirés par infraction » (vérifiée le 27 février 2026), ligne « ne pas céder le passage au piéton s'engageant dans la traversée »"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: points.no_entry
+    unit: null
+    versions:
+      - value: { kind: number, value: 4 }
+        sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F31551
+        sourceRef: "Service-public.gouv.fr, fiche F31551 « Barème des points retirés par infraction » (vérifiée le 27 février 2026), ligne « circuler en sens interdit »"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: points.solid_line
+    unit: null
+    versions:
+      - value: { kind: number, value: 3 }
+        sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F31551
+        sourceRef: "Service-public.gouv.fr, fiche F31551 « Barème des points retirés par infraction » (vérifiée le 27 février 2026), ligne « franchissement de ligne continue »"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: points.hard_shoulder
+    unit: null
+    versions:
+      - value: { kind: number, value: 3 }
+        sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F31551
+        sourceRef: "Service-public.gouv.fr, fiche F31551 « Barème des points retirés par infraction » (vérifiée le 27 février 2026), ligne « circulation sur bande d'arrêt d'urgence »"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null
+  - key: points.no_signal
+    unit: null
+    versions:
+      - value: { kind: number, value: 3 }
+        sourceUrl: https://www.service-public.gouv.fr/particuliers/vosdroits/F31551
+        sourceRef: "Service-public.gouv.fr, fiche F31551 « Barème des points retirés par infraction » (vérifiée le 27 février 2026), ligne « changement de direction sans avertissement préalable »"
+        sourceConsultedAt: "2026-12-22"
+        validFrom: null

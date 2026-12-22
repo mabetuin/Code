@@ -6,6 +6,7 @@ slug: speed-limits
 country: fr
 sourceLocale: fr
 position: 1
+theme: traffic
 texts:
   fr:
     title: Les limitations de vitesse en France

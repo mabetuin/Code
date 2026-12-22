@@ -15,6 +15,13 @@
       "when": 1797895924962,
       "tag": "0001_rules_and_contents",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797898617577,
+      "tag": "0002_questions_and_exams",
+      "breakpoints": true
     }
   ]
 }

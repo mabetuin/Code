@@ -2,7 +2,7 @@
 
 Plateforme web pour apprendre le code de la route de chaque État membre de l'Union européenne, dans une langue choisie indépendamment du pays. La V1 couvre la France, l'Allemagne, l'Espagne, l'Italie et les Pays-Bas, en six langues d'interface (français, anglais, allemand, espagnol, italien, néerlandais).
 
-> **État : phase 2 (règles et contenus) terminée.** Leçons, fiches voyageur, comparaison de deux pays et recherche de panneaux fonctionnent sur un contenu de démonstration : 35 règles sourcées, 7 leçons, 5 fiches, 6 panneaux. L'entraînement, l'examen blanc et la simulation arrivent dans les phases suivantes (voir [docs/AVANCEMENT.md](docs/AVANCEMENT.md)). Tout contenu affiché est une **démonstration non validée** par un expert.
+> **État : phase 3 (entraînement et examens) terminée.** Leçons, fiches voyageur, comparaison, panneaux, entraînement par thème, test de positionnement, révision des erreurs et examen blanc au format de chacun des cinq pays fonctionnent sur un contenu de démonstration : 56 règles sourcées, 7 leçons, 166 questions. La simulation arrive en phase 4 (voir [docs/AVANCEMENT.md](docs/AVANCEMENT.md)). Tout contenu affiché est une **démonstration non validée** par un expert.
 
 Le besoin est décrit dans [docs/cahier-des-charges.md](docs/cahier-des-charges.md), le plan dans [docs/CADRAGE.md](docs/CADRAGE.md).
 

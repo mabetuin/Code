@@ -42,7 +42,7 @@ export function BackLink({
 }
 
 export const primaryButton =
-  "inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-5 text-lg font-semibold text-on-accent";
+  "inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-5 text-lg font-semibold text-on-accent disabled:cursor-not-allowed disabled:opacity-60";
 
 export const secondaryButton =
   "inline-flex min-h-11 items-center rounded-lg border border-line px-4 font-medium hover:bg-surface";
