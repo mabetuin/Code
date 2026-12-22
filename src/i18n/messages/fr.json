@@ -458,5 +458,27 @@
     "answer": "Réponse de l'équipe",
     "noAnswer": "Pas encore de réponse. Revenez plus tard sur ce lien.",
     "unknown": "Ce lien de suivi ne correspond à aucun signalement."
+  },
+  "ads": {
+    "label": "Publicité",
+    "report": "Signaler cette annonce",
+    "choices": "Gérer mes choix publicitaires",
+    "title": "Signaler une annonce",
+    "intro": "Une annonce vous semble interdite, trompeuse ou déplacée sur un site d'apprentissage ? Dites-le-nous. Ni compte ni adresse ne sont demandés.",
+    "page": "Page de l'annonce",
+    "reason": "Ce qui ne va pas",
+    "reasons": {
+      "blocked_category": "Catégorie exclue (alcool, jeux d'argent, tabac, crédit rapide, détecteurs de radars, vente de permis)",
+      "misleading": "Annonce trompeuse",
+      "inappropriate": "Inappropriée pour des élèves",
+      "looks_like_content": "Se confond avec le contenu du site",
+      "other": "Autre"
+    },
+    "message": "Précisions (facultatif)",
+    "messageHint": "1 000 caractères au plus. N'écrivez pas de données personnelles.",
+    "send": "Envoyer le signalement",
+    "sent": "Merci, votre signalement est enregistré.",
+    "tooMany": "Trop de signalements envoyés depuis votre connexion. Réessayez dans une heure.",
+    "error": "Le signalement n'a pas pu être envoyé. Réessayez."
   }
 }

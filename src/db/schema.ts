@@ -467,6 +467,67 @@ export const reportSalts = pgTable("report_salts", {
   salt: varchar({ length: 64 }).notNull(),
 });
 
+// ---------------------------------------------------------------- Advertising (F37 to F41)
+
+export const adProvider = pgEnum("ad_provider", ["none", "adsense"]);
+export const adCmp = pgEnum("ad_cmp", ["none", "tcf"]);
+
+/** One row (id 1), read on every request: switching off needs no deployment. */
+export const adSettings = pgTable("ad_settings", {
+  id: integer().primaryKey().default(1),
+  enabled: boolean().notNull().default(false),
+  provider: adProvider().notNull().default("none"),
+  adsenseClient: varchar({ length: 30 }),
+  cmp: adCmp().notNull().default("none"),
+  cmpScriptUrl: text(),
+  blockedCategories: text().array().notNull().default([]),
+  updatedBy: uuid().references((): AnyPgColumn => users.id, {
+    onDelete: "set null",
+  }),
+  updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+});
+
+/** A slot of a page type, for every country and language or a narrower one. */
+export const adPlacements = pgTable(
+  "ad_placements",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    pageType: varchar({ length: 30 }).notNull(),
+    slot: integer().notNull(),
+    country: varchar({ length: 2 }),
+    locale: varchar({ length: 5 }),
+    adUnit: varchar({ length: 20 }),
+    enabled: boolean().notNull().default(true),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    unique().on(t.pageType, t.slot, t.country, t.locale).nullsNotDistinct(),
+  ],
+);
+
+export const adReportReason = pgEnum("ad_report_reason", [
+  "blocked_category",
+  "misleading",
+  "inappropriate",
+  "looks_like_content",
+  "other",
+]);
+
+/** F41: an ad reported by a visitor. The ad itself is not known to the site. */
+export const adReports = pgTable(
+  "ad_reports",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    pagePath: varchar({ length: 300 }).notNull(),
+    slot: integer().notNull(),
+    reason: adReportReason().notNull(),
+    message: text(),
+    sourceHash: varchar({ length: 64 }),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.createdAt), index().on(t.sourceHash)],
+);
+
 /** A country's exam format, dated and sourced like a rule (F05). */
 export const examFormats = pgTable(
   "exam_formats",

@@ -56,7 +56,10 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
                 {[
                   ...NAV,
                   ...(isAdmin
-                    ? [{ href: "/admin/staff", label: "Rôles" }]
+                    ? [
+                        { href: "/admin/staff", label: "Rôles" },
+                        { href: "/admin/ads", label: "Publicité" },
+                      ]
                     : []),
                 ].map((item) => (
                   <li key={item.href}>

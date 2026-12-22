@@ -1,16 +1,8 @@
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
-import { dirname } from "node:path";
+import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import {
-  expect,
-  test,
-  type Browser,
-  type BrowserContext,
-  type Locator,
-  type Page,
-} from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { MESSAGES } from "./messages";
-import { signInByEmail, uniqueEmail } from "./staff";
+import { administrator, person, uniqueEmail, type Person } from "./staff";
 
 /**
  * Phase 6 exit condition: a full editorial cycle tested with each role
@@ -28,7 +20,6 @@ const de = MESSAGES.de.report;
 const run = Date.now().toString(36);
 const PAGE = "/de/fr/lessons/alcohol";
 
-type Person = { context: BrowserContext; page: Page; email: string };
 const people = {} as Record<
   "admin" | "author" | "expert" | "translator" | "reviewer" | "visitor",
   Person
@@ -36,35 +27,6 @@ const people = {} as Record<
 let contentUrl = "";
 let reportUrl = "";
 let trackingUrl = "";
-
-async function person(browser: Browser, email: string | null): Promise<Person> {
-  const context = await browser.newContext();
-  const page = await context.newPage();
-  if (email) await signInByEmail(page, email);
-  return { context, page, email: email ?? "" };
-}
-
-/**
- * The seeded administrator keeps its session between local runs (file in
- * .playwright-auth/, never committed): sign-in links are limited to 5 an hour
- * per address, and the limit is not bypassed.
- */
-const ADMIN_STATE = ".playwright-auth/admin.json";
-async function administrator(browser: Browser): Promise<Person> {
-  const email = "admin@demo.test";
-  if (existsSync(ADMIN_STATE)) {
-    const context = await browser.newContext({ storageState: ADMIN_STATE });
-    const page = await context.newPage();
-    if ((await page.request.get("/api/v1/account")).ok()) {
-      return { context, page, email };
-    }
-    await context.close();
-  }
-  const admin = await person(browser, email);
-  mkdirSync(dirname(ADMIN_STATE), { recursive: true });
-  await admin.context.storageState({ path: ADMIN_STATE });
-  return admin;
-}
 
 const notice = (page: Page) => {
   const main = page.getByRole("main");

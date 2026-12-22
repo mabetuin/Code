@@ -9,6 +9,7 @@ import {
   REPORT_STATUSES,
   reportInputSchema,
 } from "@/domains/editorial/domain/reports";
+import { adReportInputSchema } from "@/domains/publicite/domain/reports";
 import { PILOT_COUNTRIES } from "@/domains/regles/domain/countries";
 import { routing } from "@/i18n/routing";
 
@@ -128,6 +129,7 @@ export const moduleResponse = z.object({
 });
 
 export const reportRequest = reportInputSchema;
+export const adReportRequest = adReportInputSchema;
 export const reportCreatedResponse = z.object({
   /** Shown once: it is the only way to follow the report. */
   token,
@@ -152,7 +154,8 @@ type Endpoint = {
     | "Accord parental"
     | "Progression"
     | "Hors ligne"
-    | "Signalement";
+    | "Signalement"
+    | "Publicité";
   auth?: boolean;
   params?: Record<string, z.ZodType>;
   query?: Record<string, z.ZodType>;
@@ -400,6 +403,20 @@ export const ENDPOINTS: readonly Endpoint[] = [
     responses: {
       200: { description: "Signalement", schema: reportStatusResponse },
       404: { description: "Jeton inconnu", schema: error },
+    },
+  },
+  {
+    method: "post",
+    path: "/api/v1/ad-reports",
+    tag: "Publicité",
+    summary:
+      "Signale une annonce affichée sur une page (F41), sans compte. 5 par heure et par source.",
+    body: adReportRequest,
+    responses: {
+      201: { description: "Signalement reçu" },
+      400: rejected,
+      403: { description: "Origine refusée", schema: error },
+      429: { description: "Trop de signalements", schema: error },
     },
   },
   {

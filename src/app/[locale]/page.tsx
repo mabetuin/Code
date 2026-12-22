@@ -11,6 +11,7 @@ import { secondaryButton } from "@/design/components/page";
 import { alternatesFor } from "@/i18n/alternates";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { PageAd } from "@/domains/publicite/ui/page-ads";
 
 export async function generateMetadata({
   params,
@@ -81,6 +82,15 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </li>
         </ul>
       </section>
+
+      {/* One slot, at the bottom of the page (specification §6). */}
+      <PageAd
+        pageType="home"
+        slot={1}
+        country={null}
+        locale={locale}
+        pagePath={`/${locale}`}
+      />
     </main>
   );
 }

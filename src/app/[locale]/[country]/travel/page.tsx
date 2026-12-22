@@ -13,6 +13,7 @@ import { getEnv } from "@/env";
 import { alternatesFor } from "@/i18n/alternates";
 import { languageName } from "@/i18n/format";
 import { routing } from "@/i18n/routing";
+import { PageAd } from "@/domains/publicite/ui/page-ads";
 
 type Props = PageProps<"/[locale]/[country]/travel">;
 
@@ -108,6 +109,15 @@ export default async function TravelPage({ params }: Props) {
           </a>
         </p>
       </section>
+
+      {/* After the content only: the ad never pushes the text down (N14). */}
+      <PageAd
+        pageType="travel"
+        slot={1}
+        country={country}
+        locale={locale}
+        pagePath={`/${locale}/${country}/travel`}
+      />
     </PageMain>
   );
 }

@@ -2,7 +2,7 @@
 
 Plateforme web pour apprendre le code de la route de chaque État membre de l'Union européenne, dans une langue choisie indépendamment du pays. La V1 couvre la France, l'Allemagne, l'Espagne, l'Italie et les Pays-Bas, en six langues d'interface (français, anglais, allemand, espagnol, italien, néerlandais).
 
-> **État : phase 6 (back-office) terminée.** Leçons, fiches voyageur, comparaison, panneaux, entraînement, test de positionnement, révision, examen blanc au format de chacun des cinq pays, huit scènes 3D précalculées, comptes sans mot de passe (lien par courriel ou clé d'accès), accord parental, export et suppression du compte, indicateur de préparation, modules hors ligne, back-office éditorial (rôles par pays et par langue, validation, historique, XLIFF) et signalement d'erreur fonctionnent sur un contenu de démonstration : 56 règles sourcées, 7 leçons, 166 questions, 8 scènes (voir [docs/AVANCEMENT.md](docs/AVANCEMENT.md)). Tout contenu affiché est une **démonstration non validée** par un expert. En développement, aucun courriel ne part : Mailpit les retient sur <http://localhost:8025>.
+> **État : phase 7 (publicité) terminée.** Leçons, fiches voyageur, comparaison, panneaux, entraînement, test de positionnement, révision, examen blanc au format de chacun des cinq pays, huit scènes 3D précalculées, comptes sans mot de passe (lien par courriel ou clé d'accès), accord parental, export et suppression du compte, indicateur de préparation, modules hors ligne, back-office éditorial (rôles par pays et par langue, validation, historique, XLIFF) signalement d'erreur et publicité (coupée par défaut, sans fournisseur choisi) fonctionnent sur un contenu de démonstration : 56 règles sourcées, 7 leçons, 166 questions, 8 scènes (voir [docs/AVANCEMENT.md](docs/AVANCEMENT.md)). Tout contenu affiché est une **démonstration non validée** par un expert. En développement, aucun courriel ne part : Mailpit les retient sur <http://localhost:8025>.
 
 Le besoin est décrit dans [docs/cahier-des-charges.md](docs/cahier-des-charges.md), le plan dans [docs/CADRAGE.md](docs/CADRAGE.md).
 
@@ -60,6 +60,10 @@ Les commandes `make backup` et `make restore` arriveront avec la phase 8.
 ## Back-office éditorial
 
 En français, à <http://localhost:8080/admin>. On s'y connecte avec un compte ordinaire (lien par courriel ou clé d'accès) qui a reçu un rôle : rédaction ou expertise pour un pays (ou le tronc commun), traduction ou relecture pour une langue, administration des rôles. Circuit : la rédaction envoie, l'expert du pays valide et publie ; la traduction est envoyée par le traducteur, validée par le relecteur de la langue, publiée par l'expert. Personne ne valide son propre texte. En développement, `make seed` crée un compte par rôle (`admin@demo.test`, `redaction.fr@demo.test`, `expertise.fr@demo.test`, `expertise.eu@demo.test`, `traduction.de@demo.test`, `relecture.de@demo.test`) ; leurs liens de connexion arrivent dans Mailpit.
+
+## Publicité
+
+Coupée par défaut : aucun script publicitaire n'est envoyé. L'administrateur règle dans `/admin/ads` l'interrupteur général, le fournisseur (Google AdSense), la plateforme de consentement certifiée (IAB TCF v2.2) et les emplacements par page, pays et langue. Les annonces sont non personnalisées, chargées après le consentement, jamais sur les pages d'apprentissage, d'examen ou de compte, jamais pour un mineur déclaré.
 
 ## Architecture
 

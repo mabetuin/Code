@@ -58,6 +58,17 @@ Ce que Claude ne peut ni faire ni déclarer fait. Rien ici n'est simulé.
 | Accès au back-office en production : même session de 30 jours que les apprenants. Exiger une clé d'accès et une session courte pour les rôles éditoriaux                                                                                                     | Porteur                                             | À décider avant la phase 8        |
 | Clé de chiffrement des Server Actions (`NEXT_SERVER_ACTIONS_ENCRYPTION_KEY`) stable si plusieurs instances                                                                                                                                                   | Exploitation                                        | Phase 8                           |
 
+## Publicité (phase 7)
+
+| Sujet                                                                                                                                                                                                               | Responsable supposé                          | Statut                 |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ---------------------- |
+| Choisir la plateforme de consentement certifiée par Google (IAB TCF v2.2) et vérifier la commande qui rouvre son écran de choix (`displayConsentUi` est supposée)                                                   | Porteur                                      | À choisir              |
+| Régler dans le compte AdSense le blocage des catégories exclues (alcool, jeux d'argent, tabac et vapotage, crédit rapide, détecteurs de radars, vente de permis ou de résultats) et les annonces non personnalisées | Porteur                                      | À faire avec le compte |
+| AIPD : données reçues par Google et par la plateforme de consentement, signal d'âge, pages autorisées                                                                                                               | Porteur, délégué à la protection des données | À faire                |
+| Diffuser dès l'ouverture ou après un essai de trois mois (question ouverte du cahier §10)                                                                                                                           | Porteur                                      | À trancher             |
+| Emplacement sur « résultats d'une série » : permis par le cahier, laissé sans publicité en V1 (dans le parcours d'apprentissage)                                                                                    | Porteur                                      | À confirmer            |
+| En-têtes de sécurité (CSP) autorisant le domaine AdSense et celui de la plateforme                                                                                                                                  | Exploitation                                 | Phase 8                |
+
 ## Licence
 
 | Sujet                                                  | Responsable supposé                                              | Statut    |

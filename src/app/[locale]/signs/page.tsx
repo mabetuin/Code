@@ -19,6 +19,7 @@ import { getEnv } from "@/env";
 import { alternatesFor } from "@/i18n/alternates";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { PageAd } from "@/domains/publicite/ui/page-ads";
 
 type Props = PageProps<"/[locale]/signs">;
 
@@ -178,6 +179,14 @@ export default async function SignsPage({ params, searchParams }: Props) {
           </li>
         ))}
       </ul>
+
+      <PageAd
+        pageType="signs"
+        slot={1}
+        country={filters.country ?? null}
+        locale={locale}
+        pagePath={`/${locale}/signs`}
+      />
     </PageMain>
   );
 }

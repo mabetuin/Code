@@ -458,5 +458,27 @@
     "answer": "Respuesta del equipo",
     "noAnswer": "Todavía no hay respuesta. Vuelva más tarde a este enlace.",
     "unknown": "Este enlace de seguimiento no corresponde a ningún aviso."
+  },
+  "ads": {
+    "label": "Publicidad",
+    "report": "Denunciar este anuncio",
+    "choices": "Gestionar mis opciones de publicidad",
+    "title": "Denunciar un anuncio",
+    "intro": "¿Un anuncio le parece prohibido, engañoso o fuera de lugar en un sitio de aprendizaje? Díganoslo. No se pide cuenta ni dirección.",
+    "page": "Página del anuncio",
+    "reason": "Qué falla",
+    "reasons": {
+      "blocked_category": "Categoría excluida (alcohol, juegos de azar, tabaco, créditos rápidos, detectores de radar, venta de permisos)",
+      "misleading": "Anuncio engañoso",
+      "inappropriate": "Inapropiado para alumnos",
+      "looks_like_content": "Se confunde con el contenido del sitio",
+      "other": "Otro"
+    },
+    "message": "Detalles (opcional)",
+    "messageHint": "1000 caracteres como máximo. No escriba datos personales.",
+    "send": "Enviar la denuncia",
+    "sent": "Gracias, su denuncia ha quedado registrada.",
+    "tooMany": "Demasiadas denuncias enviadas desde su conexión. Inténtelo de nuevo en una hora.",
+    "error": "No se ha podido enviar la denuncia. Inténtelo de nuevo."
   }
 }

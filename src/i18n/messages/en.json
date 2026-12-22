@@ -458,5 +458,27 @@
     "answer": "Answer from the team",
     "noAnswer": "No answer yet. Come back to this link later.",
     "unknown": "This tracking link matches no report."
+  },
+  "ads": {
+    "label": "Advertisement",
+    "report": "Report this ad",
+    "choices": "Manage my advertising choices",
+    "title": "Report an ad",
+    "intro": "Does an ad look forbidden, misleading or out of place on a learning site? Tell us. No account or address is needed.",
+    "page": "Page of the ad",
+    "reason": "What is wrong",
+    "reasons": {
+      "blocked_category": "Excluded category (alcohol, gambling, tobacco, payday loans, radar detectors, licence sales)",
+      "misleading": "Misleading ad",
+      "inappropriate": "Inappropriate for learners",
+      "looks_like_content": "Looks like the site's content",
+      "other": "Other"
+    },
+    "message": "Details (optional)",
+    "messageHint": "1,000 characters at most. Do not write any personal data.",
+    "send": "Send the report",
+    "sent": "Thank you, your report has been recorded.",
+    "tooMany": "Too many reports sent from your connection. Try again in an hour.",
+    "error": "The report could not be sent. Try again."
   }
 }

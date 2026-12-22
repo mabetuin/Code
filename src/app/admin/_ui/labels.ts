@@ -83,6 +83,13 @@ export function fieldLabel(path: string): string {
 
 /** Messages shown after an action (?ok=… or ?err=…). */
 export const NOTICES: Record<string, string> = {
+  "ok.ads_on": "Publicité activée : elle s'applique dès la page suivante.",
+  "ok.ads_off": "Toute la publicité est coupée, dès la page suivante.",
+  "ok.ads_settings": "Réglages de la publicité enregistrés.",
+  "ok.placement": "Emplacement enregistré.",
+  "ok.placement_deleted": "Emplacement supprimé.",
+  "err.invalid_placement":
+    "Emplacement refusé : page sans publicité, emplacement en trop ou bloc d'annonces invalide (10 chiffres).",
   "ok.submit": "Version envoyée en relecture.",
   "ok.approve": "Version validée.",
   "ok.review":

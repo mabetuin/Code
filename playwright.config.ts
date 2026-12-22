@@ -18,5 +18,18 @@ export default defineConfig({
       downloadsPath: path.join(tmpdir(), "playwright-downloads"),
     },
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    {
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"] },
+      testIgnore: "ads.spec.ts",
+    },
+    // Advertising switches site-wide settings on: it runs alone, after the rest.
+    {
+      name: "ads",
+      use: { ...devices["Desktop Chrome"] },
+      testMatch: "ads.spec.ts",
+      dependencies: ["chromium"],
+    },
+  ],
 });

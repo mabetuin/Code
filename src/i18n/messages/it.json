@@ -458,5 +458,27 @@
     "answer": "Risposta del team",
     "noAnswer": "Ancora nessuna risposta. Torna più tardi su questo link.",
     "unknown": "Questo link non corrisponde a nessuna segnalazione."
+  },
+  "ads": {
+    "label": "Pubblicità",
+    "report": "Segnala questo annuncio",
+    "choices": "Gestisci le mie scelte pubblicitarie",
+    "title": "Segnala un annuncio",
+    "intro": "Un annuncio ti sembra vietato, ingannevole o fuori luogo su un sito di apprendimento? Diccelo. Non servono account né indirizzo.",
+    "page": "Pagina dell'annuncio",
+    "reason": "Che cosa non va",
+    "reasons": {
+      "blocked_category": "Categoria esclusa (alcol, gioco d'azzardo, tabacco, prestiti rapidi, rilevatori di autovelox, vendita di patenti)",
+      "misleading": "Annuncio ingannevole",
+      "inappropriate": "Inadatto agli allievi",
+      "looks_like_content": "Si confonde con il contenuto del sito",
+      "other": "Altro"
+    },
+    "message": "Dettagli (facoltativo)",
+    "messageHint": "Al massimo 1000 caratteri. Non scrivere dati personali.",
+    "send": "Invia la segnalazione",
+    "sent": "Grazie, la segnalazione è stata registrata.",
+    "tooMany": "Troppe segnalazioni inviate dalla tua connessione. Riprova tra un'ora.",
+    "error": "Impossibile inviare la segnalazione. Riprova."
   }
 }

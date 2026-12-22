@@ -1,17 +1,40 @@
 # Avancement
 
-| Phase                      | Statut                                 | Date       | Note                                                                                                                                                           |
-| -------------------------- | -------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0. Cadrage                 | Validée                                | 2026-12-21 | Voir `CADRAGE.md` (§7 : décisions Q1 à Q6) et `DECISIONS.md`                                                                                                   |
-| 1. Socle                   | Validée                                | 2026-12-21 | `make up` affiche l'accueil dans les six langues ; CI verte sur GitHub                                                                                         |
-| 2. Règles et contenus      | Validée                                | 2026-12-22 | Un changement de règle daté modifie les contenus liés ; CI verte                                                                                               |
-| 3. Entraînement et examens | Validée                                | 2026-12-22 | Les cinq barèmes passent leurs tests aux limites ; CI verte                                                                                                    |
-| 4. Simulation et jeu       | Validée                                | 2026-12-22 | Les 8 scènes sont jouables au clavier, au toucher et en version texte ; CI verte                                                                               |
-| 5. Comptes et hors ligne   | Validée                                | 2026-12-22 | Export, suppression, accord parental et usage hors ligne testés de bout en bout ; CI verte                                                                     |
-| 6. Back-office             | **Terminée, en attente de validation** | 2026-12-22 | Condition de fin atteinte : un cycle complet testé avec chaque rôle (`tests/integration/editorial.test.ts`, `tests/e2e/backoffice.spec.ts`). Détail ci-dessous |
-| 7. Publicité               | Non commencée                          |            |                                                                                                                                                                |
-| 8. Exploitation            | Non commencée                          |            |                                                                                                                                                                |
-| 9. Recette                 | Non commencée                          |            |                                                                                                                                                                |
+| Phase                      | Statut                                 | Date       | Note                                                                                                                                                              |
+| -------------------------- | -------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0. Cadrage                 | Validée                                | 2026-12-21 | Voir `CADRAGE.md` (§7 : décisions Q1 à Q6) et `DECISIONS.md`                                                                                                      |
+| 1. Socle                   | Validée                                | 2026-12-21 | `make up` affiche l'accueil dans les six langues ; CI verte sur GitHub                                                                                            |
+| 2. Règles et contenus      | Validée                                | 2026-12-22 | Un changement de règle daté modifie les contenus liés ; CI verte                                                                                                  |
+| 3. Entraînement et examens | Validée                                | 2026-12-22 | Les cinq barèmes passent leurs tests aux limites ; CI verte                                                                                                       |
+| 4. Simulation et jeu       | Validée                                | 2026-12-22 | Les 8 scènes sont jouables au clavier, au toucher et en version texte ; CI verte                                                                                  |
+| 5. Comptes et hors ligne   | Validée                                | 2026-12-22 | Export, suppression, accord parental et usage hors ligne testés de bout en bout ; CI verte                                                                        |
+| 6. Back-office             | Validée                                | 2026-12-22 | Un cycle complet testé avec chaque rôle ; traductions validées par l'expert du pays ; CI verte                                                                    |
+| 7. Publicité               | **Terminée, en attente de validation** | 2026-12-22 | Condition de fin atteinte : les tests d'interdiction passent sans identifiant réel (`tests/e2e/ads.spec.ts`), couverture de `publicite` ≥ 80 %. Détail ci-dessous |
+| 8. Exploitation            | Non commencée                          |            |                                                                                                                                                                   |
+| 9. Recette                 | Non commencée                          |            |                                                                                                                                                                   |
+
+## Phase 7 – Publicité
+
+### Ce qui marche (vérifié)
+
+- **Condition de fin** : les tests d'interdiction passent sans identifiant réel, avec une plateforme de consentement et un script AdSense factices servis par Playwright (D77) : aucune requête publicitaire avant le choix ni après un refus, aucune depuis les 16 pages interdites (leçons, examen blanc, scènes, entraînement, révision, positionnement, progression, compte, accord parental, comparaison…), aucune pour un mineur déclaré, aucune quand l'interrupteur est coupé. Toute autre requête vers l'extérieur est bloquée et comptée. Couverture de `publicite` ≥ 80 % (seuil ajouté dans `vitest.config.mts`).
+- **F37** Interrupteur général et emplacements par type de page, pays et langue dans `/admin/ads` (administrateur), appliqués dès la page suivante, sans nouvelle mise en ligne. Le réglage le plus précis l'emporte et peut couper le général (D72, D73).
+- **F38** Annonces toujours non personnalisées (`requestNonPersonalizedAds=1`, vérifié dans le test), choisies par Google selon la page.
+- **F39** Consentement lu auprès d'une plateforme certifiée par l'interface IAB TCF v2.2, sans plateforme écrite par le projet ; refus = aucune requête, service complet ; « Gérer mes choix publicitaires » rouvre la plateforme (D74).
+- **F40** Mineur déclaré : aucune annonce, aucune plateforme chargée. Âge inconnu ou visiteur sans compte : signal `data-tag-for-age-treatment="1"` (nom actuel vérifié dans l'aide AdSense, D75) ; adulte déclaré : `"0"`.
+- **F41** Catégories exclues du cahier en liste de référence ; lien « Signaler cette annonce » sous chaque annonce, formulaire sans compte en six langues, signalements lus dans le back-office (D76).
+- **N14** Annonce marquée « Publicité » dans la langue de la page, dans un cadre de taille fixe placé après le contenu. Décalage visuel mesuré (CLS ≤ 0,1) à 360 et 1440 px, avec et sans bloqueur ; avec un bloqueur, la page reste complète.
+- Écrans de l'annonce (fiche voyageur, accueil), du signalement d'annonce et de `/admin/ads` : 360 et 1440 px, clair et sombre, sans violation axe-core (le contenu de l'annonce, fourni par Google, est exclu de l'analyse) ; captures relues.
+- `make check` : 317 tests, sans avertissement. `make e2e` : 139 tests.
+
+### Ce qui manque ou reste partiel
+
+- **Aucune annonce réelle** : pas de compte AdSense ni de plateforme de consentement choisie (`A_VALIDER.md`) ; le chemin réel n'est testé qu'avec des scripts factices. La commande qui rouvre le choix (`displayConsentUi`) dépend de la plateforme retenue.
+- **Catégories exclues** : le site ne voit pas les annonces ; le blocage se règle dans le compte AdSense. La liste du back-office est une référence, pas un filtre.
+- **Emplacements** : un seul posé par page (en fin de contenu, pour ne rien déplacer) ; deuxième emplacement de la fiche voyageur et des panneaux prévu dans les règles mais non placé ; « résultats d'une série » sans publicité en V1.
+- **Seuils N01 et N03 avec publicité** (budgets de poids et de vitesse) : non mesurés, phase 9.
+- **Annonces sans traceur** (vente directe, F42) : V2 ; un refus laisse donc l'emplacement vide.
+- **CSP** : les en-têtes de sécurité qui autoriseront le domaine AdSense et la plateforme viendront en phase 8.
 
 ## Phase 6 – Back-office
 

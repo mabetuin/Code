@@ -31,7 +31,7 @@ const DAY_MS = 24 * HOUR_MS;
  * value of the day, kept one day for the rate limit, then erased with the
  * salt itself.
  */
-async function sourceHashOf(db: Database, address: string, now: Date) {
+export async function sourceHashOf(db: Database, address: string, now: Date) {
   const day = now.toISOString().slice(0, 10);
   await db
     .insert(reportSalts)

@@ -458,5 +458,27 @@
     "answer": "Antwort des Teams",
     "noAnswer": "Noch keine Antwort. Schauen Sie später wieder über diesen Link vorbei.",
     "unknown": "Zu diesem Link gibt es keine Meldung."
+  },
+  "ads": {
+    "label": "Werbung",
+    "report": "Diese Anzeige melden",
+    "choices": "Werbeeinstellungen verwalten",
+    "title": "Anzeige melden",
+    "intro": "Wirkt eine Anzeige verboten, irreführend oder unpassend für eine Lernseite? Sagen Sie es uns. Weder Konto noch Adresse sind nötig.",
+    "page": "Seite der Anzeige",
+    "reason": "Was ist das Problem?",
+    "reasons": {
+      "blocked_category": "Ausgeschlossene Kategorie (Alkohol, Glücksspiel, Tabak, Sofortkredite, Radarwarner, Führerscheinverkauf)",
+      "misleading": "Irreführende Anzeige",
+      "inappropriate": "Unpassend für Lernende",
+      "looks_like_content": "Mit dem Inhalt der Seite verwechselbar",
+      "other": "Sonstiges"
+    },
+    "message": "Genauere Angaben (freiwillig)",
+    "messageHint": "Höchstens 1.000 Zeichen. Bitte keine persönlichen Daten angeben.",
+    "send": "Meldung senden",
+    "sent": "Danke, Ihre Meldung ist eingegangen.",
+    "tooMany": "Zu viele Meldungen von Ihrer Verbindung. Versuchen Sie es in einer Stunde erneut.",
+    "error": "Die Meldung konnte nicht gesendet werden. Versuchen Sie es erneut."
   }
 }

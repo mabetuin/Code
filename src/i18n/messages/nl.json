@@ -458,5 +458,27 @@
     "answer": "Antwoord van het team",
     "noAnswer": "Nog geen antwoord. Kom later terug via deze link.",
     "unknown": "Bij deze link hoort geen melding."
+  },
+  "ads": {
+    "label": "Advertentie",
+    "report": "Deze advertentie melden",
+    "choices": "Mijn advertentiekeuzes beheren",
+    "title": "Een advertentie melden",
+    "intro": "Lijkt een advertentie verboden, misleidend of misplaatst op een leersite? Laat het ons weten. Er is geen account of adres nodig.",
+    "page": "Pagina van de advertentie",
+    "reason": "Wat klopt er niet",
+    "reasons": {
+      "blocked_category": "Uitgesloten categorie (alcohol, kansspelen, tabak, snelle leningen, flitspaaldetectoren, verkoop van rijbewijzen)",
+      "misleading": "Misleidende advertentie",
+      "inappropriate": "Ongepast voor leerlingen",
+      "looks_like_content": "Lijkt op de inhoud van de site",
+      "other": "Overig"
+    },
+    "message": "Toelichting (niet verplicht)",
+    "messageHint": "Hoogstens 1000 tekens. Vermeld geen persoonsgegevens.",
+    "send": "Melding versturen",
+    "sent": "Bedankt, uw melding is ontvangen.",
+    "tooMany": "Te veel meldingen vanaf uw verbinding. Probeer het over een uur opnieuw.",
+    "error": "De melding kon niet worden verstuurd. Probeer het opnieuw."
   }
 }
