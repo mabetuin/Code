@@ -2,7 +2,7 @@
 
 Plateforme web pour apprendre le code de la route de chaque État membre de l'Union européenne, dans une langue choisie indépendamment du pays. La V1 couvre la France, l'Allemagne, l'Espagne, l'Italie et les Pays-Bas, en six langues d'interface (français, anglais, allemand, espagnol, italien, néerlandais).
 
-> **État : phase 4 (simulation et jeu) terminée.** Leçons, fiches voyageur, comparaison, panneaux, entraînement par thème, test de positionnement, révision des erreurs, examen blanc au format de chacun des cinq pays et huit scènes 3D précalculées (modes Découverte, Défi, Examen ; carte, points et badges) fonctionnent sur un contenu de démonstration : 56 règles sourcées, 7 leçons, 166 questions, 8 scènes. Les comptes arrivent en phase 5 (voir [docs/AVANCEMENT.md](docs/AVANCEMENT.md)). Tout contenu affiché est une **démonstration non validée** par un expert.
+> **État : phase 5 (comptes et hors ligne) terminée.** Leçons, fiches voyageur, comparaison, panneaux, entraînement, test de positionnement, révision, examen blanc au format de chacun des cinq pays, huit scènes 3D précalculées, comptes sans mot de passe (lien par courriel ou clé d'accès), accord parental, export et suppression du compte, indicateur de préparation et modules hors ligne fonctionnent sur un contenu de démonstration : 56 règles sourcées, 7 leçons, 166 questions, 8 scènes (voir [docs/AVANCEMENT.md](docs/AVANCEMENT.md)). Tout contenu affiché est une **démonstration non validée** par un expert. En développement, aucun courriel ne part : Mailpit les retient sur <http://localhost:8025>.
 
 Le besoin est décrit dans [docs/cahier-des-charges.md](docs/cahier-des-charges.md), le plan dans [docs/CADRAGE.md](docs/CADRAGE.md).
 
@@ -42,16 +42,16 @@ Le fichier `.env` créé automatiquement contient des valeurs de **développemen
 
 ## Commandes
 
-| Commande     | Effet                                                                                                                                       |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `make help`  | Liste les commandes                                                                                                                         |
-| `make up`    | Construit et démarre l'environnement complet : PostgreSQL, migrations, application, Caddy                                                   |
-| `make down`  | Arrête l'environnement. Les données de la base sont conservées                                                                              |
-| `make seed`  | Charge les données de démonstration (rejouable sans effet de bord)                                                                          |
-| `make dev`   | Lance Next.js en mode développement sur la machine, la base restant dans Docker (<http://localhost:3000>)                                   |
-| `make check` | Format, lint, types, tests unitaires et d'intégration avec couverture. Doit passer sans avertissement                                       |
-| `make e2e`   | Tests de bout en bout et d'accessibilité (Playwright et axe-core), à lancer après `make up`. Les captures sont dans `test-results/screens/` |
-
+| Commande      | Effet                                                                                                                                                                                                                                                             |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `make help`   | Liste les commandes                                                                                                                                                                                                                                               |
+| `make up`     | Construit et démarre l'environnement complet : PostgreSQL, migrations, application, Caddy, Mailpit (courriels de développement)                                                                                                                                   |
+| `make down`   | Arrête l'environnement. Les données de la base sont conservées                                                                                                                                                                                                    |
+| `make seed`   | Charge les données de démonstration (rejouable sans effet de bord)                                                                                                                                                                                                |
+| `make dev`    | Lance Next.js en mode développement sur la machine, la base restant dans Docker (<http://localhost:3000>)                                                                                                                                                         |
+| `make check`  | Format, lint, types, tests unitaires et d'intégration avec couverture. Doit passer sans avertissement                                                                                                                                                             |
+| `make e2e`    | Tests de bout en bout et d'accessibilité (Playwright et axe-core), à lancer après `make up`. Les captures sont dans `test-results/screens/`                                                                                                                       |
+| `make purge`  | Envoie les préavis et supprime les comptes inactifs depuis 24 mois (tâche quotidienne, planifiée sur le serveur en phase 8)                                                                                                                                       |
 | `make scenes` | Précalcule les scènes 3D (Three.js dans le conteneur Playwright, puis ffmpeg) dans `public/scenes/`, et refuse une scène de plus de 8 Mo. `SCENES="slug"` pour une seule ; `make scenes-preview` pour un aperçu rapide. Format : [docs/SCENES.md](docs/SCENES.md) |
 
 Les commandes `make backup` et `make restore` arriveront avec la phase 8.
@@ -63,7 +63,9 @@ Une seule application Next.js modulaire (App Router), sans microservices.
 ```
 src/
   app/[locale]/[country]/   pages, adresse stable par langue et par pays : /de/fr = interface allemande, module France
-  app/api/                  API REST (santé pour l'instant ; OpenAPI avec la première route V1, phase 5)
+  app/api/v1/               API REST : connexion, compte, accord parental, progression, modules ; documentation /api/v1/openapi.json
+  api/                      contrat de l'API (schémas Zod) et génération OpenAPI
+  offline/                  modules hors ligne (Cache API, IndexedDB) ; service worker dans public/sw.js
   domains/                  logique métier par domaine, en fonctions pures (regles, contenus, examens…)
   db/                       schéma Drizzle, connexion, migration, données de démonstration
   i18n/                     langues (next-intl), messages des six langues, hreflang
@@ -102,6 +104,9 @@ Les choix et leurs raisons sont dans [docs/DECISIONS.md](docs/DECISIONS.md). Ce 
 | La base refuse la connexion après un changement de mot de passe | Le mot de passe est fixé à la création du volume. En développement : `docker compose down -v` (**efface les données locales**), puis `make up`    |
 | Avertissement `buildx isn't installed`                          | Installer le paquet `docker-buildx`                                                                                                               |
 | Sous Windows, `make` ou `docker` introuvable                    | Les commandes se lancent dans Ubuntu (WSL), pas dans PowerShell                                                                                   |
+| `SMTP_URL : manquante` avec un `.env` d'avant la phase 5        | Ajouter `SMTP_URL`, `MAIL_FROM` et `MAILPIT_PORT` depuis `.env.example`                                                                           |
+| Aucun lien de connexion reçu                                    | En développement, les courriels sont dans Mailpit : <http://localhost:8025>                                                                       |
+| Le hors ligne ne marche pas avec `make dev`                     | Le service worker n'est enregistré que dans l'image de production : utiliser `make up`                                                            |
 | Un mot de passe contient `@`, `:` ou `/`                        | Il doit être encodé dans `DATABASE_URL` (par exemple `@` devient `%40`)                                                                           |
 
 ## Licence

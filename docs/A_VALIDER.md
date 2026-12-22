@@ -4,11 +4,13 @@ Ce que Claude ne peut ni faire ni déclarer fait. Rien ici n'est simulé.
 
 ## Conditions avant toute mise en production
 
-| Sujet                          | Détail                                                                                                                                                                                                       | Responsable supposé                          | Statut  |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------- | ------- |
-| Analyse d'impact (AIPD)        | Exigée par le cahier avant le développement (§8) ; le développement continue avec du contenu de démonstration (décision Q3)                                                                                  | Porteur, délégué à la protection des données | À faire |
-| Formats d'examen des cinq pays | Saisis en brouillon d'après des sources officielles (`content/exam-formats.yaml`) ; à faire valider par l'autorité de chaque pays (§5). Durées de la France et de l'Allemagne non trouvées : « à confirmer » | Porteur, référents nationaux                 | À faire |
-| Avis juridique                 | RGPD, directive 2016/2102 et RGAA si porteur public, statut au regard du règlement sur les services numériques, textes cités sans relecture dans le cahier (§15)                                             | Juriste                                      | À faire |
+| Sujet                            | Détail                                                                                                                                                                                                                                                                                                                               | Responsable supposé                          | Statut  |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------- | ------- |
+| Analyse d'impact (AIPD)          | Exigée par le cahier avant le développement (§8) ; le développement continue avec du contenu de démonstration (décision Q3)                                                                                                                                                                                                          | Porteur, délégué à la protection des données | À faire |
+| Formats d'examen des cinq pays   | Saisis en brouillon d'après des sources officielles (`content/exam-formats.yaml`) ; à faire valider par l'autorité de chaque pays (§5). Durées de la France et de l'Allemagne non trouvées : « à confirmer »                                                                                                                         | Porteur, référents nationaux                 | À faire |
+| Avis juridique                   | RGPD, directive 2016/2102 et RGAA si porteur public, statut au regard du règlement sur les services numériques, textes cités sans relecture dans le cahier (§15)                                                                                                                                                                     | Juriste                                      | À faire |
+| Âge de l'accord parental (F13)   | France 15 ans (loi 78-17, art. 45, texte publié par la CNIL) et Espagne 14 ans (LO 3/2018, art. 7, BOE) sourcés. Allemagne, Italie, Pays-Bas et autres États : valeur vide, 16 ans appliqués (`content/consent-ages.yaml`) : EUR-Lex a répondu vide, Normattiva et le Garante renvoient à un PDF, l'autorité néerlandaise répond 403 | Juriste, référents nationaux                 | À faire |
+| Tranche d'âge « ne pas le dire » | F12 interdit toute donnée obligatoire hors adresse ou clé : le choix « je préfère ne pas le dire » ouvre le compte sans accord parental (D57). À confirmer par l'AIPD, car un enfant peut ainsi l'éviter                                                                                                                             | Juriste, délégué à la protection des données | À faire |
 
 ## Contenus et traductions
 
@@ -38,14 +40,14 @@ Ce que Claude ne peut ni faire ni déclarer fait. Rien ici n'est simulé.
 
 ## Comptes et prestataires
 
-| Sujet                                                     | Responsable supposé | Statut                                             |
-| --------------------------------------------------------- | ------------------- | -------------------------------------------------- |
-| Compte Google AdSense                                     | Porteur             | À faire                                            |
-| Plateforme de consentement certifiée par Google           | Porteur             | À choisir                                          |
-| Stockage externe compatible S3 pour les sauvegardes       | Porteur             | À choisir (décision Q5)                            |
-| Service d'envoi de courriels en production                | Porteur             | À choisir (décision Q5)                            |
-| Dépôt distant (GitHub) pour lancer l'intégration continue | Porteur             | Fait : `mabetuin/Code`, intégration continue verte |
-| VPS Hostinger (France, secours en Allemagne)              | Porteur             | À souscrire                                        |
+| Sujet                                                                                                                                             | Responsable supposé | Statut                                             |
+| ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- | -------------------------------------------------- |
+| Compte Google AdSense                                                                                                                             | Porteur             | À faire                                            |
+| Plateforme de consentement certifiée par Google                                                                                                   | Porteur             | À choisir                                          |
+| Stockage externe compatible S3 pour les sauvegardes                                                                                               | Porteur             | À choisir (décision Q5)                            |
+| Service d'envoi de courriels en production (SMTP, dans l'Union) : liens de connexion, accord parental, préavis de purge. Mailpit en développement | Porteur             | À choisir (décision Q5)                            |
+| Dépôt distant (GitHub) pour lancer l'intégration continue                                                                                         | Porteur             | Fait : `mabetuin/Code`, intégration continue verte |
+| VPS Hostinger (France, secours en Allemagne)                                                                                                      | Porteur             | À souscrire                                        |
 
 ## Licence
 

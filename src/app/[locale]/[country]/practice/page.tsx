@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { StorageNote } from "@/domains/comptes/ui/account-sync";
 import { BackLink, PageMain } from "@/design/components/page";
 import { THEMES } from "@/domains/contenus/domain/themes";
 import { loadClientPool } from "@/domains/entrainement/ui/load-pool";
@@ -65,7 +66,9 @@ export default async function PracticePage({ params }: Props) {
           );
         })}
       </ul>
-      <p className="mt-6 text-sm text-muted">{t("storageNote")}</p>
+      <div className="mt-6">
+        <StorageNote />
+      </div>
     </PageMain>
   );
 }

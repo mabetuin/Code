@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { StorageNote } from "@/domains/comptes/ui/account-sync";
 import { BackLink, PageMain } from "@/design/components/page";
 import { isTheme } from "@/domains/contenus/domain/themes";
 import { loadClientPool, shuffled } from "@/domains/entrainement/ui/load-pool";
@@ -58,7 +59,9 @@ export default async function ThemePracticePage({ params }: Props) {
         country={country}
         restartHref={`/${locale}/${country}/practice/${theme}`}
       />
-      <p className="mt-10 text-sm text-muted">{t("storageNote")}</p>
+      <div className="mt-10">
+        <StorageNote />
+      </div>
     </PageMain>
   );
 }

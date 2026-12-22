@@ -11,6 +11,8 @@ export type ProgressEntry = {
   /** Local calendar date YYYY-MM-DD. */
   date: string;
   source: "practice" | "review" | "placement" | "scene" | "exam";
+  /** Time of the answer (ms since 1970); absent on answers kept before phase 5. */
+  at?: number;
 };
 
 export const MASTERY_WINDOW = 10;

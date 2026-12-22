@@ -11,7 +11,7 @@ async function main() {
     console.info(
       `Données de démonstration chargées : ${countries} pays, ${c.definitions} définitions de règles, ` +
         `${c.rules} règles, ${c.contents} contenus, ${c.signs} panneaux, ${c.questions} questions, ` +
-        `${c.examFormats} formats d'examen, ${c.scenes} scènes, ${c.newVersions} nouvelles versions de texte. ` +
+        `${c.examFormats} formats d'examen, ${c.scenes} scènes, ${c.consentAges} âges d'accord parental, ${c.newVersions} nouvelles versions de texte. ` +
         "Tout est au statut brouillon.",
     );
   } finally {

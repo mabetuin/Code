@@ -55,6 +55,11 @@ export default async function CountryPage({
     },
     { href: `/${country}/travel`, label: t("travel"), hint: t("travelHint") },
     {
+      href: `/${country}/offline`,
+      label: t("offline"),
+      hint: t("offlineHint"),
+    },
+    {
       href: `/compare?a=${country}`,
       label: t("compare"),
       hint: t("compareHint"),

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { StorageNote } from "@/domains/comptes/ui/account-sync";
 import { BackLink, PageMain } from "@/design/components/page";
 import { pickPlacement } from "@/domains/entrainement/domain/placement";
 import { loadClientPool } from "@/domains/entrainement/ui/load-pool";
@@ -47,7 +48,9 @@ export default async function PlacementPage({ params }: Props) {
         {t("placementLead", { count: questions.length })}
       </p>
       <PlacementSession questions={questions} country={country} />
-      <p className="mt-10 text-sm text-muted">{t("storageNote")}</p>
+      <div className="mt-10">
+        <StorageNote />
+      </div>
     </PageMain>
   );
 }

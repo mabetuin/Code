@@ -19,12 +19,16 @@
     "e2e": "playwright test",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx src/db/migrate.ts",
-    "db:seed": "tsx src/db/seed.ts"
+    "db:seed": "tsx src/db/seed.ts",
+    "accounts:purge": "tsx src/db/purge.ts"
   },
   "dependencies": {
+    "@simplewebauthn/browser": "14.2.0",
+    "@simplewebauthn/server": "14.2.1",
     "drizzle-orm": "0.45.4",
     "next": "16.5.3",
     "next-intl": "4.17.4",
+    "nodemailer": "10.6.10",
     "postgres": "4.3.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",

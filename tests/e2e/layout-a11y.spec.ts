@@ -24,6 +24,9 @@ const PAGES = [
   { slug: "review-de-de", path: "/de/de/review" },
   { slug: "scenes-de-de", path: "/de/de/scenes" },
   { slug: "progress-de-de", path: "/de/de/progress" },
+  { slug: "account-de", path: "/de/account" },
+  { slug: "account-passkey-de", path: "/de/account/passkey" },
+  { slug: "offline-de-fr", path: "/de/fr/offline" },
   { slug: "notfound-de", path: "/de/xx" },
 ];
 const VIEWPORTS = [

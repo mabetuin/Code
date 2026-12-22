@@ -110,6 +110,23 @@ export const examFormatsFile = z.array(
   }),
 );
 
+/**
+ * F13: national age of digital consent (GDPR art. 8). A value needs an opened
+ * official source; without one, `age` stays null and 16 applies.
+ */
+export const consentAgesFile = z.array(
+  z.union([
+    z.object({
+      country: z.string().regex(/^[a-z]{2}$/),
+      age: z.number().int().min(13).max(16),
+      sourceUrl: https,
+      sourceRef: z.string().min(1),
+      sourceConsultedAt: isoDate,
+    }),
+    z.object({ country: z.string().regex(/^[a-z]{2}$/), age: z.null() }),
+  ]),
+);
+
 export const signsFile = z.array(
   z.object({
     slug: z.string().regex(/^[a-z0-9-]+$/),

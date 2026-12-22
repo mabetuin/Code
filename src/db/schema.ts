@@ -222,6 +222,141 @@ export const scenes = pgTable("scenes", {
   sources: jsonb().$type<QuestionSource[]>().notNull().default([]),
 });
 
+// ---------------------------------------------------------------- Accounts (F12 to F15)
+
+/**
+ * F13: age below which a parent must consent (GDPR art. 8), by country of
+ * residence. `age` is null without an opened official source: 16 applies.
+ */
+export const consentAges = pgTable("consent_ages", {
+  countryCode: varchar({ length: 2 }).primaryKey(),
+  age: integer(),
+  sourceUrl: text(),
+  sourceRef: text(),
+  sourceConsultedAt: date({ mode: "string" }),
+  ...timestamps,
+});
+
+export const ageBand = pgEnum("age_band", [
+  "under_consent_age",
+  "minor_over_consent_age",
+  "adult",
+  "unknown",
+]);
+
+export const parentalConsentState = pgEnum("parental_consent_state", [
+  "not_required",
+  "pending",
+  "granted",
+]);
+
+/** Minimal collection: an e-mail address or a passkey, a country, an age band. */
+export const users = pgTable("users", {
+  id: uuid().primaryKey().defaultRandom(),
+  email: varchar({ length: 254 }).unique(),
+  residenceCountry: varchar({ length: 2 }).notNull(),
+  ageBand: ageBand().notNull(),
+  parentalConsent: parentalConsentState().notNull(),
+  /** Language of the e-mails sent to this learner. */
+  locale: varchar({ length: 5 }).notNull(),
+  lastActiveAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  purgeNoticeAt: timestamp({ withTimezone: true }),
+  prefs: jsonb().$type<{
+    game: boolean;
+    sounds: boolean;
+    animations: boolean;
+    at: number;
+  }>(),
+  ...timestamps,
+});
+
+const userRef = () =>
+  uuid()
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" });
+
+export const passkeys = pgTable("passkeys", {
+  id: uuid().primaryKey().defaultRandom(),
+  userId: userRef(),
+  /** base64url, as WebAuthn gives it. */
+  credentialId: text().notNull().unique(),
+  publicKey: text().notNull(),
+  counter: integer().notNull().default(0),
+  transports: text().array().notNull().default([]),
+  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  lastUsedAt: timestamp({ withTimezone: true }),
+});
+
+export const magicLinks = pgTable(
+  "magic_links",
+  {
+    tokenHash: varchar({ length: 64 }).primaryKey(),
+    email: varchar({ length: 254 }).notNull(),
+    expiresAt: timestamp({ withTimezone: true }).notNull(),
+    usedAt: timestamp({ withTimezone: true }),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.email, t.createdAt)],
+);
+
+export const sessions = pgTable("sessions", {
+  idHash: varchar({ length: 64 }).primaryKey(),
+  userId: userRef(),
+  expiresAt: timestamp({ withTimezone: true }).notNull(),
+  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+});
+
+export const challengePurpose = pgEnum("challenge_purpose", [
+  "register",
+  "login",
+]);
+
+/** A WebAuthn ceremony in progress (5 minutes). */
+export const webauthnChallenges = pgTable("webauthn_challenges", {
+  id: uuid().primaryKey().defaultRandom(),
+  challenge: text().notNull(),
+  purpose: challengePurpose().notNull(),
+  /** Adding a passkey to an existing account. */
+  userId: uuid().references(() => users.id, { onDelete: "cascade" }),
+  /** Creating an account with a passkey: the profile chosen beforehand. */
+  pending: jsonb().$type<{
+    webauthnUserId: string;
+    residenceCountry: string;
+    ageBand: string;
+    locale: string;
+  }>(),
+  expiresAt: timestamp({ withTimezone: true }).notNull(),
+});
+
+export const consentStatus = pgEnum("consent_status", [
+  "pending",
+  "granted",
+  "refused",
+]);
+
+export const parentalConsents = pgTable("parental_consents", {
+  id: uuid().primaryKey().defaultRandom(),
+  userId: userRef(),
+  parentEmail: varchar({ length: 254 }).notNull(),
+  tokenHash: varchar({ length: 64 }).notNull().unique(),
+  status: consentStatus().notNull().default("pending"),
+  expiresAt: timestamp({ withTimezone: true }).notNull(),
+  decidedAt: timestamp({ withTimezone: true }),
+  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+});
+
+/** F14: progress of a learner for one country (same format as in the browser). */
+export const learnerProgress = pgTable(
+  "learner_progress",
+  {
+    userId: userRef(),
+    countryCode: varchar({ length: 2 }).notNull(),
+    snapshot: jsonb().notNull(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.countryCode] })],
+);
+
 /** A country's exam format, dated and sourced like a rule (F05). */
 export const examFormats = pgTable(
   "exam_formats",

@@ -18,6 +18,7 @@ import {
 } from "@/domains/contenus/domain/versions";
 import type { Database } from "./client";
 import {
+  consentAgesFile,
   contentFile,
   countryRulesFile,
   examFormatsFile,
@@ -27,6 +28,7 @@ import {
   signsFile,
 } from "./content-files";
 import {
+  consentAges,
   contentItems,
   contentRuleRefs,
   contentVersions,
@@ -48,6 +50,7 @@ type Counts = {
   questions: number;
   examFormats: number;
   scenes: number;
+  consentAges: number;
   newVersions: number;
 };
 
@@ -192,6 +195,7 @@ export async function seedContent(
     questions: 0,
     examFormats: 0,
     scenes: 0,
+    consentAges: 0,
     newVersions: 0,
   };
 
@@ -340,6 +344,26 @@ export async function seedContent(
       });
     }
     counts.examFormats += 1;
+  }
+
+  for (const entry of await readYaml(
+    path.join(dir, "consent-ages.yaml"),
+    consentAgesFile,
+  )) {
+    const values = {
+      age: entry.age,
+      sourceUrl: entry.age === null ? null : entry.sourceUrl,
+      sourceRef: entry.age === null ? null : entry.sourceRef,
+      sourceConsultedAt: entry.age === null ? null : entry.sourceConsultedAt,
+    };
+    await db
+      .insert(consentAges)
+      .values({ countryCode: entry.country, ...values })
+      .onConflictDoUpdate({
+        target: consentAges.countryCode,
+        set: { ...values, updatedAt: new Date() },
+      });
+    counts.consentAges += 1;
   }
 
   const signsPath = path.join(dir, "signs.yaml");

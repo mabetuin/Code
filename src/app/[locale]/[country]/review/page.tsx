@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { StorageNote } from "@/domains/comptes/ui/account-sync";
 import { BackLink, PageMain } from "@/design/components/page";
 import { loadClientPool } from "@/domains/entrainement/ui/load-pool";
 import { ReviewSession } from "@/domains/entrainement/ui/review-session";
@@ -38,7 +39,9 @@ export default async function ReviewPage({ params }: Props) {
       </h1>
       <p className="mt-3 mb-8 text-lg text-muted">{t("reviewLead")}</p>
       <ReviewSession pool={pool} country={country} />
-      <p className="mt-10 text-sm text-muted">{t("storageNote")}</p>
+      <div className="mt-10">
+        <StorageNote />
+      </div>
     </PageMain>
   );
 }

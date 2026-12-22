@@ -11,7 +11,17 @@ import {
   masteryByTheme,
   points,
 } from "../domain/progress";
-import { setPref, usePrefs, useProgress, type Prefs } from "./progress-store";
+import {
+  READY_EXAMS,
+  readiness,
+} from "@/domains/entrainement/domain/readiness";
+import {
+  setPref,
+  useExams,
+  usePrefs,
+  useProgress,
+  type Prefs,
+} from "./progress-store";
 
 /** F31, F32: theme map, points, level, badges and independent switches. */
 export function ProgressView({ country }: { country: string }) {
@@ -19,6 +29,7 @@ export function ProgressView({ country }: { country: string }) {
   const tt = useTranslations("themes");
   const entries = useProgress(country);
   const prefs = usePrefs();
+  const exams = useExams(country);
   const mastery = masteryByTheme(entries);
   const stages = mapStages(THEMES, mastery);
   const total = points(entries);
@@ -26,14 +37,49 @@ export function ProgressView({ country }: { country: string }) {
   const earned = badges(entries, mastery);
   const percent = Math.round(MASTERY_THRESHOLD * 100);
 
-  const switches: { name: keyof Prefs; label: string }[] = [
+  const switches: { name: Exclude<keyof Prefs, "at">; label: string }[] = [
     { name: "game", label: t("settingGame") },
     { name: "sounds", label: t("settingSounds") },
     { name: "animations", label: t("settingAnimations") },
   ];
 
+  const ready = readiness(THEMES, mastery, exams);
+
   return (
     <div>
+      <section
+        aria-labelledby="readiness"
+        className="mb-10 rounded-xl border border-line p-5"
+      >
+        <h2 id="readiness" className="text-xl font-semibold">
+          {t("readinessTitle")}
+        </h2>
+        <p className="mt-2 text-4xl font-semibold tabular-nums">
+          {t("readinessPercent", { percent: ready.percent })}
+        </p>
+        <p className="mt-1 text-lg">
+          {ready.ready ? t("readinessReady") : t("readinessNotYet")}
+        </p>
+        <ul className="mt-3 text-muted">
+          <li>
+            {t("readinessThemes", {
+              count: ready.themesMastered,
+              total: ready.themesTotal,
+            })}
+          </li>
+          <li>
+            {t("readinessExams", {
+              count: ready.examsPassed,
+              needed: READY_EXAMS,
+            })}
+          </li>
+        </ul>
+        <h3 className="mt-4 font-semibold">{t("readinessMethodTitle")}</h3>
+        <p className="mt-1 text-sm text-muted">
+          {t("readinessMethod", { percent, exams: READY_EXAMS })}
+        </p>
+      </section>
+
       {prefs.game ? (
         <section aria-labelledby="level" className="rounded-xl bg-surface p-5">
           <h2 id="level" className="text-2xl font-semibold">

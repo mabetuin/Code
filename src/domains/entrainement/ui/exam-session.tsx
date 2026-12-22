@@ -13,6 +13,7 @@ import { isAnswerCorrect, type Answer } from "../domain/answers";
 import type { ClientQuestion } from "../domain/client-question";
 import { rightAnswerText } from "./feedback";
 import { QuestionCard } from "./question-card";
+import { recordExam } from "@/domains/simulation/ui/progress-store";
 import { saveAnswers } from "./review-store";
 
 function clock(ms: number): string {
@@ -55,10 +56,12 @@ export function ExamSession({
       correct: isAnswerCorrect(q.key, answers[i] ?? null),
       weight: q.weight,
     }));
-    setResult(scoreExam(format, checked));
+    const scored = scoreExam(format, checked);
+    setResult(scored);
     setTimeUp(byTimer);
     setState("done");
     saveAnswers(country, "exam", checked);
+    recordExam(country, scored.passed);
     window.scrollTo({ top: 0 });
   };
 

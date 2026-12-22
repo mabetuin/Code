@@ -1,0 +1,25 @@
+# Âge en dessous duquel l'accord d'un parent est demandé pour créer un compte (F13).
+# RGPD, article 8 : 16 ans, sauf si l'État a fixé un âge plus bas (13 ans au moins).
+# Une valeur n'est inscrite qu'avec une source officielle réellement ouverte ; sinon `age: null`
+# et l'application applique 16 ans. Les manques sont dans docs/A_VALIDER.md.
+# Seuls les pays pilotes figurent ici ; les autres États membres reçoivent aussi 16 ans.
+- country: fr
+  age: 15
+  sourceUrl: https://www.cnil.fr/fr/la-loi-informatique-et-libertes
+  sourceRef: "Loi n° 78-17 du 6 janvier 1978 relative à l'informatique, aux fichiers et aux libertés, article 45 (texte publié par la CNIL)"
+  sourceConsultedAt: "2026-12-22"
+- country: es
+  age: 14
+  sourceUrl: https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673
+  sourceRef: "Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, artículo 7.1 (BOE, texto consolidado)"
+  sourceConsultedAt: "2026-12-22"
+# Allemagne : le BDSG (gesetze-im-internet.de, table des matières seulement) ne paraît pas fixer
+# d'âge ; l'article 8 du RGPD n'a pas pu être ouvert sur EUR-Lex (réponse vide).
+- country: de
+  age: null
+# Italie : art. 2-quinquies du Codice privacy non atteint (Normattiva et Garante renvoient à un PDF).
+- country: it
+  age: null
+# Pays-Bas : autoriteitpersoonsgegevens.nl répond 403 ; wetten.overheid.nl bloque les robots.
+- country: nl
+  age: null

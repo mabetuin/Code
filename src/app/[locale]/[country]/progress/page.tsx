@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { StorageNote } from "@/domains/comptes/ui/account-sync";
 import { BackLink, PageMain } from "@/design/components/page";
 import { countryName, isCountryCode } from "@/domains/regles/domain/countries";
 import { ProgressView } from "@/domains/simulation/ui/progress-view";
@@ -27,7 +28,6 @@ export default async function ProgressPage({ params }: Props) {
     notFound();
   setRequestLocale(locale);
   const t = await getTranslations("progress");
-  const tr = await getTranslations("training");
 
   return (
     <PageMain>
@@ -39,7 +39,9 @@ export default async function ProgressPage({ params }: Props) {
       <div className="mt-8">
         <ProgressView country={country} />
       </div>
-      <p className="mt-8 text-sm text-muted">{tr("storageNote")}</p>
+      <div className="mt-8">
+        <StorageNote />
+      </div>
     </PageMain>
   );
 }

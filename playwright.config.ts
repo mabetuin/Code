@@ -1,3 +1,5 @@
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 
 /** Runs against the full stack started by `make up` (Caddy in front). */
@@ -10,6 +12,11 @@ export default defineConfig({
   use: {
     baseURL: process.env.E2E_BASE_URL ?? "http://localhost:8080",
     trace: "retain-on-failure",
+    // Downloads (account export) are written outside the mounted project:
+    // on a Windows disk seen from WSL, Chromium cancels them.
+    launchOptions: {
+      downloadsPath: path.join(tmpdir(), "playwright-downloads"),
+    },
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
 });

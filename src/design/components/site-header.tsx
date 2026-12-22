@@ -24,11 +24,19 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
           <Link href="/" className="flex min-h-11 items-center font-semibold">
             {t("meta.siteName")}
           </Link>
-          <LocaleSwitcher
-            current={locale}
-            label={t("header.language")}
-            options={options}
-          />
+          <div className="flex items-center gap-1">
+            <Link
+              href="/account"
+              className="inline-flex min-h-11 items-center px-2 whitespace-nowrap underline-offset-4 hover:underline"
+            >
+              {t("header.account")}
+            </Link>
+            <LocaleSwitcher
+              current={locale}
+              label={t("header.language")}
+              options={options}
+            />
+          </div>
         </div>
       </header>
     </>

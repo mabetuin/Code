@@ -5,6 +5,8 @@ const valid = {
   APP_ENV: "development",
   APP_URL: "http://localhost:8080",
   DATABASE_URL: "postgres://user:pass@localhost:5432/db",
+  SMTP_URL: "smtp://localhost:1025",
+  MAIL_FROM: "Code de la route <no-reply@localhost>",
 };
 
 describe("parseEnv", () => {
@@ -47,6 +49,26 @@ describe("parseEnv", () => {
         DATABASE_URL: "postgres://u:change-me-local-only@db:5432/db",
       }),
     ).toThrow(/mot de passe de développement/);
+  });
+
+  it("requires an SMTP server for the e-mails", () => {
+    expect(() => parseEnv({ ...valid, SMTP_URL: undefined })).toThrow(
+      /SMTP_URL : manquante/,
+    );
+    expect(() => parseEnv({ ...valid, SMTP_URL: "http://mail" })).toThrow(
+      /SMTP_URL : invalide/,
+    );
+  });
+
+  it("refuses the development mail catcher in production", () => {
+    expect(() =>
+      parseEnv({
+        ...valid,
+        APP_ENV: "production",
+        APP_URL: "https://example.org",
+        SMTP_URL: "smtp://mailpit:1025",
+      }),
+    ).toThrow(/Mailpit/);
   });
 
   it("accepts the local placeholder outside production", () => {

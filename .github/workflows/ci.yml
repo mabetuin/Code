@@ -27,6 +27,9 @@ jobs:
       APP_ENV: development
       APP_URL: http://localhost:8080
       DATABASE_URL: postgres://code_route:ci-only@localhost:5432/code_route
+      # Aucun courriel ne part en CI : les tests d'intégration utilisent un enregistreur.
+      SMTP_URL: smtp://localhost:1025
+      MAIL_FROM: CI <no-reply@localhost>
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

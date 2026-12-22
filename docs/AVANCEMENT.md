@@ -1,17 +1,42 @@
 # Avancement
 
-| Phase                      | Statut                                 | Date       | Note                                                                                                                                              |
-| -------------------------- | -------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0. Cadrage                 | Validée                                | 2026-12-21 | Voir `CADRAGE.md` (§7 : décisions Q1 à Q6) et `DECISIONS.md`                                                                                      |
-| 1. Socle                   | Validée                                | 2026-12-21 | `make up` affiche l'accueil dans les six langues ; CI verte sur GitHub                                                                            |
-| 2. Règles et contenus      | Validée                                | 2026-12-22 | Un changement de règle daté modifie les contenus liés ; CI verte                                                                                  |
-| 3. Entraînement et examens | Validée                                | 2026-12-22 | Les cinq barèmes passent leurs tests aux limites ; CI verte                                                                                       |
-| 4. Simulation et jeu       | **Terminée, en attente de validation** | 2026-12-22 | Condition de fin atteinte : les 8 scènes sont jouables au clavier, au toucher et en version texte (`tests/e2e/scenes.spec.ts`). Détail ci-dessous |
-| 5. Comptes et hors ligne   | Non commencée                          |            |                                                                                                                                                   |
-| 6. Back-office             | Non commencée                          |            |                                                                                                                                                   |
-| 7. Publicité               | Non commencée                          |            |                                                                                                                                                   |
-| 8. Exploitation            | Non commencée                          |            |                                                                                                                                                   |
-| 9. Recette                 | Non commencée                          |            |                                                                                                                                                   |
+| Phase                      | Statut                                 | Date       | Note                                                                                                                                                                                       |
+| -------------------------- | -------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 0. Cadrage                 | Validée                                | 2026-12-21 | Voir `CADRAGE.md` (§7 : décisions Q1 à Q6) et `DECISIONS.md`                                                                                                                               |
+| 1. Socle                   | Validée                                | 2026-12-21 | `make up` affiche l'accueil dans les six langues ; CI verte sur GitHub                                                                                                                     |
+| 2. Règles et contenus      | Validée                                | 2026-12-22 | Un changement de règle daté modifie les contenus liés ; CI verte                                                                                                                           |
+| 3. Entraînement et examens | Validée                                | 2026-12-22 | Les cinq barèmes passent leurs tests aux limites ; CI verte                                                                                                                                |
+| 4. Simulation et jeu       | Validée                                | 2026-12-22 | Les 8 scènes sont jouables au clavier, au toucher et en version texte ; CI verte                                                                                                           |
+| 5. Comptes et hors ligne   | **Terminée, en attente de validation** | 2026-12-22 | Condition de fin atteinte : export, suppression, accord parental et usage hors ligne testés de bout en bout (`tests/e2e/accounts.spec.ts`, `tests/e2e/offline.spec.ts`). Détail ci-dessous |
+| 6. Back-office             | Non commencée                          |            |                                                                                                                                                                                            |
+| 7. Publicité               | Non commencée                          |            |                                                                                                                                                                                            |
+| 8. Exploitation            | Non commencée                          |            |                                                                                                                                                                                            |
+| 9. Recette                 | Non commencée                          |            |                                                                                                                                                                                            |
+
+## Phase 5 – Comptes et hors ligne
+
+### Ce qui marche (vérifié)
+
+- **Condition de fin** : export, suppression, accord parental et usage hors ligne passent de bout en bout dans Chromium (`tests/e2e/accounts.spec.ts`, `tests/e2e/offline.spec.ts`), courriels lus dans Mailpit.
+- **F12** Compte sans mot de passe, avec une adresse ou une clé d'accès, plus un pays de résidence et une tranche d'âge (« ne pas le dire » possible). Lien de connexion par courriel (15 minutes, usage unique, 5 par heure, même réponse que l'adresse existe ou non) ; clés d'accès WebAuthn (création sans adresse, ajout, retrait, connexion), testées avec l'authentificateur virtuel de Chromium. Session en cookie HttpOnly, en-tête Origin vérifié (D54, D55).
+- **F13** Âge de l'accord parental selon le pays de résidence : France 15 ans et Espagne 14 ans, sourcés ; 16 ans ailleurs, faute de source ouverte (`content/consent-ages.yaml`, `A_VALIDER.md`). Avant l'accord, le compte ne garde aucune progression (403). Le parent reçoit un lien de 7 jours, voit ce que le compte garde, accepte (le compte s'ouvre) ou refuse (suppression immédiate). Testé avec un enfant en France (accord) et en Espagne (refus).
+- **F14** Indicateur de préparation avec son mode de calcul affiché (D60), en tête de la page de progression, indépendant des éléments de jeu. Progression, carnet de révision, résultats d'examen blanc et réglages synchronisés avec le compte, par fusion sans perte (D59) : testé avec deux navigateurs.
+- **F15** Export JSON lisible de toutes les données (sans jeton ni clé publique) et suppression immédiate, sans assistance. Purge des comptes inactifs : préavis 30 jours avant 24 mois, puis suppression (`make purge`, D61), testée en intégration avec une horloge fixée.
+- **F08** Module hors ligne par pays et par langue (`/{langue}/{pays}/offline`) : pages, scripts, styles, images, fichiers des scènes et vidéos (12,1 Mo pour la France en WebM), service worker et Cache API, liste dans IndexedDB. Réseau coupé : leçon, entraînement corrigé et enregistré, scène vidéo jusqu'à la décision ; une page hors module affiche une page « Pas de connexion » en six langues.
+- **API REST** documentée : `/api/v1/openapi.json`, OpenAPI 3.1 généré depuis les schémas Zod ; un test vérifie que chaque route est décrite (D63).
+- Écrans du compte, de la clé d'accès, du hors ligne et de l'accord parental : 360 et 1440 px, clair et sombre, textes allemands, sans violation axe-core ; captures relues et corrigées (lien trop petit sous la progression, « Mein Konto » sur deux lignes, bouton de synchronisation inutile avant l'accord).
+- `make check` : 241 tests, sans avertissement. `make e2e` : 129 tests.
+
+### Ce qui manque ou reste partiel
+
+- **Courriels réels** : aucun ; Mailpit retient tout en développement. Le prestataire SMTP de production reste à choisir (`A_VALIDER.md`).
+- **Purge** : la commande existe, sa planification quotidienne sur le serveur viendra en phase 8.
+- **Âge de l'accord** : Allemagne, Italie, Pays-Bas et les 22 autres États à 16 ans par défaut, à vérifier. Le choix « ne pas le dire » est à confirmer par l'AIPD (D57).
+- **Hors ligne** : testé dans Chromium seulement (Firefox et WebKit en phase 9). Une page gardée hors ligne a le thème choisi au moment du téléchargement. Pas de limite de taille ni d'alerte de stockage plein. Le module se met à jour à la demande, ou page par page quand elle est revue en ligne.
+- **Synchronisation** : un carnet de révision dont l'historique a dépassé 3 000 réponses peut perdre une carte (la fusion garde alors la copie la plus prudente).
+- **Couverture** : pas de seuil sur `comptes` (le prompt n'en exige que sur `regles`, `examens`, `publicite`) ; la logique pure de `comptes` est entièrement testée, l'interface l'est de bout en bout.
+- **Limitation de débit** : par adresse (liens, demandes d'accord) seulement ; par adresse IP en phase 8.
+- **Téléchargements en test local** : Chromium annule les téléchargements écrits sur le disque Windows monté dans WSL ; ils sont écrits dans le dossier temporaire du conteneur (`playwright.config.ts`).
 
 ## Phase 4 – Simulation et jeu
 
@@ -36,7 +61,7 @@
 - **Textes des scènes** : tronc commun en français et en anglais, scènes allemandes en allemand et en anglais ; les autres langues s'affichent en anglais.
 - **Audio** : synthèse vocale de l'appareil, pas d'enregistrement ; les vidéos n'ont pas de son.
 - **Délai du mode Examen** : la France et l'Allemagne n'ont pas de durée sourcée, donc pas de minuterie en mode Examen pour elles.
-- **Progression** dans le navigateur seulement, jusqu'aux comptes (phase 5).
+- **Progression** dans le navigateur seulement, jusqu'aux comptes (résolu en phase 5).
 - **Rendus versionnés dans git** (D47) : à revoir (Git LFS ou stockage objet) avant d'ajouter beaucoup de scènes.
 - Le rendu complet prend environ 15 minutes sur ce poste (WebGL logiciel) ; il n'est pas relancé en CI.
 
@@ -89,7 +114,7 @@
 - **Règles françaises** relevées sur service-public.gouv.fr et non sur le texte du Code (voir `A_VALIDER.md`).
 - **Langue des références de source** : la référence d'une source (par exemple « Service-public.gouv.fr, fiche F19460… ») s'affiche dans sa langue d'origine, sans attribut `lang`.
 - **Interfaces d'édition** des règles et des contenus (F20, F21, F23, F24) : prévues en phase 6. Les services existent et sont testés, sans écran.
-- **OpenAPI** : aucune route métier V1 n'existe encore (l'API publique des règles est F27, en V2, décision D34). Prévue avec la phase 5.
+- **OpenAPI** : aucune route métier V1 n'existait encore (l'API publique des règles est F27, en V2, décision D34). Faite en phase 5 (D63).
 - **Héritées de la phase 1** : Chromium seul testé (Firefox et WebKit en phase 9) ; budgets de performance non mesurés en CI (phase 9) ; fichier `LICENSE` absent ; avertissements tiers à l'installation (`npm ci`) ; paquet `docker-buildx` absent de ce poste ; 4 vulnérabilités modérées dans drizzle-kit (outil de développement, [GHSA-67mh-4wv8-2f99](https://github.com/advisories/GHSA-67mh-4wv8-2f99)).
 
 ## Phase 1 – Socle

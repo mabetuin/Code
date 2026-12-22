@@ -14,6 +14,9 @@ const envSchema = z
     APP_ENV: z.enum(APP_ENVS),
     APP_URL: z.url({ protocol: /^https?$/ }),
     DATABASE_URL: z.string().regex(/^postgres(ql)?:\/\/.+/),
+    /** Outgoing mail (sign-in links, parental consent, deletion notices). Mailpit in development. */
+    SMTP_URL: z.string().regex(/^smtps?:\/\/.+/),
+    MAIL_FROM: z.string().min(3),
   })
   .superRefine((env, ctx) => {
     if (
@@ -24,6 +27,17 @@ const envSchema = z
         code: "custom",
         path: ["DATABASE_URL"],
         message: "mot de passe de développement interdit en production",
+      });
+    }
+    if (
+      env.APP_ENV === "production" &&
+      new URL(env.SMTP_URL).hostname === "mailpit"
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["SMTP_URL"],
+        message:
+          "Mailpit ne sert qu'au développement : aucun courriel ne partirait",
       });
     }
   });
@@ -61,6 +75,9 @@ export function parseEnv(source: Source): Env {
     ].join("\n"),
   );
 }
+
+/** True in the image built by `next build` (the service worker is registered only there). */
+export const isProductionBuild = process.env.NODE_ENV === "production";
 
 let cached: Env | undefined;
 

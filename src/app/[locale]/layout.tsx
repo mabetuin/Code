@@ -8,8 +8,9 @@ import { DemoBanner } from "@/design/components/demo-banner";
 import { SiteFooter } from "@/design/components/site-footer";
 import { SiteHeader } from "@/design/components/site-header";
 import { THEME_COOKIE, parseTheme } from "@/design/theme";
-import { getEnv } from "@/env";
+import { getEnv, isProductionBuild } from "@/env";
 import { routing } from "@/i18n/routing";
+import { ServiceWorker } from "@/offline/service-worker";
 
 export async function generateMetadata({
   params,
@@ -44,6 +45,7 @@ export default async function LocaleLayout({
           <SiteHeader locale={locale} />
           <div className="flex flex-1 flex-col">{children}</div>
           <SiteFooter theme={theme} />
+          <ServiceWorker enabled={isProductionBuild} />
         </NextIntlClientProvider>
       </body>
     </html>
