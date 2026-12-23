@@ -4,8 +4,10 @@ import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { getDb } from "@/db/client";
 import { getContent } from "@/domains/contenus/infra/contents-repository";
+import { JsonLd } from "@/design/components/json-ld";
+import { lessonJsonLd } from "@/domains/contenus/domain/json-ld";
 import { LessonView } from "@/domains/contenus/ui/lesson-view";
-import { isCountryCode } from "@/domains/regles/domain/countries";
+import { countryName, isCountryCode } from "@/domains/regles/domain/countries";
 import { ruleContext } from "@/domains/regles/ui/rule-context";
 import { getEnv } from "@/env";
 import { alternatesFor } from "@/i18n/alternates";
@@ -43,11 +45,22 @@ export default async function NationalLessonPage(props: Props) {
   if (!data) notFound();
   setRequestLocale(data.locale);
   const ctx = await ruleContext(data.country, data.locale);
+  const path = `/${data.locale}/${data.country}/lessons/${data.slug}`;
   return (
-    <LessonView
-      lesson={data.lesson}
-      ctx={ctx}
-      backHref={`/${data.country}/lessons`}
-    />
+    <>
+      <JsonLd
+        data={lessonJsonLd({
+          url: new URL(path, getEnv().APP_URL).href,
+          title: data.lesson.body.title,
+          locale: data.lesson.locale,
+          country: countryName(data.country, data.locale),
+        })}
+      />
+      <LessonView
+        lesson={data.lesson}
+        ctx={ctx}
+        backHref={`/${data.country}/lessons`}
+      />
+    </>
   );
 }

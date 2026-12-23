@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { JsonLd } from "@/design/components/json-ld";
 import { BackLink, PageMain } from "@/design/components/page";
+import { travelJsonLd } from "@/domains/contenus/domain/json-ld";
 import { getDb } from "@/db/client";
 import { getContent } from "@/domains/contenus/infra/contents-repository";
 import { countryName, isCountryCode } from "@/domains/regles/domain/countries";
@@ -59,6 +61,15 @@ export default async function TravelPage({ params }: Props) {
 
   return (
     <PageMain>
+      <JsonLd
+        data={travelJsonLd({
+          url: new URL(`/${locale}/${country}/travel`, getEnv().APP_URL).href,
+          title: sheet.body.title,
+          locale: sheet.locale,
+          country: name,
+          authority: sheet.body.authority,
+        })}
+      />
       <BackLink href={`/${country}`}>{name}</BackLink>
       {sheet.locale !== locale && (
         <p className="mb-6 rounded-lg bg-surface px-4 py-3">

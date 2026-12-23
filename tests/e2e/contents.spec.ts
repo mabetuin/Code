@@ -143,3 +143,28 @@ test("the sign search form works without JavaScript", async ({ browser }) => {
   await expect(page.getByRole("status")).toHaveText("1 panneau");
   await context.close();
 });
+
+test("lessons and travel sheets describe themselves in JSON-LD (D07)", async ({
+  page,
+}) => {
+  const read = async (path: string) => {
+    await page.goto(path);
+    const text = await page
+      .locator('script[type="application/ld+json"]')
+      .textContent();
+    return JSON.parse(text ?? "{}") as Record<string, unknown>;
+  };
+  expect(await read("/de/fr/lessons/speed-limits")).toMatchObject({
+    "@type": "LearningResource",
+    inLanguage: expect.any(String),
+    about: { "@type": "Country", name: "Frankreich" },
+  });
+  expect(await read("/fr/lessons/blind-spots")).toMatchObject({
+    "@type": "LearningResource",
+  });
+  expect(await read("/fr/it/travel")).toMatchObject({
+    "@type": "WebPage",
+    about: { name: "Italie" },
+    citation: { url: expect.stringMatching(/^https:\/\//) },
+  });
+});

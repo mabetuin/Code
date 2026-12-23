@@ -4,6 +4,8 @@ import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { getDb } from "@/db/client";
 import { getContent } from "@/domains/contenus/infra/contents-repository";
+import { JsonLd } from "@/design/components/json-ld";
+import { lessonJsonLd } from "@/domains/contenus/domain/json-ld";
 import { LessonView } from "@/domains/contenus/ui/lesson-view";
 import { isCountryCode } from "@/domains/regles/domain/countries";
 import { ruleContext } from "@/domains/regles/ui/rule-context";
@@ -46,5 +48,17 @@ export default async function CommonLessonPage(props: Props) {
       : "/lessons";
   // The common core never cites a national rule: no country rules are loaded.
   const ctx = await ruleContext(null, data.locale);
-  return <LessonView lesson={data.lesson} ctx={ctx} backHref={back} />;
+  const path = `/${data.locale}/lessons/${data.slug}`;
+  return (
+    <>
+      <JsonLd
+        data={lessonJsonLd({
+          url: new URL(path, getEnv().APP_URL).href,
+          title: data.lesson.body.title,
+          locale: data.lesson.locale,
+        })}
+      />
+      <LessonView lesson={data.lesson} ctx={ctx} backHref={back} />
+    </>
+  );
 }

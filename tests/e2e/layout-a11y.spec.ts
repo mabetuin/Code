@@ -28,6 +28,13 @@ const PAGES = [
   { slug: "account-passkey-de", path: "/de/account/passkey" },
   { slug: "offline-de-fr", path: "/de/fr/offline" },
   { slug: "notfound-de", path: "/de/xx" },
+  // Added for the acceptance (phase 9): every V1 route is checked.
+  { slug: "country-fr-fr", path: "/fr/fr" },
+  { slug: "lessons-de-common", path: "/de/lessons" },
+  { slug: "compare-de", path: "/de/compare" },
+  { slug: "signs-de-octagon", path: "/de/signs?shape=octagon" },
+  { slug: "account-link-de", path: "/de/account/link" },
+  { slug: "parental-consent-de", path: "/de/parental-consent" },
 ];
 const VIEWPORTS = [
   { width: 360, height: 800 },
@@ -78,4 +85,20 @@ for (const { slug, path } of PAGES) {
       });
     }
   }
+}
+
+/** N10: from a 320 px screen, nothing scrolls sideways and axe-core stays clean. */
+for (const { slug, path } of PAGES) {
+  test(`${slug} 320px`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(path);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow, "horizontal overflow at 320 px").toBeLessThanOrEqual(0);
+    const axe = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(axe.violations, JSON.stringify(axe.violations, null, 2)).toEqual([]);
+  });
 }

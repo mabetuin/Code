@@ -1,17 +1,44 @@
 # Avancement
 
-| Phase                      | Statut                                 | Date       | Note                                                                                                                                           |
-| -------------------------- | -------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0. Cadrage                 | Validée                                | 2026-12-21 | Voir `CADRAGE.md` (§7 : décisions Q1 à Q6) et `DECISIONS.md`                                                                                   |
-| 1. Socle                   | Validée                                | 2026-12-21 | `make up` affiche l'accueil dans les six langues ; CI verte sur GitHub                                                                         |
-| 2. Règles et contenus      | Validée                                | 2026-12-22 | Un changement de règle daté modifie les contenus liés ; CI verte                                                                               |
-| 3. Entraînement et examens | Validée                                | 2026-12-22 | Les cinq barèmes passent leurs tests aux limites ; CI verte                                                                                    |
-| 4. Simulation et jeu       | Validée                                | 2026-12-22 | Les 8 scènes sont jouables au clavier, au toucher et en version texte ; CI verte                                                               |
-| 5. Comptes et hors ligne   | Validée                                | 2026-12-22 | Export, suppression, accord parental et usage hors ligne testés de bout en bout ; CI verte                                                     |
-| 6. Back-office             | Validée                                | 2026-12-22 | Un cycle complet testé avec chaque rôle ; traductions validées par l'expert du pays ; CI verte                                                 |
-| 7. Publicité               | Validée                                | 2026-12-22 | Les tests d'interdiction passent sans identifiant réel ; couverture de `publicite` ≥ 80 % ; CI verte                                           |
-| 8. Exploitation            | **Terminée, en attente de validation** | 2026-12-23 | Condition de fin atteinte : restauration réussie en local depuis une sauvegarde chiffrée (`make restore-test`, aussi en CI). Détail ci-dessous |
-| 9. Recette                 | Non commencée                          |            |                                                                                                                                                |
+| Phase                      | Statut        | Date       | Note                                                                                                       |
+| -------------------------- | ------------- | ---------- | ---------------------------------------------------------------------------------------------------------- |
+| 0. Cadrage                 | Validée       | 2026-12-21 | Voir `CADRAGE.md` (§7 : décisions Q1 à Q6) et `DECISIONS.md`                                               |
+| 1. Socle                   | Validée       | 2026-12-21 | `make up` affiche l'accueil dans les six langues ; CI verte sur GitHub                                     |
+| 2. Règles et contenus      | Validée       | 2026-12-22 | Un changement de règle daté modifie les contenus liés ; CI verte                                           |
+| 3. Entraînement et examens | Validée       | 2026-12-22 | Les cinq barèmes passent leurs tests aux limites ; CI verte                                                |
+| 4. Simulation et jeu       | Validée       | 2026-12-22 | Les 8 scènes sont jouables au clavier, au toucher et en version texte ; CI verte                           |
+| 5. Comptes et hors ligne   | Validée       | 2026-12-22 | Export, suppression, accord parental et usage hors ligne testés de bout en bout ; CI verte                 |
+| 6. Back-office             | Validée       | 2026-12-22 | Un cycle complet testé avec chaque rôle ; traductions validées par l'expert du pays ; CI verte             |
+| 7. Publicité               | Validée       | 2026-12-22 | Les tests d'interdiction passent sans identifiant réel ; couverture de `publicite` ≥ 80 % ; CI verte       |
+| 8. Exploitation            | Validée       | 2026-12-23 | Restauration réussie en local depuis une sauvegarde chiffrée (`make restore-test`, aussi en CI) ; CI verte |
+| 9. Recette                 | Non commencée |            |                                                                                                            |
+
+## Phase 9 – Recette
+
+### Ce qui marche (vérifié)
+
+- **Condition de fin** : `docs/RECETTE.md` couvre, ligne par ligne, les 31 exigences fonctionnelles V1, les règles de conception, d'interface et de publicité, les 14 exigences non fonctionnelles, les contenus, les données personnelles et l'IA, l'architecture, les 9 règles non négociables et la qualité attendue. Chaque ligne a un statut (conforme, partiel, non conforme, hors du code), une preuve (test ou fichier) et sa réserve. Synthèse : 75 conformes, 19 partielles, 4 non conformes, 7 hors du code, sur 105 lignes.
+- **axe-core sur tous les parcours V1** : 6 routes ajoutées (page d'un pays, liste du tronc commun, choix de la comparaison, panneaux filtrés, lien de connexion, accord parental), soit 26 pages à 360 et 1440 px dans les deux thèmes, plus un passage à 320 px sur chacune.
+- **Budgets mesurés en laboratoire et lancés par la CI** (`tests/e2e/budgets.spec.ts`, mobile lent, cache vide) : leçons de 230 à 239 Ko (budget 1 Mo) ; LCP de 0,42 à 0,50 s sur 12 pages (budget 2,5 s) ; CLS au plus 0,087 (budget 0,1) ; réaction à une réponse en 56 ms. Poids des scènes vérifié à chaque commit (`scene-files.test.ts`).
+- **Compatibilité (N10)** : parcours principaux dans Chromium, Firefox et WebKit, à 320 px (`tests/e2e/compat.spec.ts`).
+- **Liste des vérifications WCAG 2.2 AA manuelles** : section 9 de `RECETTE.md`, critère par critère, avec ce qu'il faut vérifier sur ce site.
+- **Registre des systèmes d'IA** : `docs/REGISTRE_IA.md` (aucun système d'IA dans le produit ; IA utilisée pour rédiger les brouillons et le code, sous contrôle humain).
+- **Écarts trouvés et corrigés pendant la recette** :
+  - JSON-LD promis par D07, absent jusque-là : ajouté aux leçons et aux fiches voyageur (testé) ;
+  - leçon allemande trop large à 320 px : une valeur de règle écrite en toutes lettres ne passait pas à la ligne (corrigé) ;
+  - `make help` ne listait ni `make e2e` ni `make dev` (corrigé) ;
+  - premières mesures de budgets faussées par le service worker, qui servait les fichiers depuis son cache (bloqué pendant la mesure).
+- `make check` : 354 tests, sans avertissement. `make e2e` : 223 tests (Chromium, Firefox, WebKit, publicité, limites, budgets).
+
+### Ce qui manque ou reste partiel
+
+Le détail est dans `RECETTE.md`. Les points principaux :
+
+- **Non conformes** : N02 (aucune version facile à lire des fiches voyageur), N04 (charge locale saturée vers 130 requêtes par seconde), volumes de contenu V1 (7 leçons, 166 questions, 8 scènes, contre des centaines attendues).
+- **Hors du code** : AIPD, audit d'accessibilité, test d'intrusion, tests utilisateurs, supervision externe, hébergement, contrats.
+- **Partiels** : audio des leçons par synthèse vocale, âges de l'accord parental non sourcés pour trois pays, plateforme de consentement non choisie, panneau de vitesse non rendu dans les scènes, navigateurs testés dans les versions de Playwright seulement, OpenID Connect absent (D07), environnements de recette et de préproduction inexistants, ajout d'un pays qui demande une ligne de code.
+- **Marges faibles** : CLS de 0,071 à 0,087 sur les leçons et la page du compte (seuil 0,1).
+- **Non relancé** : `make scenes` (vérifié en phase 4, environ 15 minutes de rendu).
 
 ## Phase 8 – Exploitation
 

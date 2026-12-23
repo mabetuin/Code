@@ -22,7 +22,7 @@ export default defineConfig({
     {
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
-      testIgnore: ["ads.spec.ts", "rate-limit.spec.ts"],
+      testIgnore: ["ads.spec.ts", "rate-limit.spec.ts", "budgets.spec.ts"],
     },
     // Advertising switches site-wide settings on: it runs alone, after the rest.
     {
@@ -31,11 +31,32 @@ export default defineConfig({
       testMatch: "ads.spec.ts",
       dependencies: ["chromium"],
     },
-    // Uses up the sign-in allowance of the test address: last of all.
+    // Uses up the sign-in allowance of the test address, then waits for it.
     {
       name: "limits",
       testMatch: "rate-limit.spec.ts",
       dependencies: ["ads"],
+    },
+    // N10: the main journeys in the two other engines, at 320 px. After
+    // Chromium: three engines at once exhaust the memory of a 7 GB machine.
+    {
+      name: "firefox",
+      use: { ...devices["Desktop Firefox"] },
+      testMatch: "compat.spec.ts",
+      dependencies: ["chromium"],
+    },
+    {
+      name: "webkit",
+      use: { ...devices["Desktop Safari"] },
+      testMatch: "compat.spec.ts",
+      dependencies: ["chromium"],
+    },
+    // Lab budgets: last and alone, so that no other test shares the processor.
+    {
+      name: "budgets",
+      use: { ...devices["Pixel 7"] },
+      testMatch: "budgets.spec.ts",
+      dependencies: ["limits", "firefox", "webkit"],
     },
   ],
 });

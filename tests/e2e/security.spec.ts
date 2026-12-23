@@ -50,8 +50,9 @@ test.describe("security headers", () => {
     expect(first.headers()["x-powered-by"]).toBeUndefined();
 
     await page.goto("/fr/fr");
+    // Executable scripts only: a JSON-LD data block is never run.
     const scripts = await page
-      .locator("script")
+      .locator("script:not([type='application/ld+json'])")
       .evaluateAll((nodes) => nodes.map((n) => (n as HTMLScriptElement).nonce));
     expect(scripts.length).toBeGreaterThan(0);
     for (const value of scripts) expect(value).not.toBe("");

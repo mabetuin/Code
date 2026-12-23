@@ -88,3 +88,13 @@ Ce que Claude ne peut ni faire ni déclarer fait. Rien ici n'est simulé.
 | Test de charge N04 (5 000 examens simultanés) sur l'infrastructure de production, injecteur séparé                                                                                                                                                               | Porteur, exploitation                        | Avant l'ouverture         |
 | Test d'intrusion externe (N07, OWASP ASVS niveau 2)                                                                                                                                                                                                              | Porteur                                      | Avant l'ouverture         |
 | Redémarrages après mise à jour du noyau : annoncés et faits à la main (redémarrage automatique coupé)                                                                                                                                                            | Exploitation                                 | À planifier               |
+
+## Recette (phase 9)
+
+| Sujet                                                                                                                                    | Responsable supposé | Statut                                    |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------- | ----------------------------------------- |
+| Version facile à lire des fiches voyageur (N02) : à rédiger, puis à faire relire par des utilisateurs                                    | Porteur, rédaction  | À faire                                   |
+| OpenID Connect demandé par le cahier (§7) : la V1 se connecte par lien et clé d'accès (D07). Confirmer l'écart ou prévoir un fournisseur | Porteur             | À trancher                                |
+| Revue semestrielle de chaque pays (cahier §5) : aucune échéance ni rappel dans le back-office                                            | Porteur             | À décider                                 |
+| Audit d'accessibilité externe avec la liste manuelle de `RECETTE.md` (section 9)                                                         | Porteur             | À commander                               |
+| Ajouter un pays demande d'inscrire son code et ses langues officielles dans `src/domains/regles/domain/countries.ts`                     | Exploitation        | À accepter ou à déplacer en configuration |
