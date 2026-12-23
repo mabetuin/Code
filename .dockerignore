@@ -13,3 +13,7 @@ docs
 .scene-build
 .scene-frames
 tools
+.playwright-auth
+.backup
+ops
+tests

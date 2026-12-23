@@ -1,17 +1,55 @@
 # Avancement
 
-| Phase                      | Statut                                 | Date       | Note                                                                                                                                                              |
-| -------------------------- | -------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0. Cadrage                 | Validée                                | 2026-12-21 | Voir `CADRAGE.md` (§7 : décisions Q1 à Q6) et `DECISIONS.md`                                                                                                      |
-| 1. Socle                   | Validée                                | 2026-12-21 | `make up` affiche l'accueil dans les six langues ; CI verte sur GitHub                                                                                            |
-| 2. Règles et contenus      | Validée                                | 2026-12-22 | Un changement de règle daté modifie les contenus liés ; CI verte                                                                                                  |
-| 3. Entraînement et examens | Validée                                | 2026-12-22 | Les cinq barèmes passent leurs tests aux limites ; CI verte                                                                                                       |
-| 4. Simulation et jeu       | Validée                                | 2026-12-22 | Les 8 scènes sont jouables au clavier, au toucher et en version texte ; CI verte                                                                                  |
-| 5. Comptes et hors ligne   | Validée                                | 2026-12-22 | Export, suppression, accord parental et usage hors ligne testés de bout en bout ; CI verte                                                                        |
-| 6. Back-office             | Validée                                | 2026-12-22 | Un cycle complet testé avec chaque rôle ; traductions validées par l'expert du pays ; CI verte                                                                    |
-| 7. Publicité               | **Terminée, en attente de validation** | 2026-12-22 | Condition de fin atteinte : les tests d'interdiction passent sans identifiant réel (`tests/e2e/ads.spec.ts`), couverture de `publicite` ≥ 80 %. Détail ci-dessous |
-| 8. Exploitation            | Non commencée                          |            |                                                                                                                                                                   |
-| 9. Recette                 | Non commencée                          |            |                                                                                                                                                                   |
+| Phase                      | Statut                                 | Date       | Note                                                                                                                                           |
+| -------------------------- | -------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0. Cadrage                 | Validée                                | 2026-12-21 | Voir `CADRAGE.md` (§7 : décisions Q1 à Q6) et `DECISIONS.md`                                                                                   |
+| 1. Socle                   | Validée                                | 2026-12-21 | `make up` affiche l'accueil dans les six langues ; CI verte sur GitHub                                                                         |
+| 2. Règles et contenus      | Validée                                | 2026-12-22 | Un changement de règle daté modifie les contenus liés ; CI verte                                                                               |
+| 3. Entraînement et examens | Validée                                | 2026-12-22 | Les cinq barèmes passent leurs tests aux limites ; CI verte                                                                                    |
+| 4. Simulation et jeu       | Validée                                | 2026-12-22 | Les 8 scènes sont jouables au clavier, au toucher et en version texte ; CI verte                                                               |
+| 5. Comptes et hors ligne   | Validée                                | 2026-12-22 | Export, suppression, accord parental et usage hors ligne testés de bout en bout ; CI verte                                                     |
+| 6. Back-office             | Validée                                | 2026-12-22 | Un cycle complet testé avec chaque rôle ; traductions validées par l'expert du pays ; CI verte                                                 |
+| 7. Publicité               | Validée                                | 2026-12-22 | Les tests d'interdiction passent sans identifiant réel ; couverture de `publicite` ≥ 80 % ; CI verte                                           |
+| 8. Exploitation            | **Terminée, en attente de validation** | 2026-12-23 | Condition de fin atteinte : restauration réussie en local depuis une sauvegarde chiffrée (`make restore-test`, aussi en CI). Détail ci-dessous |
+| 9. Recette                 | Non commencée                          |            |                                                                                                                                                |
+
+## Phase 8 – Exploitation
+
+### Ce qui marche (vérifié)
+
+- **Condition de fin** : `make restore-test` arrête l'application, fait une sauvegarde chiffrée vers le stockage S3 local, vérifie que le fichier stocké est illisible sans la clé, restaure dans une base à part, compare les 28 tables une à une (nombre de lignes et somme de contrôle du contenu), remplace la base en service, compare de nouveau, redémarre et contrôle la santé : identiques. Ajouté à l'intégration continue.
+- **Répétition de la production** (`make rehearsal`, en local, HTTPS par le certificat local de Caddy) : premier déploiement, en-têtes de sécurité en HTTPS (HSTS, CSP avec `upgrade-insecure-requests`, redirection HTTP → HTTPS) ; une version qui ne démarre pas est refusée et la précédente reste servie ; déploiement suivant précédé d'une sauvegarde ; retour arrière manuel ; restauration avec la clé privée apportée, puis remplacement ; contrôles internes. Tout ce que la répétition crée est retiré à la fin.
+- **Image de production** : sans npm ni code source, utilisateur non root, code en lecture seule, disque en lecture seule en production, aucune capacité Linux ; version (commit) gravée dans l'image et renvoyée par `/api/health` (D78).
+- **Déploiement** (`ops/deploy.sh`) : images construites depuis le commit, sauvegarde, migrations, remplacement du conteneur, contrôle de santé et de la version servie, retour automatique en cas d'échec ; `--rollback` ; un seul déploiement à la fois (D83).
+- **Sauvegarde** : horaire (minuteur systemd), chiffrée par age avec la clé publique seulement, envoyée par rclone vers tout stockage compatible S3, 30 jours de conservation, jamais la dernière retirée. Restauration en deux temps, sans suppression (D81, D82). MinIO n'étant plus publié en image, le stockage local est `rclone serve s3`.
+- **Serveur** : `ops/install-server.sh`, rejouable (mises à jour de sécurité automatiques, pare-feu, SSH par clé avec garde contre le verrouillage, fail2ban, Docker officiel, journaux limités, compte d'exploitation, minuteurs de sauvegarde, de purge et de contrôle). Vérifié par shellcheck, **pas exécuté sur un VPS** (voir plus bas).
+- **En-têtes de sécurité** : CSP avec un nonce par page, sans `eval`, tiers fermés tant que la publicité est coupée et toujours sur l'examen blanc et le back-office ; `nosniff`, `DENY`, `Referrer-Policy`, `Cross-Origin-Opener-Policy`, `Permissions-Policy` ; HSTS en production (D79). Testé de bout en bout : un nonce différent par page, porté par tous les scripts, aucune violation de CSP sur huit parcours.
+- **Limitation de débit** par adresse IP (connexion, écritures, lectures), 429 avec `Retry-After` ; une adresse forgée dans `X-Forwarded-For` ne contourne rien (testé) (D80).
+- **Journaux** JSON, adresses IP tronquées, jetons retirés, rotation ; **supervision** interne toutes les 5 minutes avec alerte vers un webhook facultatif (D84).
+- **Documentation** : `docs/EXPLOITATION.md` (installation, mise à jour, sauvegarde, restauration, supervision, journaux, sécurité, incident, changement d'hébergeur, test de charge).
+- **Défauts trouvés et corrigés en route** : depuis l'identifiant de déploiement, les fichiers statiques portent `?dpl=<version>` et le hors ligne ne les retrouvait plus (service worker corrigé) ; Zod testait `eval`, bloqué par la CSP (réglé en `jitless`) ; à 1 200 lectures par minute, les préchargements de Next.js faisaient déjà bloquer un seul navigateur rapide (limites relevées) ; Docker Compose laissait les variables du shell écraser celles de `.env` (`ops/dc.sh` lance Compose dans un environnement vide).
+- `make check` : 341 tests, sans avertissement. `make e2e` : 151 tests.
+
+### Test de charge (local, ne vérifie pas N04)
+
+Poste de développement (WSL, 16 processeurs logiques, 7 Go), injecteur k6 et pile Docker sur la même machine, une instance de l'application. Scénario pessimiste : chaque candidat recharge la page de l'examen **et** le module hors ligne complet de son pays toutes les 3 à 7 s.
+
+| Candidats simultanés | Requêtes par seconde | API p95 | Page p95 | Erreurs |
+| -------------------- | -------------------- | ------- | -------- | ------- |
+| 100                  | 34                   | 31 ms   | 34 ms    | 0 %     |
+| 1 000                | 131                  | 8,3 s   | 7,4 s    | 0 %     |
+
+L'instance sature vers 130 requêtes par seconde avec ce mélange (environ 74 Ko par passage, page et module, lus en base à chaque appel, sans cache). **N04 (5 000 examens, API ≤ 500 ms au 95e centile) n'est pas tenu en l'état** et ne peut de toute façon être mesuré que sur l'infrastructure de production. Pistes avant l'ouverture : mettre en cache le module par pays et langue, un scénario réaliste (une page par examen, puis les réponses), plusieurs instances derrière Caddy (compteur de limitation partagé).
+
+### Ce qui manque ou reste partiel
+
+- **Rien n'est installé sur un serveur réel** : ni VPS, ni domaine, ni stockage S3, ni SMTP, ni supervision externe ne sont choisis (`A_VALIDER.md`). `install-server.sh` n'a été vérifié que par shellcheck ; le reste de la chaîne est répété en local.
+- **Supervision externe (N05)** et canal d'alerte : à choisir ; seule la partie interne existe.
+- **Une seule instance** : limitation de débit en mémoire, clé des Server Actions propre à chaque construction, coupure de quelques secondes absorbée par Caddy pendant un déploiement.
+- **Base** : l'application utilise le compte propriétaire de la base ; un rôle aux droits réduits reste à créer.
+- **Back-office** : même session que les apprenants (clé d'accès et session courte à décider).
+- **N07** : aucun test d'intrusion ; ASVS niveau 2 non vérifié.
+- **Journaux** : conservation de quelques jours seulement (rotation locale), pas de centralisation.
 
 ## Phase 7 – Publicité
 
@@ -34,7 +72,7 @@
 - **Emplacements** : un seul posé par page (en fin de contenu, pour ne rien déplacer) ; deuxième emplacement de la fiche voyageur et des panneaux prévu dans les règles mais non placé ; « résultats d'une série » sans publicité en V1.
 - **Seuils N01 et N03 avec publicité** (budgets de poids et de vitesse) : non mesurés, phase 9.
 - **Annonces sans traceur** (vente directe, F42) : V2 ; un refus laisse donc l'emplacement vide.
-- **CSP** : les en-têtes de sécurité qui autoriseront le domaine AdSense et la plateforme viendront en phase 8.
+- **CSP** : les en-têtes de sécurité qui autoriseront le domaine AdSense et la plateforme viendront en phase 8 (fait : D79).
 
 ## Phase 6 – Back-office
 
@@ -56,7 +94,7 @@
 - **Structure des contenus** : le back-office modifie les textes un par un ; ajouter une section, une réponse ou une image, ou changer les règles citées, passe encore par les fichiers YAML. Pas de création de contenu depuis le back-office.
 - **Back-office en français seulement** (CLAUDE.md) : les captures sont en français, pas en allemand ; seules les pages publiques du signalement sont testées en allemand.
 - **Formulaire de signalement** : il demande JavaScript (les formulaires du back-office fonctionnent sans).
-- **Limitation de débit** : en base, par empreinte d'adresse ; la limitation générale par adresse IP au frontal viendra en phase 8. Les signalements ne sont pas notifiés par courriel aux équipes.
+- **Limitation de débit** : en base, par empreinte d'adresse ; la limitation générale par adresse IP au frontal viendra en phase 8 (fait dans l'application : D80). Les signalements ne sont pas notifiés par courriel aux équipes.
 - **Accès éditorial** : même session de 30 jours que les apprenants ; clé d'accès obligatoire et session courte à décider avant la production (`A_VALIDER.md`).
 - **Volume** : le tableau « À faire » lit tous les contenus à chaque affichage ; suffisant pour la démonstration, à paginer avant 27 pays.
 - **XLIFF** : les groupes (`<group>`) et les balises en ligne ne sont pas lus ; les placeholders `{{rule:…}}` restent du texte.
@@ -79,12 +117,12 @@
 ### Ce qui manque ou reste partiel
 
 - **Courriels réels** : aucun ; Mailpit retient tout en développement. Le prestataire SMTP de production reste à choisir (`A_VALIDER.md`).
-- **Purge** : la commande existe, sa planification quotidienne sur le serveur viendra en phase 8.
+- **Purge** : la commande existe, sa planification quotidienne sur le serveur viendra en phase 8 (fait : minuteur `code-route-purge`).
 - **Âge de l'accord** : Allemagne, Italie, Pays-Bas et les 22 autres États à 16 ans par défaut, à vérifier. Le choix « ne pas le dire » est à confirmer par l'AIPD (D57).
 - **Hors ligne** : testé dans Chromium seulement (Firefox et WebKit en phase 9). Une page gardée hors ligne a le thème choisi au moment du téléchargement. Pas de limite de taille ni d'alerte de stockage plein. Le module se met à jour à la demande, ou page par page quand elle est revue en ligne.
 - **Synchronisation** : un carnet de révision dont l'historique a dépassé 3 000 réponses peut perdre une carte (la fusion garde alors la copie la plus prudente).
 - **Couverture** : pas de seuil sur `comptes` (le prompt n'en exige que sur `regles`, `examens`, `publicite`) ; la logique pure de `comptes` est entièrement testée, l'interface l'est de bout en bout.
-- **Limitation de débit** : par adresse (liens, demandes d'accord) seulement ; par adresse IP en phase 8.
+- **Limitation de débit** : par adresse (liens, demandes d'accord) seulement ; par adresse IP en phase 8 (fait : D80).
 - **Téléchargements en test local** : Chromium annule les téléchargements écrits sur le disque Windows monté dans WSL ; ils sont écrits dans le dossier temporaire du conteneur (`playwright.config.ts`).
 
 ## Phase 4 – Simulation et jeu

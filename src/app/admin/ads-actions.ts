@@ -18,6 +18,7 @@ import {
   savePlacement,
   saveSettings,
 } from "@/domains/publicite/infra/ads-repository";
+import { forgetAdsCspCache } from "@/domains/publicite/infra/ads-csp";
 import { getEnv } from "@/env";
 
 /** Advertising is managed by the administrator of the roles, not by editors. */
@@ -44,6 +45,7 @@ export async function toggleAdsAction(formData: FormData) {
   const settings = await loadSettings(getDb());
   const enabled = formData.get("enabled") === "true";
   await saveSettings(getDb(), { ...settings, enabled }, by);
+  forgetAdsCspCache();
   redirect(`/admin/ads?ok=${enabled ? "ads_on" : "ads_off"}`);
 }
 
@@ -62,6 +64,7 @@ export async function saveAdSettingsAction(formData: FormData) {
   });
   if (!parsed.success) redirect("/admin/ads?err=invalid");
   await saveSettings(getDb(), parsed.data, by);
+  forgetAdsCspCache();
   redirect("/admin/ads?ok=ads_settings");
 }
 

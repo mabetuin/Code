@@ -1,0 +1,10 @@
+[Unit]
+Description=code-route : contrôles internes (santé, sauvegarde, disque)
+After=docker.service
+OnFailure=code-route-alert@%n.service
+
+[Service]
+Type=oneshot
+User=@DEPLOY_USER@
+WorkingDirectory=@APP_DIR@
+ExecStart=@APP_DIR@/ops/watch.sh

@@ -1,0 +1,11 @@
+[Unit]
+Description=code-route : préavis et suppression des comptes inactifs (24 mois, préavis de 30 jours)
+After=docker.service
+Requires=docker.service
+OnFailure=code-route-alert@%n.service
+
+[Service]
+Type=oneshot
+User=@DEPLOY_USER@
+WorkingDirectory=@APP_DIR@
+ExecStart=@APP_DIR@/ops/dc.sh run --rm migrate npm run accounts:purge

@@ -168,6 +168,20 @@ export type AdDecision =
         | "minor";
     };
 
+/**
+ * True when some page may show an ad: switch on, provider and consent platform
+ * set. The security headers open third-party frames only then (D79).
+ */
+export function adsMayRun(settings: AdSettings): boolean {
+  return (
+    settings.enabled &&
+    settings.provider !== "none" &&
+    Boolean(settings.adsenseClient) &&
+    settings.cmp !== "none" &&
+    Boolean(settings.cmpScriptUrl)
+  );
+}
+
 export function adDecision(input: {
   settings: AdSettings;
   placements: readonly Placement[];

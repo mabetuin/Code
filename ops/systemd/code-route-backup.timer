@@ -1,0 +1,10 @@
+[Unit]
+Description=code-route : sauvegarde toutes les heures (N06, perte de données ≤ 1 h)
+
+[Timer]
+OnCalendar=hourly
+RandomizedDelaySec=2min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

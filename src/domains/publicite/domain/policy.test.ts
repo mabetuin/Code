@@ -3,6 +3,7 @@ import {
   BLOCKED_CATEGORIES,
   DEFAULT_SETTINGS,
   adDecision,
+  adsMayRun,
   ageTreatmentFor,
   maxSlots,
   placementFor,
@@ -37,6 +38,18 @@ const where = {
   locale: "de",
 };
 const anonymous = { kind: "anonymous" as const };
+
+describe("adsMayRun (opens the security headers to third parties)", () => {
+  it("needs the switch, a provider and a consent platform", () => {
+    expect(adsMayRun(settings)).toBe(true);
+    expect(adsMayRun(DEFAULT_SETTINGS)).toBe(false);
+    expect(adsMayRun({ ...settings, enabled: false })).toBe(false);
+    expect(adsMayRun({ ...settings, provider: "none" })).toBe(false);
+    expect(adsMayRun({ ...settings, adsenseClient: null })).toBe(false);
+    expect(adsMayRun({ ...settings, cmp: "none" })).toBe(false);
+    expect(adsMayRun({ ...settings, cmpScriptUrl: null })).toBe(false);
+  });
+});
 
 describe("pages with and without advertising (specification §6)", () => {
   it("allows two slots on information pages, one on the home page", () => {

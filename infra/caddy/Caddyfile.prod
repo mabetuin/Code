@@ -1,0 +1,27 @@
+# Frontal de production : HTTPS automatique (Let's Encrypt) pour SITE_DOMAIN.
+# Seuls les ports 80 et 443 de l'hôte sont ouverts (install-server.sh).
+{
+	admin off
+	servers {
+		timeouts {
+			read_header 10s
+			read_body 30s
+			idle 2m
+		}
+	}
+}
+
+import common.caddy
+
+{$SITE_DOMAIN} {
+	import security
+	import logs
+	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	encode zstd gzip
+	# Pendant le remplacement du conteneur (déploiement), les requêtes
+	# attendent l'application jusqu'à 30 s au lieu d'échouer.
+	reverse_proxy app:3000 {
+		lb_try_duration 30s
+		lb_try_interval 250ms
+	}
+}

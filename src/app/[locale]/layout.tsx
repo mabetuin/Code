@@ -7,6 +7,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DemoBanner } from "@/design/components/demo-banner";
 import { SiteFooter } from "@/design/components/site-footer";
 import { SiteHeader } from "@/design/components/site-header";
+import { StrictCsp } from "@/design/components/strict-csp";
 import { THEME_COOKIE, parseTheme } from "@/design/theme";
 import { getEnv, isProductionBuild } from "@/env";
 import { routing } from "@/i18n/routing";
@@ -40,6 +41,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} data-theme={theme === "system" ? undefined : theme}>
       <body className="flex min-h-dvh flex-col bg-bg font-sans text-fg antialiased">
+        <StrictCsp />
         <NextIntlClientProvider>
           <DemoBanner />
           <SiteHeader locale={locale} />

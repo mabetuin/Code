@@ -2,7 +2,7 @@
 
 Plateforme web pour apprendre le code de la route de chaque État membre de l'Union européenne, dans une langue choisie indépendamment du pays. La V1 couvre la France, l'Allemagne, l'Espagne, l'Italie et les Pays-Bas, en six langues d'interface (français, anglais, allemand, espagnol, italien, néerlandais).
 
-> **État : phase 7 (publicité) terminée.** Leçons, fiches voyageur, comparaison, panneaux, entraînement, test de positionnement, révision, examen blanc au format de chacun des cinq pays, huit scènes 3D précalculées, comptes sans mot de passe (lien par courriel ou clé d'accès), accord parental, export et suppression du compte, indicateur de préparation, modules hors ligne, back-office éditorial (rôles par pays et par langue, validation, historique, XLIFF) signalement d'erreur et publicité (coupée par défaut, sans fournisseur choisi) fonctionnent sur un contenu de démonstration : 56 règles sourcées, 7 leçons, 166 questions, 8 scènes (voir [docs/AVANCEMENT.md](docs/AVANCEMENT.md)). Tout contenu affiché est une **démonstration non validée** par un expert. En développement, aucun courriel ne part : Mailpit les retient sur <http://localhost:8025>.
+> **État : phase 8 (exploitation) terminée.** Leçons, fiches voyageur, comparaison, panneaux, entraînement, test de positionnement, révision, examen blanc au format de chacun des cinq pays, huit scènes 3D précalculées, comptes sans mot de passe (lien par courriel ou clé d'accès), accord parental, export et suppression du compte, indicateur de préparation, modules hors ligne, back-office éditorial (rôles par pays et par langue, validation, historique, XLIFF) signalement d'erreur, publicité (coupée par défaut, sans fournisseur choisi) et outillage d'exploitation (image de production, déploiement avec retour arrière, sauvegarde chiffrée et restauration testées en local, en-têtes de sécurité, limitation de débit) fonctionnent sur un contenu de démonstration : 56 règles sourcées, 7 leçons, 166 questions, 8 scènes (voir [docs/AVANCEMENT.md](docs/AVANCEMENT.md)). Tout contenu affiché est une **démonstration non validée** par un expert. En développement, aucun courriel ne part : Mailpit les retient sur <http://localhost:8025>.
 
 Le besoin est décrit dans [docs/cahier-des-charges.md](docs/cahier-des-charges.md), le plan dans [docs/CADRAGE.md](docs/CADRAGE.md).
 
@@ -52,10 +52,18 @@ Le fichier `.env` créé automatiquement contient des valeurs de **développemen
 | `make check`  | Format, lint, types, tests unitaires et d'intégration avec couverture. Doit passer sans avertissement                                                                                                                                                             |
 | `make e2e`    | Tests de bout en bout et d'accessibilité (Playwright et axe-core), à lancer après `make up`. Les captures sont dans `test-results/screens/`                                                                                                                       |
 | `make admin`  | Nomme administrateur des rôles un compte existant : `make admin EMAIL=adresse`. Les autres rôles s'attribuent ensuite dans le back-office                                                                                                                         |
-| `make purge`  | Envoie les préavis et supprime les comptes inactifs depuis 24 mois (tâche quotidienne, planifiée sur le serveur en phase 8)                                                                                                                                       |
+| `make purge`  | Envoie les préavis et supprime les comptes inactifs depuis 24 mois (tâche quotidienne, planifiée sur le serveur par un minuteur systemd)                                                                                                                          |
 | `make scenes` | Précalcule les scènes 3D (Three.js dans le conteneur Playwright, puis ffmpeg) dans `public/scenes/`, et refuse une scène de plus de 8 Mo. `SCENES="slug"` pour une seule ; `make scenes-preview` pour un aperçu rapide. Format : [docs/SCENES.md](docs/SCENES.md) |
 
-Les commandes `make backup` et `make restore` arriveront avec la phase 8.
+| Commande            | Effet                                                                                                                                                             |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `make backup`       | Sauvegarde chiffrée (age) de la base vers le stockage S3 local (service `s3`) ; la clé de développement est créée dans `.backup/`                                 |
+| `make restore`      | Restaure la dernière sauvegarde (ou `BACKUP=nom`) dans la base `<base>_restore` ; `REPLACE=REMPLACER` l'échange avec la base en service, gardée sous un autre nom |
+| `make restore-test` | Exercice complet : sauvegarde, restauration, comparaison table par table, remplacement                                                                            |
+| `make rehearsal`    | Répétition de la production en local (https://localhost:8443) : déploiement, refus d'une version en panne, retour arrière, restauration                           |
+| `make load`         | Test de charge local de l'examen blanc avec k6 (ne vérifie pas N04)                                                                                               |
+
+Production (serveur, déploiement, sauvegarde, restauration, supervision, incident, changement d'hébergeur) : [docs/EXPLOITATION.md](docs/EXPLOITATION.md).
 
 ## Back-office éditorial
 
@@ -86,20 +94,23 @@ content/                    contenu de démonstration (YAML) : règles sourcées
 public/                     illustrations et dessins de panneaux originaux
 tests/integration/          tests avec la base
 tests/e2e/                  Playwright et axe-core
-infra/caddy/                frontal Caddy
+infra/caddy/                frontal Caddy (développement et production)
+ops/                        déploiement, sauvegarde, installation du serveur, minuteurs systemd
+tests/load/                 test de charge k6
 ```
 
-| Domaine              | Choix                                                           |
-| -------------------- | --------------------------------------------------------------- |
-| Langage              | TypeScript strict                                               |
-| Application          | Next.js 16 (App Router, Turbopack)                              |
-| Base                 | PostgreSQL 18, Drizzle ORM, migrations versionnées              |
-| Validation           | Zod                                                             |
-| Langues              | next-intl, balises hreflang, `lang` sur chaque page             |
-| Style                | Tailwind CSS 4, jetons en variables CSS, thèmes clair et sombre |
-| Tests                | Vitest, Playwright, axe-core                                    |
-| Exécution            | Docker Compose, Caddy en frontal                                |
-| Intégration continue | GitHub Actions (`.github/workflows/ci.yml`)                     |
+| Domaine              | Choix                                                              |
+| -------------------- | ------------------------------------------------------------------ |
+| Langage              | TypeScript strict                                                  |
+| Application          | Next.js 16 (App Router, Turbopack)                                 |
+| Base                 | PostgreSQL 18, Drizzle ORM, migrations versionnées                 |
+| Validation           | Zod                                                                |
+| Langues              | next-intl, balises hreflang, `lang` sur chaque page                |
+| Style                | Tailwind CSS 4, jetons en variables CSS, thèmes clair et sombre    |
+| Tests                | Vitest, Playwright, axe-core                                       |
+| Exécution            | Docker Compose, Caddy en frontal (HTTPS automatique en production) |
+| Sauvegarde           | pg_dump chiffré par age, rclone vers un stockage compatible S3     |
+| Intégration continue | GitHub Actions (`.github/workflows/ci.yml`)                        |
 
 Les choix et leurs raisons sont dans [docs/DECISIONS.md](docs/DECISIONS.md). Ce qui reste à valider par des humains est dans [docs/A_VALIDER.md](docs/A_VALIDER.md).
 
@@ -118,6 +129,7 @@ Les choix et leurs raisons sont dans [docs/DECISIONS.md](docs/DECISIONS.md). Ce 
 | `Trop de demandes` en se connectant au back-office de démonstration | 5 liens par heure et par adresse : attendre, ou utiliser un autre compte de démonstration                                                         |
 | Aucun lien de connexion reçu                                        | En développement, les courriels sont dans Mailpit : <http://localhost:8025>                                                                       |
 | Le hors ligne ne marche pas avec `make dev`                         | Le service worker n'est enregistré que dans l'image de production : utiliser `make up`                                                            |
+| `429 Trop de requêtes`                                              | Limitation de débit par adresse (D80). Pour un test de charge local : `make load`, qui la coupe le temps du test                                  |
 | Un mot de passe contient `@`, `:` ou `/`                            | Il doit être encodé dans `DATABASE_URL` (par exemple `@` devient `%40`)                                                                           |
 
 ## Licence

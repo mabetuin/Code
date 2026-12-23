@@ -17,6 +17,13 @@ const envSchema = z
     /** Outgoing mail (sign-in links, parental consent, deletion notices). Mailpit in development. */
     SMTP_URL: z.string().regex(/^smtps?:\/\/.+/),
     MAIL_FROM: z.string().min(3),
+    /** Limits per client address (src/ops/rate-limit.ts). "off" only for a local load test. */
+    RATE_LIMIT: z.enum(["on", "off"]).default("on"),
+    /** Deployed version (git commit), shown by /api/health. Set by the deployment script. */
+    APP_VERSION: z
+      .string()
+      .regex(/^[A-Za-z0-9._-]{1,64}$/)
+      .default("dev"),
   })
   .superRefine((env, ctx) => {
     if (
@@ -38,6 +45,20 @@ const envSchema = z
         path: ["SMTP_URL"],
         message:
           "Mailpit ne sert qu'au développement : aucun courriel ne partirait",
+      });
+    }
+    if (env.APP_ENV === "production" && env.RATE_LIMIT === "off") {
+      ctx.addIssue({
+        code: "custom",
+        path: ["RATE_LIMIT"],
+        message: "la limitation de débit ne peut pas être coupée en production",
+      });
+    }
+    if (env.APP_ENV === "production" && !env.APP_URL.startsWith("https://")) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["APP_URL"],
+        message: "le site de production doit être servi en HTTPS",
       });
     }
   });

@@ -11,7 +11,41 @@ const valid = {
 
 describe("parseEnv", () => {
   it("accepts a complete configuration", () => {
-    expect(parseEnv(valid)).toEqual(valid);
+    expect(parseEnv(valid)).toEqual({
+      ...valid,
+      RATE_LIMIT: "on",
+      APP_VERSION: "dev",
+    });
+  });
+
+  const production = {
+    ...valid,
+    APP_ENV: "production",
+    APP_URL: "https://example.org",
+    SMTP_URL: "smtps://mail.example.org:465",
+  };
+
+  it("accepts a production configuration", () => {
+    expect(parseEnv({ ...production, APP_VERSION: "ec47fc2" })).toMatchObject({
+      APP_ENV: "production",
+      APP_VERSION: "ec47fc2",
+    });
+  });
+
+  it("keeps the rate limit and HTTPS in production", () => {
+    expect(() => parseEnv({ ...production, RATE_LIMIT: "off" })).toThrow(
+      /limitation de débit/,
+    );
+    expect(() =>
+      parseEnv({ ...production, APP_URL: "http://example.org" }),
+    ).toThrow(/HTTPS/);
+    expect(parseEnv({ ...valid, RATE_LIMIT: "off" }).RATE_LIMIT).toBe("off");
+  });
+
+  it("rejects a version that could not appear in a header", () => {
+    expect(() => parseEnv({ ...valid, APP_VERSION: "a b" })).toThrow(
+      /APP_VERSION : invalide/,
+    );
   });
 
   it("lists every missing variable in one clear message", () => {

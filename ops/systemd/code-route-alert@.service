@@ -1,0 +1,8 @@
+[Unit]
+Description=code-route : alerte après l'échec de %i
+
+[Service]
+Type=oneshot
+User=@DEPLOY_USER@
+WorkingDirectory=@APP_DIR@
+ExecStart=@APP_DIR@/ops/alert.sh %i

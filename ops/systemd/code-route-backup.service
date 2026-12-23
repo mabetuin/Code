@@ -1,0 +1,12 @@
+[Unit]
+Description=code-route : sauvegarde chiffrée de la base vers le stockage S3
+After=docker.service
+Requires=docker.service
+OnFailure=code-route-alert@%n.service
+
+[Service]
+Type=oneshot
+User=@DEPLOY_USER@
+WorkingDirectory=@APP_DIR@
+ExecStart=@APP_DIR@/ops/dc.sh run --rm backup backup.sh
+TimeoutStartSec=45min

@@ -18,6 +18,7 @@ blob-report/
 .env
 .env.*
 !.env.example
+!.env.production.example
 
 # Divers
 .DS_Store
@@ -26,3 +27,7 @@ npm-debug.log*
 # Rendu des scènes (make scenes)
 .scene-build/
 .scene-frames/
+
+# Clés de sauvegarde de développement et état du déploiement
+.backup/
+.deploy/

@@ -79,7 +79,12 @@ test("unknown pages answer 404 in the page language", async ({ page }) => {
 test("health endpoint reports the database", async ({ request }) => {
   const response = await request.get("/api/health");
   expect(response.status()).toBe(200);
-  expect(await response.json()).toEqual({ status: "ok", database: "ok" });
+  // Since phase 8 the deployed version is reported too (checked by ops/deploy.sh).
+  expect(await response.json()).toEqual({
+    status: "ok",
+    database: "ok",
+    version: expect.any(String),
+  });
 });
 
 test("demonstration environments are not indexed", async ({ request }) => {

@@ -1,0 +1,43 @@
+# Blocs communs au frontal de développement et à celui de production.
+# La politique de sécurité du contenu (CSP) est posée par l'application,
+# avec un nonce par page (src/proxy.ts).
+
+(security) {
+	header {
+		-Server
+		-X-Powered-By
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+		Cross-Origin-Opener-Policy "same-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+	}
+	# Formulaires du back-office et import XLIFF compris.
+	request_body {
+		max_size 4MB
+	}
+}
+
+# Journal d'accès en JSON sur la sortie standard, gardé par Docker (rotation).
+# Adresses tronquées (/24 en IPv4, /48 en IPv6) ; Caddy masque déjà les
+# cookies et l'en-tête Authorization ; le jeton de suivi d'un signalement est retiré.
+(logs) {
+	log {
+		output stdout
+		format filter {
+			wrap json
+			fields {
+				request>remote_ip ip_mask {
+					ipv4 24
+					ipv6 48
+				}
+				request>client_ip ip_mask {
+					ipv4 24
+					ipv6 48
+				}
+				request>headers>X-Forwarded-For delete
+				request>uri regexp "/report/[^/?]+" "/report/-"
+			}
+		}
+	}
+}

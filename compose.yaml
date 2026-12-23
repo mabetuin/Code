@@ -8,6 +8,25 @@ x-app-env: &app-env
   # En développement, tous les courriels restent dans Mailpit.
   SMTP_URL: smtp://mailpit:1025
   MAIL_FROM: ${MAIL_FROM:?MAIL_FROM manquante dans .env}
+  # « off » seulement pour le test de charge local (make load).
+  RATE_LIMIT: ${RATE_LIMIT:-on}
+
+# Sauvegarde locale : stockage S3 de développement (service s3) et clé age de
+# développement générée dans .backup/ (jamais versionnée).
+x-backup-env: &backup-env
+  PGHOST: db
+  PGUSER: ${POSTGRES_USER}
+  PGPASSWORD: ${POSTGRES_PASSWORD}
+  POSTGRES_DB: ${POSTGRES_DB}
+  BACKUP_S3_ENDPOINT: ${BACKUP_S3_ENDPOINT:-http://s3:9000}
+  BACKUP_S3_REGION: ${BACKUP_S3_REGION:-us-east-1}
+  BACKUP_S3_ACCESS_KEY: ${BACKUP_S3_ACCESS_KEY:-local-access-key}
+  BACKUP_S3_SECRET_KEY: ${BACKUP_S3_SECRET_KEY:-change-me-local-only}
+  BACKUP_S3_BUCKET: ${BACKUP_S3_BUCKET:-code-route-backups}
+  BACKUP_PREFIX: ${BACKUP_PREFIX:-code-route}
+  BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-30}
+  BACKUP_AGE_RECIPIENT: ${BACKUP_AGE_RECIPIENT:-}
+  BACKUP_AGE_IDENTITY_FILE: ${BACKUP_AGE_IDENTITY_FILE:-/keys/dev.key}
 
 services:
   db:
@@ -43,7 +62,7 @@ services:
   migrate:
     build:
       context: .
-      target: build
+      target: tools
     command: ["npm", "run", "db:migrate"]
     environment: *app-env
     depends_on:
@@ -67,11 +86,42 @@ services:
     ports:
       - "127.0.0.1:${HTTP_PORT:-8080}:80"
     volumes:
-      - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./infra/caddy:/etc/caddy:ro
     depends_on:
       app:
         condition: service_healthy
     restart: unless-stopped
 
+  # Stockage compatible S3 de développement (l'image officielle de MinIO n'est
+  # plus publiée, voir D81). Les compartiments sont des dossiers de /data.
+  s3:
+    image: rclone/rclone:1.76.1
+    profiles: [tools]
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - mkdir -p "/data/$${BUCKET}" && exec rclone serve s3 /data --addr :9000 --auth-key "$${KEY},$${SECRET}"
+    environment:
+      BUCKET: ${BACKUP_S3_BUCKET:-code-route-backups}
+      KEY: ${BACKUP_S3_ACCESS_KEY:-local-access-key}
+      SECRET: ${BACKUP_S3_SECRET_KEY:-change-me-local-only}
+    volumes:
+      - s3-data:/data
+    ports:
+      - "127.0.0.1:${S3_PORT:-9000}:9000"
+
+  # make backup, make restore : tâches ponctuelles.
+  backup:
+    build: ops/backup
+    profiles: [tools]
+    environment: *backup-env
+    volumes:
+      - ./.backup:/keys
+    depends_on:
+      db:
+        condition: service_healthy
+      s3:
+        condition: service_started
+
 volumes:
   db-data:
+  s3-data:

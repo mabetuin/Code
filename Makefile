@@ -8,9 +8,13 @@ export
 
 COMPOSE := docker compose
 PLAYWRIGHT_IMAGE := mcr.microsoft.com/playwright:v1.66.1-noble
+K6_IMAGE := grafana/k6:2.4.0
+PEAK_VUS ?= 100
+# Tâches de sauvegarde : lancées avec l'utilisateur courant pour lire la clé de .backup/.
+TOOLS := $(COMPOSE) --profile tools run --rm --user "$$(id -u):$$(id -g)"
 HTTP_PORT ?= 8080
 
-.PHONY: help up down seed purge admin dev check e2e scenes scenes-preview
+.PHONY: help up down seed purge admin dev check e2e scenes scenes-preview backup restore restore-test rehearsal load
 
 help: ## Affiche les commandes disponibles
 	@awk 'BEGIN {FS = ":.*## "} /^[a-z-]+:.*## / {printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -73,3 +77,36 @@ scenes-preview: node_modules ## Aperçu rapide (affiche et une image par angle) 
 	  --user "$$(id -u):$$(id -g)" -e HOME=/tmp -e NPM_CONFIG_UPDATE_NOTIFIER=false \
 	  -v "$(CURDIR)":/work -w /work \
 	  $(PLAYWRIGHT_IMAGE) node .scene-build/render.mjs --preview $(SCENES)
+
+# Clé age de développement (jamais versionnée). En production, la clé privée
+# reste hors du serveur : voir docs/EXPLOITATION.md.
+.backup/dev.key:
+	mkdir -p .backup
+	$(TOOLS) --no-deps backup age-keygen -o /keys/dev.key
+	$(TOOLS) --no-deps backup age-keygen -y -o /keys/dev.pub /keys/dev.key
+	chmod 600 .backup/dev.key
+
+backup: .env .backup/dev.key ## Sauvegarde chiffrée de la base vers le stockage S3 (local : service s3)
+	$(TOOLS) -e BACKUP_AGE_RECIPIENT="$${BACKUP_AGE_RECIPIENT:-$$(cat .backup/dev.pub)}" backup backup.sh
+
+restore: .env .backup/dev.key ## Restaure la dernière sauvegarde (ou BACKUP=nom) dans <base>_restore ; REPLACE=REMPLACER l'échange avec la base en service
+ifeq ($(REPLACE),REMPLACER)
+	$(COMPOSE) stop app
+	$(TOOLS) -e RESTORE_CONFIRM=REMPLACER backup restore.sh --replace $(BACKUP) || { $(COMPOSE) start app; exit 1; }
+	$(COMPOSE) start app
+else
+	$(TOOLS) backup restore.sh $(BACKUP)
+endif
+
+restore-test: .env .backup/dev.key ## Exercice complet : sauvegarde, restauration, comparaison des empreintes
+	bash ops/restore-test.sh
+
+rehearsal: ## Répétition de production en local : déploiement, retour arrière, restauration (https://localhost:8443)
+	bash ops/rehearsal.sh
+
+load: .env ## Test de charge local (k6) de l'examen blanc (PEAK_VUS=100 candidats), limitation de débit coupée le temps du test
+	RATE_LIMIT=off $(COMPOSE) up --detach --wait app
+	docker run --rm --network host -v "$(CURDIR)/tests/load":/load:ro \
+	  -e BASE_URL=http://localhost:$(HTTP_PORT) -e PEAK_VUS=$(PEAK_VUS) $(K6_IMAGE) run /load/exam.js \
+	  || { $(COMPOSE) up --detach --wait app; exit 1; }
+	$(COMPOSE) up --detach --wait app

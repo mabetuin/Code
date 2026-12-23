@@ -1,20 +1,14 @@
-# Frontal de développement. La configuration de production (HTTPS, en-têtes
-# de sécurité complets, limitation de débit) est livrée en phase 8.
+# Frontal de développement (http://localhost:8080). Production : Caddyfile.prod.
 {
 	admin off
 	auto_https off
 }
 
+import common.caddy
+
 :80 {
+	import security
+	import logs
 	encode zstd gzip
-
-	header {
-		-Server
-		X-Content-Type-Options "nosniff"
-		Referrer-Policy "strict-origin-when-cross-origin"
-		X-Frame-Options "DENY"
-		Permissions-Policy "camera=(), microphone=(), geolocation=()"
-	}
-
 	reverse_proxy app:3000
 }

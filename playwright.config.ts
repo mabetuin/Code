@@ -22,7 +22,7 @@ export default defineConfig({
     {
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
-      testIgnore: "ads.spec.ts",
+      testIgnore: ["ads.spec.ts", "rate-limit.spec.ts"],
     },
     // Advertising switches site-wide settings on: it runs alone, after the rest.
     {
@@ -30,6 +30,12 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] },
       testMatch: "ads.spec.ts",
       dependencies: ["chromium"],
+    },
+    // Uses up the sign-in allowance of the test address: last of all.
+    {
+      name: "limits",
+      testMatch: "rate-limit.spec.ts",
+      dependencies: ["ads"],
     },
   ],
 });

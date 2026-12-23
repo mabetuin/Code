@@ -7,7 +7,7 @@
  * - Scene videos: served from a module, byte ranges included.
  * - /api: never cached (accounts, progress, personal data).
  */
-const VERSION = "1";
+const VERSION = "2";
 const STATIC = `static-v${VERSION}`;
 const SHELL = `shell-v${VERSION}`;
 const MODULE_PREFIX = "module:";
@@ -71,7 +71,10 @@ async function page(request) {
 }
 
 async function immutable(request) {
-  const hit = await caches.match(request);
+  // Content-hashed names: the query (?dpl=<version>, added by Next.js since
+  // the deployment identifier) does not change the file. Modules keep them
+  // without it.
+  const hit = await caches.match(request, { ignoreSearch: true });
   if (hit) return hit;
   const response = await fetch(request);
   if (response.ok) {
